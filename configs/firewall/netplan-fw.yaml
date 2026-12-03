@@ -1,0 +1,9 @@
+# CC-03 / HU-01 – fw-bun: /etc/netplan/01-lab.yaml (aplicado el 2026-12-03)
+# Cada red interna de VirtualBox cumple el papel de una VLAN separada.
+network:
+  version: 2
+  ethernets:
+    enp0s3: {dhcp4: true}                    # WAN (NAT de VirtualBox)
+    enp0s8: {addresses: [192.168.10.1/24]}   # usuarios
+    enp0s9: {addresses: [192.168.20.1/24]}   # servidores
+    enp0s10: {addresses: [192.168.30.1/24]}  # dmz
