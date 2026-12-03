@@ -1,8 +1,0 @@
-<!-- HU-03 / CC-06 – agregar dentro de <ossec_config> del agente -->
-<syscheck>
-  <disabled>no</disabled>
-  <frequency>3600</frequency>
-  <directories realtime="yes" check_all="yes" report_changes="yes">/etc/nginx,/etc/keepalived</directories>
-  <directories realtime="yes" check_all="yes">/etc/postgresql</directories>
-  <directories check_all="yes">/etc/ssh/sshd_config</directories>
-</syscheck>
