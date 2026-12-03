@@ -1,0 +1,20 @@
+# Nunca subir secretos
+*.key
+*.pem
+*.p12
+*.pfx
+*private*
+.env
+*.env
+wg0.conf
+config-*.xml
+*.kdbx
+# Respaldos y datos
+*.dump
+*.sql
+*.sql.gz
+*.tar.gz
+# Sistema
+.DS_Store
+Thumbs.db
+~$*

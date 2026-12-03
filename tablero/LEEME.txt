@@ -1,0 +1,1 @@
+Guardar aquí capturas del tablero (GitHub Projects) al final de cada sprint: tablero_sprint1.png, tablero_sprint2.png, tablero_sprint3.png
