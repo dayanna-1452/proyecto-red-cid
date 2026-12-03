@@ -1,1 +1,5 @@
-Guardar aquí capturas del tablero (GitHub Projects) al final de cada sprint: tablero_sprint1.png, tablero_sprint2.png, tablero_sprint3.png
+Exportaciones del tablero (GitHub Projects: https://github.com/users/dayanna-1452/projects/1)
+- tablero_2026-12-03_sprint2_en-curso.png : captura de la vista "Tablero Kanban" al corte del 2026-12-03.
+- tablero_2026-12-03_sprint2_en-curso.tsv : datos de la vista "Backlog (tabla)" al mismo corte.
+La exportación subida antes (cierre Sprint 1, commit b1b707f) mostraba HU-05 y HU-14 como Hecho sin laboratorio;
+se corrigió (ver AC-04 y comentarios de los issues #1 y #3) y se reemplazó por esta.
