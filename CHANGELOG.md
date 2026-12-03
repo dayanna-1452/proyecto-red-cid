@@ -1,14 +1,15 @@
 # Control de cambios (CC-xx)
 Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estado | commit`
 
-- CC-01 | 2026-11-29 | HU-15 | Creación del repositorio y estructura | Bajo | Eliminar repositorio | Aplicado
-- CC-02 | 2026-11-30 | HU-14 | Servidor NTP en pfSense y chrony en servidores | Bajo | Restaurar chrony.conf anterior | Aplicado
-- CC-03 | 2026-12-04 | HU-01 | Creación de VLAN 10, 20, 30 y 99 | Alto | Restaurar XML de pfSense | Planificado
-- CC-04 | 2026-12-05 | HU-01 | Reglas con denegación por defecto | Alto | Restaurar XML de pfSense | Planificado
-- CC-05 | 2026-12-05 | HU-07 | Wazuh manager, agentes y syslog de pfSense | Medio | Snapshot de VM | Planificado
-- CC-06 | 2026-12-06 | HU-03 | FIM en tiempo real | Bajo | Revertir ossec.conf | Planificado
-- CC-07 | 2026-12-06 | HU-06 | Túneles WireGuard a Cali y Guapi | Medio | Deshabilitar interfaz wg | Planificado
-- CC-08 | 2026-12-09 | HU-04 | keepalived con VIP 192.168.30.10 | Medio | Detener keepalived | Planificado
-- CC-09 | 2026-12-10 | HU-09 | TLS 1.2+ en ambos nodos | Bajo | Restaurar portal.conf | Planificado
-- CC-10 | 2026-12-10 | HU-08 | Replicación ZFS a Cali y pg_dump | Medio | Deshabilitar replicación | Planificado
+- CC-01 | 2026-12-03 | HU-15 | Creación del repositorio y estructura | Bajo | Eliminar repositorio | Aplicado | 359b947
+- CC-02 | 2026-12-03 | HU-14 | chrony en fw-bun como servidor NTP; clientes apuntan a su puerta de enlace | Bajo | Restaurar chrony.conf anterior | Aplicado | 0ad25f2
+- CC-03 | 2026-12-03 | HU-01 | Redes internas usuarios/servidores/dmz y netplan de fw-bun con ip_forward | Alto | Instantánea de VM y netplan anterior | Aplicado | e592804
+- CC-04 | 2026-12-03 | HU-01 | nftables con denegación por defecto y registro FW-DENEGADO | Alto | nft flush ruleset desde la consola y cargar versión anterior | Aplicado | f3cb51d
+- CC-12 | 2026-12-03 | HU-01 | PostgreSQL: pg_hba solo DMZ con scram-sha-256 | Medio | Restaurar postgresql.conf y pg_hba.conf | Aplicado | b6a28c6
+- CC-08 | 2026-12-03 | HU-04 | keepalived con VIP 192.168.30.10 (portal1 MASTER, portal2 BACKUP) | Medio | Detener keepalived; IP fija en portal1 | Aplicado | e68ff3c, 8e0d815
+- CC-09 | 2026-12-05 | HU-09 | Certificado de CA interna y TLS 1.2+ en ambos nodos | Bajo | Restaurar portal.conf | Planificado
+- CC-05 | 2026-12-09 | HU-07 | rsyslog central en 192.168.20.20 | Medio | Instantánea de VM | Planificado
+- CC-06 | 2026-12-10 | HU-03 | AIDE en los nodos del portal | Bajo | Desinstalar AIDE | Planificado
+- CC-10 | 2026-12-10 | HU-08 | pg_dump con hash SHA-256 hacia equipo de respaldo | Medio | Deshabilitar tarea | Planificado
 - CC-11 | 2026-12-11 | HU-02 | Procedimiento de restauración | Bajo | No aplica | Planificado
+- CC-07 | — | HU-06 | Túneles WireGuard a Cali y Guapi | Medio | — | Cancelado (DEC-08)
