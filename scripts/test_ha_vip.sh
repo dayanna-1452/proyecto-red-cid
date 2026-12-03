@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
-# CP-08 (HU-04): mide segundos sin respuesta de la VIP mientras se detiene el nodo 1.
-VIP=${1:-192.168.30.10}; FIN=$((SECONDS+120)); caida=""; max=0
-echo "Monitoreando https://$VIP/health por 120 s. Detenga el nodo 1 ahora (systemctl stop keepalived nginx)."
-while [ $SECONDS -lt $FIN ]; do
-  t=$(date +%s.%N)
-  r=$(curl -sk -m 1 https://$VIP/health || true)
-  if [ -z "$r" ]; then [ -z "$caida" ] && caida=$t && echo "$(date +%T) SIN RESPUESTA"
-  else
-    if [ -n "$caida" ]; then d=$(awk -v a="$t" -v b="$caida" 'BEGIN{printf "%.1f", a-b}'); echo "$(date +%T) recuperado en ${d}s -> $r"; max=$d; caida=""; fi
-  fi
-  sleep 0.5
+# CP-08 (HU-04): ejecutar en pc-usuario. Mientras corre, apagar portal1 en VirtualBox
+# (Cerrar -> Apagar la máquina) y contar las líneas SIN-RESPUESTA. Comando usado en EV-08 (2026-12-03).
+VIP=${1:-192.168.30.10}
+hostname
+for i in $(seq 1 40); do
+  echo "$(date +%T) $(curl -s -m 2 http://$VIP || echo SIN-RESPUESTA)"
+  sleep 1
 done
-echo "Interrupción máxima medida: ${max}s (umbral ≤ 5 s)"
+# Luego en portal2:  ip -4 addr show enp0s3 | grep inet; sudo journalctl -u keepalived | grep -i state | tail -3
