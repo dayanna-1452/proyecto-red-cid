@@ -37,7 +37,7 @@ Administración: solo SSH desde el anfitrión (`ssh -p 2222 administrador@127.0.
 | HU-14 | CC-02 | CP-02 | EV-02 | Revisión/prueba – cumple |
 | HU-01 | CC-03, CC-04, CC-12 | CP-04 | EV-04 | Revisión/prueba – cumple |
 | HU-04 | CC-08 | CP-08 | EV-08 | Revisión/prueba – cumple |
-| HU-05 | — | CP-01 | EV-01 | En curso |
+| HU-05 | — | CP-01 | EV-01 | Revisión/prueba – cumple |
 | HU-09 | CC-09 | CP-09 | EV-09 | Sprint 2 – Listo |
 | HU-07 | CC-05 | CP-05 | EV-05 | Sprint 3 |
 | HU-03 | CC-06 | CP-06 | EV-06 | Sprint 3 |
