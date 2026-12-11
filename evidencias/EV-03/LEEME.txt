@@ -1,1 +1,4 @@
-Evidencia EV-03: guardar aquí capturas/salidas nombradas EV-03_AAAA-MM-DD_descripcion.png (sin contraseñas ni llaves).
+EV-03 (HU-15, CP-03): repositorio sin secretos – cumple (2026-12-03).
+- sin_secretos: configuración con la clave como <SECRETO>
+- historial_commits: commits referenciados (CC-01, AC-01 a AC-05)
+- gitignore: reglas que impiden subir llaves, respaldos y archivos .env
