@@ -15,3 +15,12 @@ HU-12 Almacenamiento RAIDZ con SMART y scrub	https://github.com/dayanna-1452/pro
 HU-10 Correo con SPF, DKIM y DMARC	https://github.com/dayanna-1452/proyecto-red-cid/issues/14	dayanna-1452	Backlog	3	C/I	Fuera del incremento	HU-01
 HU-13 Monitoreo de servicios con alertas	https://github.com/dayanna-1452/proyecto-red-cid/issues/15	dayanna-1452	Backlog	3	D	Fuera del incremento	HU-07
 HU-16 Límites de conexiones por IP en el portal	https://github.com/dayanna-1452/proyecto-red-cid/issues/16	dayanna-1452	Backlog	2	D	Fuera del incremento	HU-04
+HU-17 Replicación de la base de datos con sumas de verificación	https://github.com/dayanna-1452/proyecto-red-cid/issues/17	dayanna-1452	Backlog	5	I	Fuera del incremento	HU-01
+HU-18 Failover de la base de datos (promoción de la réplica)	https://github.com/dayanna-1452/proyecto-red-cid/issues/18	dayanna-1452	Backlog	3	D	Fuera del incremento	HU-17
+HU-19 Alta disponibilidad del perímetro (dos firewalls con VIP)	https://github.com/dayanna-1452/proyecto-red-cid/issues/19	dayanna-1452	Backlog	5	D	Fuera del incremento	HU-01
+HU-20 Cifrado en reposo de la base de datos y los respaldos	https://github.com/dayanna-1452/proyecto-red-cid/issues/20	dayanna-1452	Backlog	3	C	Fuera del incremento	HU-08
+HU-21 DNS interno con zona directa, inversa y secundario	https://github.com/dayanna-1452/proyecto-red-cid/issues/21	dayanna-1452	Backlog	3	D	Fuera del incremento	HU-01
+HU-22 DHCP por segmento en alta disponibilidad	https://github.com/dayanna-1452/proyecto-red-cid/issues/22	dayanna-1452	Backlog	2	D	Fuera del incremento	HU-21
+HU-23 Filtrado web por categorías	https://github.com/dayanna-1452/proyecto-red-cid/issues/23	dayanna-1452	Backlog	3	C	Fuera del incremento	HU-21
+HU-24 Servidor de correo con autenticación y TLS	https://github.com/dayanna-1452/proyecto-red-cid/issues/24	dayanna-1452	Backlog	3	C	Fuera del incremento	HU-21
+HU-25 SSH solo con llaves y bloqueo por intentos fallidos	https://github.com/dayanna-1452/proyecto-red-cid/issues/25	dayanna-1452	Backlog	2	C	Fuera del incremento	HU-15
