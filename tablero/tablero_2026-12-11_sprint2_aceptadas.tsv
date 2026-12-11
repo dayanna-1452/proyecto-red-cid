@@ -7,20 +7,20 @@ HU-07 Registros centralizados en Wazuh	https://github.com/dayanna-1452/proyecto-
 HU-03 Detección de cambios en archivos críticos (FIM)	https://github.com/dayanna-1452/proyecto-red-cid/issues/6	dayanna-1452	Backlog	3	I	Sprint 3 (9 a 12-dic)	HU-07
 HU-06 Túneles WireGuard Buenaventura–Cali–Guapi	https://github.com/dayanna-1452/proyecto-red-cid/issues/7	dayanna-1452	Backlog	3	C/I	Fuera del incremento	HU-01
 HU-04 Portal en alta disponibilidad con VIP (keepalived)	https://github.com/dayanna-1452/proyecto-red-cid/issues/8	dayanna-1452	Hecho	5	D	Sprint 2 (3 a 7-dic)	HU-01
-HU-09 TLS 1.2+ en ambos nodos del portal	https://github.com/dayanna-1452/proyecto-red-cid/issues/9	dayanna-1452	Listo	2	C/I	Sprint 2 (3 a 7-dic)	HU-04
-HU-08 Copia de facturación fuera de sede (Cali)	https://github.com/dayanna-1452/proyecto-red-cid/issues/10	dayanna-1452	Backlog	3	D/I	Sprint 3 (9 a 12-dic)	HU-01
-HU-02 Restaurar respaldo y validar RTO/RPO y hash	https://github.com/dayanna-1452/proyecto-red-cid/issues/11	dayanna-1452	Backlog	3	I/D	Sprint 3 (9 a 12-dic)	HU-08
-HU-11 Acceso administrativo solo por VPN con MFA	https://github.com/dayanna-1452/proyecto-red-cid/issues/12	dayanna-1452	Backlog	3	C	Fuera del incremento	HU-06
-HU-12 Almacenamiento RAIDZ con SMART y scrub	https://github.com/dayanna-1452/proyecto-red-cid/issues/13	dayanna-1452	Backlog	3	I/D	Fuera del incremento	HU-05
-HU-10 Correo con SPF, DKIM y DMARC	https://github.com/dayanna-1452/proyecto-red-cid/issues/14	dayanna-1452	Backlog	3	C/I	Fuera del incremento	HU-01
-HU-13 Monitoreo de servicios con alertas	https://github.com/dayanna-1452/proyecto-red-cid/issues/15	dayanna-1452	Backlog	3	D	Fuera del incremento	HU-07
-HU-16 Límites de conexiones por IP en el portal	https://github.com/dayanna-1452/proyecto-red-cid/issues/16	dayanna-1452	Backlog	2	D	Fuera del incremento	HU-04
-HU-17 Replicación de la base de datos con sumas de verificación	https://github.com/dayanna-1452/proyecto-red-cid/issues/17	dayanna-1452	Backlog	5	I	Fuera del incremento	HU-01
-HU-18 Failover de la base de datos (promoción de la réplica)	https://github.com/dayanna-1452/proyecto-red-cid/issues/18	dayanna-1452	Backlog	3	D	Fuera del incremento	HU-17
-HU-19 Alta disponibilidad del perímetro (dos firewalls con VIP)	https://github.com/dayanna-1452/proyecto-red-cid/issues/19	dayanna-1452	Backlog	5	D	Fuera del incremento	HU-01
-HU-20 Cifrado en reposo de la base de datos y los respaldos	https://github.com/dayanna-1452/proyecto-red-cid/issues/20	dayanna-1452	Backlog	3	C	Fuera del incremento	HU-08
-HU-21 DNS interno con zona directa, inversa y secundario	https://github.com/dayanna-1452/proyecto-red-cid/issues/21	dayanna-1452	Backlog	3	D	Fuera del incremento	HU-01
-HU-22 DHCP por segmento en alta disponibilidad	https://github.com/dayanna-1452/proyecto-red-cid/issues/22	dayanna-1452	Backlog	2	D	Fuera del incremento	HU-21
-HU-23 Filtrado web por categorías	https://github.com/dayanna-1452/proyecto-red-cid/issues/23	dayanna-1452	Backlog	3	C	Fuera del incremento	HU-21
-HU-24 Servidor de correo con autenticación y TLS	https://github.com/dayanna-1452/proyecto-red-cid/issues/24	dayanna-1452	Backlog	3	C	Fuera del incremento	HU-21
-HU-25 SSH solo con llaves y bloqueo por intentos fallidos	https://github.com/dayanna-1452/proyecto-red-cid/issues/25	dayanna-1452	Backlog	2	C	Fuera del incremento	HU-15
+HU-09 TLS 1.2+ en ambos nodos del portal	https://github.com/dayanna-1452/proyecto-red-cid/issues/9	dayanna-1452	Listo	2	C/I	Sprint 3 (9 a 12-dic)	HU-04
+HU-08 Copia de facturación fuera de sede (Cali)	https://github.com/dayanna-1452/proyecto-red-cid/issues/10	dayanna-1452	Backlog	3	D/I	Sprint 4 (13 a 16-dic)	HU-01
+HU-02 Restaurar respaldo y validar RTO/RPO y hash	https://github.com/dayanna-1452/proyecto-red-cid/issues/11	dayanna-1452	Backlog	3	I/D	Sprint 4 (13 a 16-dic)	HU-08
+HU-11 Acceso administrativo solo por VPN con MFA	https://github.com/dayanna-1452/proyecto-red-cid/issues/12	dayanna-1452	Backlog	3	C	Sprint 5 (17 a 19-dic)	HU-01
+HU-12 Almacenamiento RAIDZ con SMART y scrub	https://github.com/dayanna-1452/proyecto-red-cid/issues/13	dayanna-1452	Backlog	3	I/D	Sprint 4 (13 a 16-dic)	HU-05
+HU-10 Correo con SPF, DKIM y DMARC	https://github.com/dayanna-1452/proyecto-red-cid/issues/14	dayanna-1452	Backlog	3	C/I	Sprint 5 (17 a 19-dic)	HU-01
+HU-13 Monitoreo de servicios con alertas	https://github.com/dayanna-1452/proyecto-red-cid/issues/15	dayanna-1452	Backlog	3	D	Sprint 5 (17 a 19-dic)	HU-07
+HU-16 Límites de conexiones por IP en el portal	https://github.com/dayanna-1452/proyecto-red-cid/issues/16	dayanna-1452	Backlog	2	D	Sprint 5 (17 a 19-dic)	HU-04
+HU-17 Replicación de la base de datos con sumas de verificación	https://github.com/dayanna-1452/proyecto-red-cid/issues/17	dayanna-1452	Backlog	5	I	Sprint 4 (13 a 16-dic)	HU-01
+HU-18 Failover de la base de datos (promoción de la réplica)	https://github.com/dayanna-1452/proyecto-red-cid/issues/18	dayanna-1452	Backlog	3	D	Sprint 4 (13 a 16-dic)	HU-17
+HU-19 Alta disponibilidad del perímetro (dos firewalls con VIP)	https://github.com/dayanna-1452/proyecto-red-cid/issues/19	dayanna-1452	Backlog	5	D	Sprint 4 (13 a 16-dic)	HU-01
+HU-20 Cifrado en reposo de la base de datos y los respaldos	https://github.com/dayanna-1452/proyecto-red-cid/issues/20	dayanna-1452	Backlog	3	C	Sprint 4 (13 a 16-dic)	HU-08
+HU-21 DNS interno con zona directa, inversa y secundario	https://github.com/dayanna-1452/proyecto-red-cid/issues/21	dayanna-1452	Backlog	3	D	Sprint 5 (17 a 19-dic)	HU-01
+HU-22 DHCP por segmento en alta disponibilidad	https://github.com/dayanna-1452/proyecto-red-cid/issues/22	dayanna-1452	Backlog	2	D	Sprint 5 (17 a 19-dic)	HU-21
+HU-23 Filtrado web por categorías	https://github.com/dayanna-1452/proyecto-red-cid/issues/23	dayanna-1452	Backlog	3	C	Sprint 5 (17 a 19-dic)	HU-21
+HU-24 Servidor de correo con autenticación y TLS	https://github.com/dayanna-1452/proyecto-red-cid/issues/24	dayanna-1452	Backlog	3	C	Sprint 5 (17 a 19-dic)	HU-21
+HU-25 SSH solo con llaves y bloqueo por intentos fallidos	https://github.com/dayanna-1452/proyecto-red-cid/issues/25	dayanna-1452	Backlog	2	C	Sprint 5 (17 a 19-dic)	HU-15

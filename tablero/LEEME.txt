@@ -4,4 +4,4 @@ Exportaciones del tablero (GitHub Projects: https://github.com/users/dayanna-145
 La exportación subida antes (cierre Sprint 1, commit b1b707f) mostraba HU-05 y HU-14 como Hecho sin laboratorio;
 se corrigió (ver AC-04 y comentarios de los issues #1 y #3) y se reemplazó por esta.
 - tablero_2026-12-11_sprint2_aceptadas.tsv : datos de la vista "Backlog (tabla)" al 2026-12-11, después de la revisión
-  diferida (AC-07): HU-05, HU-14, HU-01 y HU-04 en Hecho; HU-09 en Listo; Sprint 3 sin iniciar; HU-17 a HU-25 agregadas al backlog (DEC-10).
+  diferida (AC-07): HU-05, HU-14, HU-01 y HU-04 en Hecho; HU-09 en Listo; Sprint 3 sin iniciar; HU-17 a HU-25 agregadas al backlog (DEC-10); Sprints 4 y 5 planificados (DEC-11).
