@@ -1,1 +1,1 @@
-Evidencia EV-08: guardar aquí capturas/salidas nombradas EV-08_AAAA-MM-DD_descripcion.png (sin contraseñas ni llaves).
+EV-08 (HU-04, CP-08): apagado de portal1; 1 consulta sin respuesta y portal2 toma la VIP (Entering MASTER STATE 23:08:43 UTC) – interrupcion < 4 s – cumple (2026-12-03). Aceptada el 2026-12-11 (AC-07).
