@@ -13,3 +13,8 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 - CC-10 | 2026-12-10 | HU-08 | pg_dump con hash SHA-256 hacia equipo de respaldo | Medio | Deshabilitar tarea | Planificado
 - CC-11 | 2026-12-11 | HU-02 | Procedimiento de restauración | Bajo | No aplica | Planificado
 - CC-07 | — | HU-06 | Túneles WireGuard a Cali y Guapi | Medio | — | Cancelado (DEC-08)
+
+## 2026-12-11
+- Revisión diferida del Sprint 2 (AC-07): HU-05, HU-14, HU-01 y HU-04 aceptadas y pasadas a Hecho; issues #1, #3, #4 y #8 cerrados.
+- Registrado IMP-02 (sin sesiones del 4 al 10-dic, riesgo R-08 materializado).
+- Burndown actualizado: 14 puntos pendientes (HU-09 y Sprint 3). Informe y matrices al corte 2026-12-11.
