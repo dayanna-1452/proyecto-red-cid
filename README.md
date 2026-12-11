@@ -3,7 +3,7 @@
 Universidad del Valle – Sede Pacífico · Curso de Ciberseguridad · Segundo parcial
 Integrante: Karent Dayanna Escobar Arroyo · Docente: César Yair Murillo
 
-## Laboratorio implementado (VirtualBox, corte 2026-12-03)
+## Laboratorio implementado (VirtualBox)
 | Máquina | Papel | Red interna | IP |
 |---|---|---|---|
 | fw-bun | Firewall/router nftables, servidor NTP | NAT · usuarios · servidores · dmz | DHCP · 192.168.10.1 · 192.168.20.1 · 192.168.30.1 |
@@ -30,15 +30,15 @@ Administración: solo SSH desde el anfitrión (`ssh -p 2222 administrador@127.0.
 - Mensaje de commit: `CC-04 HU-01: nftables con denegación por defecto`.
 - Antes de cada commit ejecutar `scripts/buscar_secretos.sh`.
 
-## Trazabilidad y estado (2026-12-03)
+## Trazabilidad y estado (2026-12-11)
 | HU | Cambio | Prueba | Evidencia | Estado |
 |---|---|---|---|---|
-| HU-15 | CC-01 | CP-03 | EV-03 | Hecho |
-| HU-14 | CC-02 | CP-02 | EV-02 | Revisión/prueba – cumple |
-| HU-01 | CC-03, CC-04, CC-12 | CP-04 | EV-04 | Revisión/prueba – cumple |
-| HU-04 | CC-08 | CP-08 | EV-08 | Revisión/prueba – cumple |
-| HU-05 | — | CP-01 | EV-01 | Revisión/prueba – cumple |
-| HU-09 | CC-09 | CP-09 | EV-09 | Sprint 2 – Listo |
+| HU-15 | CC-01 | CP-03 | EV-03 | Hecho (2026-12-03) |
+| HU-14 | CC-02 | CP-02 | EV-02 | Hecho (aceptada el 2026-12-11) |
+| HU-01 | CC-03, CC-04, CC-12 | CP-04 | EV-04 | Hecho (aceptada el 2026-12-11) |
+| HU-04 | CC-08 | CP-08 | EV-08 | Hecho (aceptada el 2026-12-11) |
+| HU-05 | — | CP-01 | EV-01 | Hecho (aceptada el 2026-12-11) |
+| HU-09 | CC-09 | CP-09 | EV-09 | Sprint 2 – Listo, sin iniciar |
 | HU-07 | CC-05 | CP-05 | EV-05 | Sprint 3 |
 | HU-03 | CC-06 | CP-06 | EV-06 | Sprint 3 |
 | HU-08 | CC-10 | CP-10 | EV-10 | Sprint 3 |
