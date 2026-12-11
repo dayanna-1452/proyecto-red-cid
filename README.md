@@ -17,7 +17,7 @@ Administración: solo SSH desde el anfitrión (`ssh -p 2222 administrador@127.0.
 | Carpeta | Qué contiene |
 |---|---|
 | `configs/` | Configuraciones aplicadas: `firewall/` (nftables, netplan), `chrony/`, `postgresql/`, `keepalived/`, `nginx/`. Secretos reemplazados por `<SECRETO>` |
-| `scripts/` | Pruebas reproducibles (CP-02, CP-04, CP-08) y respaldo/restauración (Sprint 3) |
+| `scripts/` | Pruebas reproducibles (CP-02, CP-04, CP-08) y respaldo/restauración (Sprint 4) |
 | `diagramas/` | `arquitectura_red.drawio` (abrir en app.diagrams.net) y PNG |
 | `matrices/` | `Matrices_Proyecto_CID.xlsx` (backlog, riesgos, AV, pruebas, cambios, métricas, burndown) |
 | `actas/` | Actas AC-01 a AC-11 |
@@ -38,18 +38,21 @@ Administración: solo SSH desde el anfitrión (`ssh -p 2222 administrador@127.0.
 | HU-01 | CC-03, CC-04, CC-12 | CP-04 | EV-04 | Hecho (aceptada el 2026-12-11) |
 | HU-04 | CC-08 | CP-08 | EV-08 | Hecho (aceptada el 2026-12-11) |
 | HU-05 | — | CP-01 | EV-01 | Hecho (aceptada el 2026-12-11) |
-| HU-09 | CC-09 | CP-09 | EV-09 | Sprint 2 – Listo, sin iniciar |
+| HU-09 | CC-09 | CP-09 | EV-09 | Sprint 3 – Listo, sin iniciar (arrastre) |
 | HU-07 | CC-05 | CP-05 | EV-05 | Sprint 3 |
 | HU-03 | CC-06 | CP-06 | EV-06 | Sprint 3 |
-| HU-08 | CC-10 | CP-10 | EV-10 | Sprint 3 |
-| HU-02 | CC-11 | CP-11 | EV-11 | Sprint 3 |
-| HU-06 | CC-07 (cancelado) | — | — | Fuera del incremento (DEC-08) |
-| HU-17 | — | — | — | Backlog (DEC-10) |
-| HU-18 | — | — | — | Backlog (DEC-10) |
-| HU-19 | — | — | — | Backlog (DEC-10) |
-| HU-20 | — | — | — | Backlog (DEC-10) |
-| HU-21 | — | — | — | Backlog (DEC-10) |
-| HU-22 | — | — | — | Backlog (DEC-10) |
-| HU-23 | — | — | — | Backlog (DEC-10) |
-| HU-24 | — | — | — | Backlog (DEC-10) |
-| HU-25 | — | — | — | Backlog (DEC-10) |
+| HU-08 | CC-10 | CP-10 | EV-10 | Sprint 4 (DEC-11) |
+| HU-02 | CC-11 | CP-11 | EV-11 | Sprint 4 (DEC-11) |
+| HU-06 | CC-07 (cancelado) | — | — | Fuera del plan (DEC-08) |
+| HU-11, HU-13 | — | — | — | Sprint 5 (DEC-11) |
+| HU-12 | — | — | — | Sprint 4 (DEC-11) |
+| HU-10, HU-16 | — | — | — | Sprint 5, si hay capacidad (DEC-11) |
+| HU-17 | — | — | — | Sprint 4 (DEC-11) |
+| HU-18 | — | — | — | Sprint 4 (DEC-11) |
+| HU-19 | — | — | — | Sprint 4 (DEC-11) |
+| HU-20 | — | — | — | Sprint 4 (DEC-11) |
+| HU-21 | — | — | — | Sprint 5, si hay capacidad (DEC-11) |
+| HU-22 | — | — | — | Sprint 5, si hay capacidad (DEC-11) |
+| HU-23 | — | — | — | Sprint 5, si hay capacidad (DEC-11) |
+| HU-24 | — | — | — | Sprint 5, si hay capacidad (DEC-11) |
+| HU-25 | — | — | — | Sprint 5, si hay capacidad (DEC-11) |

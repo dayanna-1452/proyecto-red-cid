@@ -19,3 +19,4 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 - Registrado IMP-02 (sin sesiones del 4 al 10-dic, riesgo R-08 materializado).
 - Burndown actualizado: 14 puntos pendientes (HU-09 y Sprint 3). Informe y matrices al corte 2026-12-11.
 - DEC-10: backlog completado con HU-17 a HU-25 y épica EP-07 (replicación y failover de BD, HA del perímetro, cifrado en reposo, DNS, DHCP, filtrado web, correo, SSH con llaves), fuera del incremento. Informe con tabla de cobertura de los 11 controles mínimos del proyecto.
+- DEC-11: plan hasta la entrega del 19-dic en tres sprints. Sprint 3 (9-12 dic): HU-09, HU-07, HU-03. Sprint 4 (13-16 dic): HU-08, HU-02, HU-12, HU-20, HU-17, HU-18, HU-19. Sprint 5 (17-19 dic): HU-13, HU-11 y, si hay capacidad, HU-21 a HU-25, HU-10 y HU-16. HU-06 queda fuera. Anfitrión corregido a 8 GB de RAM.
