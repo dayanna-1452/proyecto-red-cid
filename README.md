@@ -44,3 +44,12 @@ Administración: solo SSH desde el anfitrión (`ssh -p 2222 administrador@127.0.
 | HU-08 | CC-10 | CP-10 | EV-10 | Sprint 3 |
 | HU-02 | CC-11 | CP-11 | EV-11 | Sprint 3 |
 | HU-06 | CC-07 (cancelado) | — | — | Fuera del incremento (DEC-08) |
+| HU-17 | — | — | — | Backlog (DEC-10) |
+| HU-18 | — | — | — | Backlog (DEC-10) |
+| HU-19 | — | — | — | Backlog (DEC-10) |
+| HU-20 | — | — | — | Backlog (DEC-10) |
+| HU-21 | — | — | — | Backlog (DEC-10) |
+| HU-22 | — | — | — | Backlog (DEC-10) |
+| HU-23 | — | — | — | Backlog (DEC-10) |
+| HU-24 | — | — | — | Backlog (DEC-10) |
+| HU-25 | — | — | — | Backlog (DEC-10) |

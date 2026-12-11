@@ -18,3 +18,4 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 - Revisión diferida del Sprint 2 (AC-07): HU-05, HU-14, HU-01 y HU-04 aceptadas y pasadas a Hecho; issues #1, #3, #4 y #8 cerrados.
 - Registrado IMP-02 (sin sesiones del 4 al 10-dic, riesgo R-08 materializado).
 - Burndown actualizado: 14 puntos pendientes (HU-09 y Sprint 3). Informe y matrices al corte 2026-12-11.
+- DEC-10: backlog completado con HU-17 a HU-25 y épica EP-07 (replicación y failover de BD, HA del perímetro, cifrado en reposo, DNS, DHCP, filtrado web, correo, SSH con llaves), fuera del incremento. Informe con tabla de cobertura de los 11 controles mínimos del proyecto.
