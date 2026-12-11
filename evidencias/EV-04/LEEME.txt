@@ -1,1 +1,1 @@
-Evidencia EV-04: guardar aquí capturas/salidas nombradas EV-04_AAAA-MM-DD_descripcion.png (sin contraseñas ni llaves).
+EV-04 (HU-01, CP-04): usuarios -> BD bloqueado (0 conexiones), registro FW-DENEGADO en fw-bun, flujos permitidos funcionan – cumple (2026-12-03). Hora en UTC. Aceptada el 2026-12-11 (AC-07).
