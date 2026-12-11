@@ -1,1 +1,1 @@
-Evidencia EV-02: guardar aquí capturas/salidas nombradas EV-02_AAAA-MM-DD_descripcion.png (sin contraseñas ni llaves).
+EV-02 (HU-14, CP-02): chronyc en pc-usuario y srv-bd; fuente = puerta de enlace (^*), desfase 0,49 ms y 0,19 ms – cumple (2026-12-03). Hora del servidor en UTC. Aceptada el 2026-12-11 (AC-07).
