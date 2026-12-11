@@ -1,1 +1,1 @@
-Evidencia EV-01: guardar aquí capturas/salidas nombradas EV-01_AAAA-MM-DD_descripcion.png (sin contraseñas ni llaves).
+EV-01 (HU-05, CP-01): lista de VM en VirtualBox; las 5 VM del laboratorio y su plantilla base-ubuntu están en el inventario – cumple (2026-12-03). Aceptada el 2026-12-11 (AC-07).
