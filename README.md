@@ -39,7 +39,7 @@ Administración: solo SSH desde el anfitrión (`ssh -p 2222 administrador@127.0.
 | HU-04 | CC-08 | CP-08 | EV-08 | Hecho (aceptada el 2026-12-11) |
 | HU-05 | — | CP-01 | EV-01 | Hecho (aceptada el 2026-12-11) |
 | HU-09 | CC-09 | CP-09 | EV-09 | Hecho (2026-12-11, arrastre del Sprint 2) |
-| HU-07 | CC-05 | CP-05 | EV-05 | Sprint 3 |
+| HU-07 | CC-05 | CP-05 | EV-05 | Hecho (2026-12-12) |
 | HU-03 | CC-06 | CP-06 | EV-06 | Sprint 3 |
 | HU-08 | CC-10 | CP-10 | EV-10 | Sprint 4 (DEC-11) |
 | HU-02 | CC-11 | CP-11 | EV-11 | Sprint 4 (DEC-11) |

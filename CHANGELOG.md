@@ -8,7 +8,7 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 - CC-12 | 2026-12-03 | HU-01 | PostgreSQL: pg_hba solo DMZ con scram-sha-256 | Medio | Restaurar postgresql.conf y pg_hba.conf | Aplicado | b6a28c6
 - CC-08 | 2026-12-03 | HU-04 | keepalived con VIP 192.168.30.10 (portal1 MASTER, portal2 BACKUP) | Medio | Detener keepalived; IP fija en portal1 | Aplicado | e68ff3c, 8e0d815
 - CC-09 | 2026-12-11 | HU-09 | Certificado de CA interna y TLS 1.2+ en ambos nodos (sitio portal, raíz /var/www/html) | Bajo | Instantánea de portal1/portal2; reactivar el sitio default | Aplicado | 47423a0
-- CC-05 | 2026-12-09 | HU-07 | rsyslog central en 192.168.20.20 | Medio | Instantánea de VM | Planificado
+- CC-05 | 2026-12-12 | HU-07 | rsyslog central en 192.168.20.20 (TCP 514); fw-bun, portal1 y portal2 envían todo; regla nftables DMZ -> 192.168.20.20:514 | Medio | Instantánea de VM; borrar /etc/rsyslog.d/10-central.conf y 90-central.conf y la regla 514 | Aplicado | configs/rsyslog
 - CC-06 | 2026-12-10 | HU-03 | AIDE en los nodos del portal | Bajo | Desinstalar AIDE | Planificado
 - CC-10 | 2026-12-10 | HU-08 | pg_dump con hash SHA-256 hacia equipo de respaldo | Medio | Deshabilitar tarea | Planificado
 - CC-11 | 2026-12-11 | HU-02 | Procedimiento de restauración | Bajo | No aplica | Planificado
@@ -24,3 +24,6 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 - Sprint 2 cerrado con 15/17 puntos (88 %); HU-09 cuenta como arrastre en el Sprint 3 (AC-07, AC-08).
 - Issues #5 (HU-07) y #6 (HU-03) alineados con DEC-07 (rsyslog y AIDE) y con el Sprint 3; issue #12 (HU-11) con dependencia HU-01 y Sprint 5 (DEC-11).
 - Matrices e informe al cierre del Sprint 2: HU-09 Hecho, TK-23/TK-24 hechas, CP-09 cumple, CC-09 aplicado, AC-08 realizada, IMP-02 actualizado, métricas (Sprint 3: 2/8; periodo: 19/31) y burndown (12 puntos restantes al 11-dic). TK-25 a TK-27 y CP-10/CP-11 pasan al Sprint 4 (DEC-11). PDF regenerado.
+
+## 2026-12-12
+- HU-07 implementada y probada (CC-05, CP-05 cumple): rsyslog central en srv-bd; evento SSH fallido de portal1 visible con host, usuario y hora sincronizada en 50 s. Evidencia EV-05; issue #5 cerrado. Sprint 3: 5 de 8 puntos.
