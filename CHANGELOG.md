@@ -7,7 +7,7 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 - CC-04 | 2026-12-03 | HU-01 | nftables con denegación por defecto y registro FW-DENEGADO | Alto | nft flush ruleset desde la consola y cargar versión anterior | Aplicado | f3cb51d
 - CC-12 | 2026-12-03 | HU-01 | PostgreSQL: pg_hba solo DMZ con scram-sha-256 | Medio | Restaurar postgresql.conf y pg_hba.conf | Aplicado | b6a28c6
 - CC-08 | 2026-12-03 | HU-04 | keepalived con VIP 192.168.30.10 (portal1 MASTER, portal2 BACKUP) | Medio | Detener keepalived; IP fija en portal1 | Aplicado | e68ff3c, 8e0d815
-- CC-09 | 2026-12-05 | HU-09 | Certificado de CA interna y TLS 1.2+ en ambos nodos | Bajo | Restaurar portal.conf | Planificado
+- CC-09 | 2026-12-11 | HU-09 | Certificado de CA interna y TLS 1.2+ en ambos nodos (sitio portal, raíz /var/www/html) | Bajo | Instantánea de portal1/portal2; reactivar el sitio default | Aplicado | 47423a0
 - CC-05 | 2026-12-09 | HU-07 | rsyslog central en 192.168.20.20 | Medio | Instantánea de VM | Planificado
 - CC-06 | 2026-12-10 | HU-03 | AIDE en los nodos del portal | Bajo | Desinstalar AIDE | Planificado
 - CC-10 | 2026-12-10 | HU-08 | pg_dump con hash SHA-256 hacia equipo de respaldo | Medio | Deshabilitar tarea | Planificado
@@ -20,3 +20,6 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 - Burndown actualizado: 14 puntos pendientes (HU-09 y Sprint 3). Informe y matrices al corte 2026-12-11.
 - DEC-10: backlog completado con HU-17 a HU-25 y épica EP-07 (replicación y failover de BD, HA del perímetro, cifrado en reposo, DNS, DHCP, filtrado web, correo, SSH con llaves), fuera del incremento. Informe con tabla de cobertura de los 11 controles mínimos del proyecto.
 - DEC-11: plan hasta la entrega del 19-dic en tres sprints. Sprint 3 (9-12 dic): HU-09, HU-07, HU-03. Sprint 4 (13-16 dic): HU-08, HU-02, HU-12, HU-20, HU-17, HU-18, HU-19. Sprint 5 (17-19 dic): HU-13, HU-11 y, si hay capacidad, HU-21 a HU-25, HU-10 y HU-16. HU-06 queda fuera. Anfitrión corregido a 8 GB de RAM.
+- HU-09 implementada y probada (CC-09, CP-09 cumple): solo TLS 1.2/1.3 en 192.168.30.11 y .12, TLS 1.1 rechazado y redirección 301 a HTTPS. Evidencia EV-09; issue #9 cerrado. Sprint 3: 2 de 8 puntos.
+- Sprint 2 cerrado con 15/17 puntos (88 %); HU-09 cuenta como arrastre en el Sprint 3 (AC-07, AC-08).
+- Issues #5 (HU-07) y #6 (HU-03) alineados con DEC-07 (rsyslog y AIDE) y con el Sprint 3; issue #12 (HU-11) con dependencia HU-01 y Sprint 5 (DEC-11).
