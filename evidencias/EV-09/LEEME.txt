@@ -1,1 +1,6 @@
-Evidencia EV-09: guardar aquí capturas/salidas nombradas EV-09_AAAA-MM-DD_descripcion.png (sin contraseñas ni llaves).
+EV-09 (HU-09, CP-09, CC-09) – 2026-12-11
+- EV-09_2026-12-11_nmap_portal1.png: nmap ssl-enum-ciphers en 192.168.30.11, solo TLSv1.2 (inicio de la salida).
+- EV-09_2026-12-11_nmap_portal2.png: nmap ssl-enum-ciphers en 192.168.30.12, solo TLSv1.2 (inicio de la salida).
+- EV-09_2026-12-11_tls13_y_rechazo_tls11.png: final de la salida de nmap (TLSv1.3, least strength: A) y openssl s_client -tls1_1 contra 192.168.30.11 rechazado (tlsv1 alert protocol version, alerta 70).
+- EV-09_2026-12-11_redireccion_301.jpg: curl -I http://192.168.30.10 responde 301 con Location https://192.168.30.10/ y /health responde "OK portal1" (prueba ejecutada desde fw-bun).
+Resultado: 0 protocolos obsoletos y redireccion 301 a HTTPS - cumple.
