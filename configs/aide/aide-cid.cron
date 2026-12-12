@@ -1,0 +1,2 @@
+# HU-03 / CC-06 (PLANIFICADO) – /etc/cron.d/aide-cid: revisión programada cada 15 min hacia el registro central
+*/15 * * * * root /usr/bin/aide --config=/etc/aide/aide-cid.conf --check 2>&1 | /usr/bin/logger -t AIDE-CID

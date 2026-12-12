@@ -27,3 +27,5 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 
 ## 2026-12-12
 - HU-07 implementada y probada (CC-05, CP-05 cumple): rsyslog central en srv-bd; evento SSH fallido de portal1 visible con host, usuario y hora sincronizada en 50 s. Evidencia EV-05; issue #5 cerrado. Sprint 3: 5 de 8 puntos.
+- Matrices e informe al corte del 12-dic: HU-07 Hecho (TK-13, TK-14, CP-05, CC-05, AV-07, R-05 tratado, flujo 514), cobertura (3 de 11 controles completos), métricas (Sprint 3: 5/8; periodo: 22/31) y burndown (9 puntos). Corregido en el informe: CP-05/CP-06 quedaban marcados en Sprint 4 por error; ahora CP-10/CP-11 son los del Sprint 4.
+- AC-09 (planeación del Sprint 3) escrita; AC-10 en borrador hasta CP-06. configs/aide con la configuración planificada de HU-03 (CC-06).
