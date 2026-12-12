@@ -23,3 +23,4 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 - HU-09 implementada y probada (CC-09, CP-09 cumple): solo TLS 1.2/1.3 en 192.168.30.11 y .12, TLS 1.1 rechazado y redirección 301 a HTTPS. Evidencia EV-09; issue #9 cerrado. Sprint 3: 2 de 8 puntos.
 - Sprint 2 cerrado con 15/17 puntos (88 %); HU-09 cuenta como arrastre en el Sprint 3 (AC-07, AC-08).
 - Issues #5 (HU-07) y #6 (HU-03) alineados con DEC-07 (rsyslog y AIDE) y con el Sprint 3; issue #12 (HU-11) con dependencia HU-01 y Sprint 5 (DEC-11).
+- Matrices e informe al cierre del Sprint 2: HU-09 Hecho, TK-23/TK-24 hechas, CP-09 cumple, CC-09 aplicado, AC-08 realizada, IMP-02 actualizado, métricas (Sprint 3: 2/8; periodo: 19/31) y burndown (12 puntos restantes al 11-dic). TK-25 a TK-27 y CP-10/CP-11 pasan al Sprint 4 (DEC-11). PDF regenerado.
