@@ -1,0 +1,4 @@
+EV-13 (HU-17, CP-13, CC-14) – 2026-12-14 (UTC)
+- EV-13_2026-12-14_primario_replicacion.png (20:02:13): en srv-bd (primario), data_checksums = on; se inserta la factura 501 "Prueba replica HU-17"; pg_stat_replication muestra la réplica 192.168.20.30 en estado streaming con write_lag 0,0046 s, flush_lag 0,0137 s y replay_lag 0,0252 s (umbral < 5 s).
+- EV-13_2026-12-14_replica.png (20:06:46): en srv-respaldo, instancia replica (PostgreSQL 18, puerto 5433, datos en /respaldos/pg-replica sobre LUKS2): pg_is_in_recovery = t, data_checksums = on, la última factura es 501 "Prueba replica HU-17" y hay 501 registros, igual que el primario.
+Resultado: réplica en streaming con sumas de verificación; el registro de prueba aparece en la réplica con retardo de 0,025 s - cumple.
