@@ -32,3 +32,4 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 
 ## 2026-12-14
 - HU-03 implementada y probada (CC-06, CP-06 cumple): cambio controlado en /etc/nginx/nginx.conf detectado por la revisión programada en 14 min 55 s y enviado al registro central. Evidencia EV-06; issue #6 cerrado. Sprint 3 cerrado con 8/8 puntos (HU-03 terminada después del corte del 12-dic).
+- Matrices e informe al cierre del Sprint 3: HU-03 Hecho (TK-15, TK-16, CP-06, CC-06, AV-04 tratado), cobertura (4 de 11 controles completos), métricas (Sprint 3: 8/8; periodo: 25/31 al 14-dic) y actas AC-10/AC-11. El burndown se mantiene al corte del 12-dic (9 puntos); HU-03 se registra como terminada el 14-dic. PDF regenerado.
