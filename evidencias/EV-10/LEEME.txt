@@ -1,1 +1,5 @@
-Evidencia EV-10: guardar aquí capturas/salidas nombradas EV-10_AAAA-MM-DD_descripcion.png (sin contraseñas ni llaves).
+EV-10 (HU-08, CP-10, CC-10) – 2026-12-14 (UTC)
+- EV-10_2026-12-14_respaldo_ejecutado.png: en srv-respaldo (192.168.20.30, simula la sede Cali), /usr/local/bin/backup_pg.sh genera /respaldos/facturacion/facturacion_2026-12-14_1752.dump con pg_dump desde srv-bd y su SHA-256 (9b4ba185...c4b9b3c1); tarea programada /etc/cron.d/backup_pg a las 02:00.
+- EV-10_2026-12-14_verificacion_hash.png: ls --time-style=full-iso muestra la copia (8683 bytes, 17:52:26) y su .sha256; a las 17:54:45 su antigüedad es 2 min 19 s (RPO <= 24 h) y sha256sum -c responde OK.
+Datos: tabla facturas con 500 registros ficticios; acceso con el rol de solo lectura respaldo (pg_read_all_data) solo desde 192.168.20.30 (pg_hba, scram-sha-256).
+Resultado: copia reciente fuera del servidor de BD con hash verificado - cumple.

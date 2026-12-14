@@ -10,7 +10,7 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 - CC-09 | 2026-12-11 | HU-09 | Certificado de CA interna y TLS 1.2+ en ambos nodos (sitio portal, raíz /var/www/html) | Bajo | Instantánea de portal1/portal2; reactivar el sitio default | Aplicado | 47423a0
 - CC-05 | 2026-12-12 | HU-07 | rsyslog central en 192.168.20.20 (TCP 514); fw-bun, portal1 y portal2 envían todo; regla nftables DMZ -> 192.168.20.20:514 | Medio | Instantánea de VM; borrar /etc/rsyslog.d/10-central.conf y 90-central.conf y la regla 514 | Aplicado | configs/rsyslog
 - CC-06 | 2026-12-14 | HU-03 | AIDE 0.19.2 en portal1 y portal2 (aide-cid.conf, 37 rutas críticas) con revisión cada 15 min hacia el registro central | Bajo | Desinstalar AIDE y borrar /etc/cron.d/aide-cid | Aplicado | configs/aide
-- CC-10 | 2026-12-10 | HU-08 | pg_dump con hash SHA-256 hacia equipo de respaldo | Medio | Deshabilitar tarea | Planificado
+- CC-10 | 2026-12-14 | HU-08 | srv-respaldo (192.168.20.30) con pg_dump diario de facturacion y hash SHA-256 (cron 02:00); rol de solo lectura respaldo y regla pg_hba solo desde 192.168.20.30 | Medio | Deshabilitar /etc/cron.d/backup_pg y quitar la regla pg_hba | Aplicado | configs/respaldo
 - CC-11 | 2026-12-11 | HU-02 | Procedimiento de restauración | Bajo | No aplica | Planificado
 - CC-07 | — | HU-06 | Túneles WireGuard a Cali y Guapi | Medio | — | Cancelado (DEC-08)
 
@@ -33,3 +33,4 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 ## 2026-12-14
 - HU-03 implementada y probada (CC-06, CP-06 cumple): cambio controlado en /etc/nginx/nginx.conf detectado por la revisión programada en 14 min 55 s y enviado al registro central. Evidencia EV-06; issue #6 cerrado. Sprint 3 cerrado con 8/8 puntos (HU-03 terminada después del corte del 12-dic).
 - Matrices e informe al cierre del Sprint 3: HU-03 Hecho (TK-15, TK-16, CP-06, CC-06, AV-04 tratado), cobertura (4 de 11 controles completos), métricas (Sprint 3: 8/8; periodo: 25/31 al 14-dic) y actas AC-10/AC-11. El burndown se mantiene al corte del 12-dic (9 puntos); HU-03 se registra como terminada el 14-dic. PDF regenerado.
+- HU-08 implementada y probada (CC-10, CP-10 cumple): srv-respaldo instalada (simula Cali); copia de facturacion con antigüedad de 2 min 19 s y sha256sum -c OK. Evidencia EV-10; issue #10 cerrado. Sprint 4: 3 de 25 puntos.

@@ -1,0 +1,2 @@
+# HU-08 / CC-10 – srv-respaldo: /etc/cron.d/backup_pg (aplicado el 2026-12-14)
+0 2 * * * administrador /usr/local/bin/backup_pg.sh >> /respaldos/backup_pg.log 2>&1
