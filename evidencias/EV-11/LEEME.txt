@@ -1,1 +1,5 @@
-Evidencia EV-11: guardar aquí capturas/salidas nombradas EV-11_AAAA-MM-DD_descripcion.png (sin contraseñas ni llaves).
+EV-11 (HU-02, CP-11, CC-11) – 2026-12-14 (UTC)
+- EV-11_2026-12-14_original.png: desde srv-respaldo (18:02:03) la base original facturacion en srv-bd tiene 500 registros; la copia facturacion_2026-12-14_1752.dump (8683 bytes, 17:52:26) y su .sha256 están en /respaldos/facturacion/.
+- EV-11_2026-12-14_aislamiento_sin_red.jpg: con el cable de red de srv-respaldo desconectado en VirtualBox, ping a 192.168.20.20 responde "Network is unreachable" (ambiente aislado); primera ejecución de la restauración: hash OK, RTO 2 s, RPO 25 min, 500 registros.
+- EV-11_2026-12-14_restauracion_aislada.png: ejecución limpia de /usr/local/bin/verify_restore.sh (aún sin red): sha256sum -c OK, restauración en facturacion_restore (PostgreSQL local de srv-respaldo, solo localhost), RTO medido 1 s (18:18:53 -> 18:18:54), RPO 26 min, 500 registros restaurados = 500 originales.
+Resultado: RTO <= 60 min, RPO <= 24 h, hash idéntico y mismo número de registros - cumple.
