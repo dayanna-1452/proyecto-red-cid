@@ -1,0 +1,4 @@
+EV-12 (HU-20, CP-12, CC-13) – 2026-12-14 (UTC)
+- EV-12_2026-12-14_luks_srv-bd.png (19:21:55): en srv-bd, /dev/sdb es crypto_LUKS versión 2 y su volumen pgdata (ext4) está montado en /var/lib/postgresql (datos de PostgreSQL 18). Búsqueda del texto "Cliente de prueba" leyendo el disco sin la llave (/dev/sdb): 0 coincidencias; con la llave (/dev/mapper/pgdata): 1500. La base sigue con 500 facturas. Reinicio comprobado: el volumen se abre solo (crypttab con archivo de llave).
+- EV-12_2026-12-14_luks_respaldos.png (19:38:51): en srv-respaldo, /dev/sdb es crypto_LUKS versión 2 y su volumen respaldos (ext4) está montado en /respaldos; las copias 1752 y 1938 verifican con sha256sum -c (OK). Sin la llave: 0 coincidencias; con la llave: 38.
+Resultado: datos de la base y respaldos en LUKS2; sin la llave no se pueden leer - cumple.
