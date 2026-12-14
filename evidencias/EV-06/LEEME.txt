@@ -1,1 +1,6 @@
-Evidencia EV-06: guardar aquí capturas/salidas nombradas EV-06_AAAA-MM-DD_descripcion.png (sin contraseñas ni llaves).
+EV-06 (HU-03, CP-06, CC-06) – 2026-12-14 (UTC)
+- EV-06_2026-12-14_reporte_aide.png: en portal1, a las 15:45:06 UTC se agrega un comentario controlado a /etc/nginx/nginx.conf; aide --check reporta 1 entrada cambiada (/etc/nginx/nginx.conf), tamaño 1547 -> 1573 y SHA256 174YDRL... -> cA6CUPJ...
+- EV-06_2026-12-14_alerta_programada.png: en srv-bd, /var/log/central/portal1.log muestra la revisión programada (cron cada 15 min, etiqueta AIDE-CID): 15:45:01 sin diferencias (antes del cambio) y 16:00:01 "AIDE found differences" en /etc/nginx/nginx.conf -> detección 14 min 55 s después del cambio (umbral 15 min).
+Nota: srv-bd estaba apagada a las 16:00; el reenvío con cola de rsyslog (HU-07) entregó el aviso al encenderla, con su hora original.
+Restauración: línea de prueba eliminada, nginx -t correcto, base de AIDE regenerada (NO differences, 16:08:56).
+Resultado: ruta, cambio de hash y hora en <= 15 min - cumple.

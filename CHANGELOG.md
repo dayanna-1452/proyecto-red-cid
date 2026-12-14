@@ -9,7 +9,7 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 - CC-08 | 2026-12-03 | HU-04 | keepalived con VIP 192.168.30.10 (portal1 MASTER, portal2 BACKUP) | Medio | Detener keepalived; IP fija en portal1 | Aplicado | e68ff3c, 8e0d815
 - CC-09 | 2026-12-11 | HU-09 | Certificado de CA interna y TLS 1.2+ en ambos nodos (sitio portal, raíz /var/www/html) | Bajo | Instantánea de portal1/portal2; reactivar el sitio default | Aplicado | 47423a0
 - CC-05 | 2026-12-12 | HU-07 | rsyslog central en 192.168.20.20 (TCP 514); fw-bun, portal1 y portal2 envían todo; regla nftables DMZ -> 192.168.20.20:514 | Medio | Instantánea de VM; borrar /etc/rsyslog.d/10-central.conf y 90-central.conf y la regla 514 | Aplicado | configs/rsyslog
-- CC-06 | 2026-12-10 | HU-03 | AIDE en los nodos del portal | Bajo | Desinstalar AIDE | Planificado
+- CC-06 | 2026-12-14 | HU-03 | AIDE 0.19.2 en portal1 y portal2 (aide-cid.conf, 37 rutas críticas) con revisión cada 15 min hacia el registro central | Bajo | Desinstalar AIDE y borrar /etc/cron.d/aide-cid | Aplicado | configs/aide
 - CC-10 | 2026-12-10 | HU-08 | pg_dump con hash SHA-256 hacia equipo de respaldo | Medio | Deshabilitar tarea | Planificado
 - CC-11 | 2026-12-11 | HU-02 | Procedimiento de restauración | Bajo | No aplica | Planificado
 - CC-07 | — | HU-06 | Túneles WireGuard a Cali y Guapi | Medio | — | Cancelado (DEC-08)
@@ -29,3 +29,6 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 - HU-07 implementada y probada (CC-05, CP-05 cumple): rsyslog central en srv-bd; evento SSH fallido de portal1 visible con host, usuario y hora sincronizada en 50 s. Evidencia EV-05; issue #5 cerrado. Sprint 3: 5 de 8 puntos.
 - Matrices e informe al corte del 12-dic: HU-07 Hecho (TK-13, TK-14, CP-05, CC-05, AV-07, R-05 tratado, flujo 514), cobertura (3 de 11 controles completos), métricas (Sprint 3: 5/8; periodo: 22/31) y burndown (9 puntos). Corregido en el informe: CP-05/CP-06 quedaban marcados en Sprint 4 por error; ahora CP-10/CP-11 son los del Sprint 4.
 - AC-09 (planeación del Sprint 3) escrita; AC-10 en borrador hasta CP-06. configs/aide con la configuración planificada de HU-03 (CC-06).
+
+## 2026-12-14
+- HU-03 implementada y probada (CC-06, CP-06 cumple): cambio controlado en /etc/nginx/nginx.conf detectado por la revisión programada en 14 min 55 s y enviado al registro central. Evidencia EV-06; issue #6 cerrado. Sprint 3 cerrado con 8/8 puntos (HU-03 terminada después del corte del 12-dic).
