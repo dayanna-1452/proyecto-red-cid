@@ -1,0 +1,12 @@
+# HU-12 / CC-17 – srv-respaldo: /etc/systemd/system/zfs-llave-tanque.service
+# Carga la llave de tanque/respaldos (archivo /etc/zfs/llaves/tanque.key, NO versionado) antes de montar.
+[Unit]
+Description=Cargar la llave ZFS de tanque/respaldos (HU-12)
+After=zfs-import.target
+Before=zfs-mount.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c '/usr/sbin/zfs load-key -a || true'
+[Install]
+WantedBy=zfs-mount.service

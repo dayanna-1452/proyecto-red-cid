@@ -1,0 +1,9 @@
+EV-16 (HU-12, CP-16, CC-17) – 2026-12-15 (hora UTC; Colombia = UTC − 5)
+Pool ZFS "tanque" RAIDZ1 con 3 discos virtuales de 20 GB en srv-respaldo (discos por número de serie, /dev/disk/by-id); dataset tanque/respaldos cifrado AES-256-GCM con archivo de llave y lz4, montado en /zfs/respaldos.
+- EV-16_2026-12-15_pool.png y _pool_verificacion.png: pool ONLINE (0 errores), 38,4 GB disponibles, snapshot tanque/respaldos@prueba-hu12; los 2 respaldos copiados coinciden con su SHA-256 original (Archivos OK: 2).
+- EV-16_2026-12-15_degradado.txt: con srv-respaldo_5.vdi retirado, el pool queda DEGRADED (un disco UNAVAIL) y los 2 respaldos siguen íntegros (Archivos OK: 2).
+- EV-16_2026-12-15_autorreparacion.txt: al reconectar el disco, ZFS hace resilver y el scrub corrige 1 bloque desactualizado (CKSUM 1) sin pérdida de datos.
+- EV-16_2026-12-15_scrub.png: tras zpool clear, scrub repaired 0B with 0 errors; tres discos ONLINE.
+- EV-16_2026-12-15_snapshot.png: se borran los respaldos del dataset (Archivos OK: 0), zfs rollback a @prueba-hu12 y vuelven con hash idéntico (Archivos OK: 2).
+- EV-16_2026-12-15_smart.png: smartctl en el disco virtual: "SMART support is: Unavailable - device lacks SMART capability" (limitación del laboratorio).
+Resultado: el pool degradado no pierde datos; el scrub termina sin errores y el snapshot se restaura con hash idéntico - cumple. SMART no disponible en discos virtuales (documentado).

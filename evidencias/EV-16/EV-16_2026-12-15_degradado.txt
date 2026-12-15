@@ -1,0 +1,24 @@
+EV-16 – srv-respaldo con el disco srv-respaldo_5.vdi retirado en VirtualBox (2026-12-15, ~19:05 UTC)
+
+administrador@srv-respaldo:~$ sudo zpool status tanque; sudo zfs_verificar.sh
+  pool: tanque
+ state: DEGRADED
+status: One or more devices could not be used because the label is missing or
+        invalid.  Sufficient replicas exist for the pool to continue
+        functioning in a degraded state.
+action: Replace the device using 'zpool replace'.
+   see: https://openzfs.github.io/openzfs-docs/msg/ZFS-8000-4J
+  scan: scrub repaired 0B in 00:00:01 with 0 errors on Tue Dec 15 18:55:40 2026
+config:
+
+        NAME                                       STATE     READ WRITE CKSUM
+        tanque                                     DEGRADED     0     0     0
+          raidz1-0                                 DEGRADED     0     0     0
+            ata-VBOX_HARDDISK_VBcf03906e-31efc579  ONLINE       0     0     0
+            14743353852578200935                   UNAVAIL      0     0     0  was /dev/disk/by-id/ata-VBOX_HARDDISK_VBc7861e97-2f646ec9-part1
+            ata-VBOX_HARDDISK_VB0dc8746e-e9a36467  ONLINE       0     0     0
+
+errors: No known data errors
+OK    facturacion_2026-12-14_1752.dump
+OK    facturacion_2026-12-14_1938.dump
+Archivos OK: 2  -  con error: 0

@@ -1,0 +1,3 @@
+# HU-12 / CC-17 – srv-respaldo: /etc/cron.d/zfs-respaldo
+15 2 * * * root /usr/local/bin/zfs_copia.sh >> /var/log/zfs_copia.log 2>&1
+0 3 * * 0 root /usr/sbin/zpool scrub tanque

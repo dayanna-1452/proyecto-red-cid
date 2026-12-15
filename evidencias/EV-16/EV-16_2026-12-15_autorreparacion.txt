@@ -1,0 +1,33 @@
+EV-16 – al volver a conectar el disco (2026-12-15, hora UTC)
+
+1) Primer scrub tras reconectar el disco: ZFS encontró 1 bloque desactualizado en el disco que faltó y lo corrigió con la paridad.
+administrador@srv-respaldo:~$ sudo zpool status tanque
+  pool: tanque
+ state: ONLINE
+status: One or more devices has experienced an unrecoverable error.  An
+        attempt was made to correct the error.  Applications are unaffected.
+action: Determine if the device needs to be replaced, and clear the errors
+        using 'zpool clear' or replace the device with 'zpool replace'.
+   see: https://openzfs.github.io/openzfs-docs/msg/ZFS-8000-9P
+  scan: scrub repaired 0B in 00:00:01 with 0 errors on Tue Dec 15 18:54:33 2026
+config:
+        NAME                                       STATE     READ WRITE CKSUM
+        tanque                                     ONLINE       0     0     0
+          raidz1-0                                 ONLINE       0     0     0
+            ata-VBOX_HARDDISK_VBcf03906e-31efc579  ONLINE       0     0     0
+            ata-VBOX_HARDDISK_VBc7861e97-2f646ec9  ONLINE       0     0     1
+            ata-VBOX_HARDDISK_VB0dc8746e-e9a36467  ONLINE       0     0     0
+errors: No known data errors
+
+2) Registro de ZFS (journalctl -t zed), arranque con el disco de vuelta:
+dic 15 18:53:23 srv-respaldo zed[1372]: eid=1 class=checksum pool='tanque' vdev=ata-VBOX_HARDDISK_VBc7861e97-2f646ec9-part1 size=4096 offset=1252769792 priority=0 err=0 flags=0x200080 bookmark=0:0:0:2
+dic 15 18:53:24 srv-respaldo zed[1438]: eid=4 class=pool_import pool='tanque'
+dic 15 18:53:30 srv-respaldo zed[1646]: eid=7 class=resilver_start pool='tanque'
+dic 15 18:53:31 srv-respaldo zed[1660]: eid=10 class=resilver_finish pool='tanque'
+dic 15 18:54:32 srv-respaldo zed[1913]: eid=11 class=scrub_start pool='tanque'
+dic 15 18:54:33 srv-respaldo zed[1924]: eid=14 class=scrub_finish pool='tanque'
+dic 15 18:55:39 srv-respaldo zed[1996]: eid=16 class=scrub_start pool='tanque'
+dic 15 18:55:40 srv-respaldo zed[2011]: eid=19 class=scrub_finish pool='tanque'
+(“mail not installed”: zed no tiene correo configurado; el aviso de monitoreo se cubre en HU-13.)
+
+3) Después de `zpool clear tanque` y un nuevo scrub: ONLINE, 0 errores en los tres discos (EV-16_2026-12-15_scrub.png).
