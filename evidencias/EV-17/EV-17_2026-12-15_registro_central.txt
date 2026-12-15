@@ -1,0 +1,15 @@
+EV-17 – prueba de alerta (2026-12-15, hora UTC; Colombia = UTC − 5)
+
+Segunda prueba (intervalo de Monit = 30 s):
+administrador@portal1:~$ date -u; sudo systemctl stop nginx
+mar 15 dic 2026 22:21:15 UTC
+
+administrador@srv-bd:~$ sudo grep ALERTA-CID /var/log/central/srv-respaldo.log
+2026-12-15T22:03:21+00:00 srv-respaldo ALERTA-CID: prueba: alerta de prueba HU-13 (prueba)
+2026-12-15T22:09:16+00:00 srv-respaldo ALERTA-CID: portal1: failed protocol test [HTTP] at [192.168.30.11]:443 [TCP/IP TLS] -- Connection refused (Connection failed)
+2026-12-15T22:17:17+00:00 srv-respaldo ALERTA-CID: portal1: connection succeeded to [192.168.30.11]:443 [TCP/IP TLS] (Connection succeeded)
+2026-12-15T22:22:09+00:00 srv-respaldo ALERTA-CID: portal1: failed protocol test [HTTP] at [192.168.30.11]:443 [TCP/IP TLS] -- Connection refused (Connection failed)
+
+Primera prueba (falla 22:06:48, alerta 22:09:16 = 2 min 28 s): no cumplía porque /etc/monit/monitrc seguía con
+"set daemon  120" (el sed inicial no coincidió por los dos espacios). Corregido a "set daemon 30".
+Segunda prueba: falla 22:21:15 → alerta 22:22:09 = 54 s (umbral 2 min) - cumple.

@@ -1,0 +1,39 @@
+# HU-13 / CC-18 – srv-respaldo: /etc/monit/conf.d/cid (aplicado el 2026-12-15)
+# En /etc/monit/monitrc: set daemon 30 (revisión cada 30 s). Alerta tras 2 fallos seguidos y al recuperarse.
+set httpd port 2812 and
+    use address localhost
+    allow localhost
+
+check host portal-vip with address 192.168.30.10
+  if failed port 443 protocol https for 2 cycles then exec "/usr/local/bin/alerta.sh"
+    else if succeeded then exec "/usr/local/bin/alerta.sh"
+
+check host portal1 with address 192.168.30.11
+  if failed port 443 protocol https for 2 cycles then exec "/usr/local/bin/alerta.sh"
+    else if succeeded then exec "/usr/local/bin/alerta.sh"
+
+check host portal2 with address 192.168.30.12
+  if failed port 443 protocol https for 2 cycles then exec "/usr/local/bin/alerta.sh"
+    else if succeeded then exec "/usr/local/bin/alerta.sh"
+
+check host srv-bd with address 192.168.20.20
+  if failed port 5432 protocol pgsql for 2 cycles then exec "/usr/local/bin/alerta.sh"
+    else if succeeded then exec "/usr/local/bin/alerta.sh"
+  if failed port 514 type tcp for 2 cycles then exec "/usr/local/bin/alerta.sh"
+    else if succeeded then exec "/usr/local/bin/alerta.sh"
+
+check host firewall-vip with address 192.168.20.1
+  if failed ping for 2 cycles then exec "/usr/local/bin/alerta.sh"
+    else if succeeded then exec "/usr/local/bin/alerta.sh"
+
+check program replica with path "/usr/bin/pg_isready -q -p 5433"
+  if status != 0 for 2 cycles then exec "/usr/local/bin/alerta.sh"
+    else if succeeded then exec "/usr/local/bin/alerta.sh"
+
+check program zfs-tanque with path "/usr/local/bin/chk_zfs.sh"
+  if status != 0 for 2 cycles then exec "/usr/local/bin/alerta.sh"
+    else if succeeded then exec "/usr/local/bin/alerta.sh"
+
+check filesystem respaldos with path /respaldos
+  if space usage > 85% then exec "/usr/local/bin/alerta.sh"
+    else if succeeded then exec "/usr/local/bin/alerta.sh"

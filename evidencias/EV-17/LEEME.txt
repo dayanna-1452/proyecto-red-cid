@@ -1,0 +1,8 @@
+EV-17 (HU-13, CP-17, CC-18) – 2026-12-15 (hora UTC; Colombia = UTC − 5)
+Monit 5.35.2 en srv-respaldo revisa cada 30 s y alerta tras 2 fallos seguidos (y al recuperarse) mediante /usr/local/bin/alerta.sh: registro con etiqueta ALERTA-CID (reenviado al registro central de srv-bd) y notificación push por ntfy.sh (tema privado, no versionado).
+- EV-17_2026-12-15_monit_ok.png: 9 servicios vigilados en OK (portal-vip, portal1, portal2, srv-bd 5432/514, firewall-vip, réplica 5433, RAIDZ, disco /respaldos, sistema).
+- EV-17_2026-12-15_monit_portal1_caido.png: con nginx detenido en portal1, Monit marca portal1 "Connection failed" y portal-vip sigue OK (keepalived pasó la IP virtual a portal2).
+- EV-17_2026-12-15_alerta_celular.png: notificación "Alerta CID – portal1: failed protocol test … Connection refused" en el celular (5:09 p. m., primera prueba).
+- EV-17_2026-12-15_recuperacion_celular.png: notificación "portal1: connection succeeded" al volver a iniciar nginx (5:17 p. m.).
+- EV-17_2026-12-15_registro_central.txt: hora de la falla y líneas ALERTA-CID en /var/log/central/srv-respaldo.log.
+Resultado: primera prueba 2 min 28 s (intervalo mal configurado, corregido); segunda prueba falla 22:21:15 → alerta 22:22:09 = 54 s (umbral 2 min) - cumple.
