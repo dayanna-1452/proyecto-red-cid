@@ -1,0 +1,21 @@
+EV-15 – salida de consola en fw-bun2 tras volver a encender fw-bun (2026-12-15, hora UTC)
+
+administrador@fw-bun2:~$ ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+enp0s3           UP             10.0.2.15/24 metric 100 fe80::a00:27ff:fe81:c978/64
+enp0s8           UP             192.168.10.3/24 fe80::a00:27ff:fe1d:8837/64
+enp0s9           UP             192.168.20.3/24 fe80::a00:27ff:fe7b:f9b4/64
+enp0s10          UP             192.168.30.3/24 fe80::a00:27ff:fe0a:ad16/64
+administrador@fw-bun2:~$ journalctl -u keepalived --since "-20 min" --no-pager
+dic 15 17:33:48 fw-bun2 Keepalived_vrrp[1071]: (FW_USR) Entering BACKUP STATE (init)
+dic 15 17:33:48 fw-bun2 Keepalived_vrrp[1071]: (FW_SRV) Entering BACKUP STATE (init)
+dic 15 17:33:48 fw-bun2 Keepalived_vrrp[1071]: (FW_DMZ) Entering BACKUP STATE (init)
+dic 15 17:41:41 fw-bun2 Keepalived_vrrp[1071]: (FW_DMZ) Entering MASTER STATE
+dic 15 17:41:41 fw-bun2 Keepalived_vrrp[1071]: VRRP_Group(FW) Syncing instances to MASTER state
+dic 15 17:41:41 fw-bun2 Keepalived_vrrp[1071]: (FW_USR) Entering MASTER STATE
+dic 15 17:41:41 fw-bun2 Keepalived_vrrp[1071]: (FW_SRV) Entering MASTER STATE
+dic 15 17:51:42 fw-bun2 Keepalived_vrrp[1071]: (FW_DMZ) Master received advert from 192.168.30.2 with higher priority 110, ours 100
+dic 15 17:51:42 fw-bun2 Keepalived_vrrp[1071]: (FW_DMZ) Entering BACKUP STATE
+dic 15 17:51:42 fw-bun2 Keepalived_vrrp[1071]: VRRP_Group(FW) Syncing instances to BACKUP state
+dic 15 17:51:42 fw-bun2 Keepalived_vrrp[1071]: (FW_USR) Entering BACKUP STATE
+dic 15 17:51:42 fw-bun2 Keepalived_vrrp[1071]: (FW_SRV) Entering BACKUP STATE

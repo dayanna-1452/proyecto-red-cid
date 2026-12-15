@@ -1,0 +1,8 @@
+EV-15 (HU-19, CP-15, CC-16) – 2026-12-15 (hora UTC; Colombia = UTC − 5)
+Estado inicial: fw-bun con 192.168.x.2 + IP virtual 192.168.x.1 en las tres redes (MASTER, prioridad 110); fw-bun2 solo con 192.168.x.3 y keepalived en BACKUP STATE desde 17:33:48.
+- EV-15_2026-12-15_ping_antes.jpg: desde pc-usuario (sesión abierta a través de fw-bun2), ping -i 0.2 -D 1.1.1.1 respondiendo sin cortes por la puerta de enlace virtual.
+- Apagado abrupto de fw-bun (VirtualBox: Apagar la máquina). En el ping se pierden las respuestas icmp_seq 90 a 106 (17 × 0,2 s): interrupción ≈ 3,6 s, entre ~17:41:37,8 y ~17:41:41,4.
+- EV-15_2026-12-15_fw-bun2_master.jpg: fw-bun2 entra en MASTER STATE a las 17:41:41 en las tres instancias (grupo FW) y queda con 192.168.x.3 + 192.168.x.1.
+- EV-15_2026-12-15_ping_despues.jpg y EV-15_2026-12-15_ping_resumen.jpg: el ping continúa por fw-bun2; resumen 457 enviados, 428 recibidos (las 12 pérdidas restantes son sueltas, p. ej. 323, 339 y 340, por la red NAT de VirtualBox).
+- EV-15_2026-12-15_vuelta.txt: al encender de nuevo fw-bun (17:51:42) fw-bun2 recibe su anuncio con prioridad 110 y vuelve a BACKUP; queda solo con .3.
+Resultado: la IP virtual pasa al firewall pasivo y el equipo de usuarios sigue saliendo a Internet con una interrupción de ≈ 3,6 s (umbral 5 s) - cumple.
