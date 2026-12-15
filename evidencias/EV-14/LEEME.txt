@@ -1,0 +1,6 @@
+EV-14 (HU-18, CP-14, CC-15) – 2026-12-15 (UTC)
+- EV-14_2026-12-15_antes.png: en srv-bd (primario) se confirma la factura 502 "Antes de la falla HU-18"; 502 registros; la réplica 192.168.20.30 está en streaming con replay_lag 0,011 s.
+- EV-14_2026-12-15_falla.png (16:13:10 UTC): se detiene el primario (systemctl stop postgresql@18-main); pg_lsclusters muestra 18 main 5432 down.
+- EV-14_2026-12-15_promocion.png: en srv-respaldo, scripts/promover_replica.sh comprueba que el primario no responde, promueve la réplica (pg_promote = t, pg_is_in_recovery = f), acepta una escritura (factura 535; el salto de id se debe a la reserva de valores de la secuencia), conserva la factura 502 y cuenta 503 registros. Inicio 16:14:28, fin 16:14:31 (3 s).
+- EV-14_2026-12-15_vuelta.png: vuelta a la normalidad: srv-bd de nuevo primario y réplica reconstruida con pg_basebackup -R; pg_is_in_recovery = t y 502 registros (la escritura de prueba de la réplica promovida se descarta).
+Resultado: desde la falla (16:13:10) hasta aceptar escrituras (16:14:31) pasaron 81 s (1 min 21 s), umbral 5 min; ninguna transacción confirmada se perdió (RPO 0) - cumple.

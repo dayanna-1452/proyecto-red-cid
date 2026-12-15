@@ -17,3 +17,24 @@
 ## Prueba (CP-13)
 Primario: `SHOW data_checksums;` + `INSERT` de prueba + `SELECT client_addr, state, write_lag, flush_lag, replay_lag FROM pg_stat_replication;`
 Réplica: `SELECT pg_is_in_recovery();` (t) + última factura + conteo igual al primario.
+
+# Failover: promover la réplica (HU-18 / CC-15, probado el 2026-12-15)
+
+## Procedimiento ante la caída de srv-bd
+1. Confirmar que srv-bd no da servicio (el script lo comprueba con `pg_isready` y se detiene si el primario responde, para evitar dos primarios).
+2. En srv-respaldo: `sudo promover_replica.sh` (scripts/promover_replica.sh). Promueve con `pg_promote`, verifica `pg_is_in_recovery() = f`, hace una escritura de prueba, comprueba la última transacción confirmada y mide la duración.
+3. Redirigir las aplicaciones a 192.168.20.30:5433 (en el laboratorio el portal sigue apuntando a srv-bd; queda como paso manual documentado: listen_addresses, pg_hba para 192.168.30.11/12 y regla DMZ → 192.168.20.30:5433 en fw-bun).
+
+## Vuelta a la normalidad (failback usado en el laboratorio)
+1. srv-respaldo: `sudo pg_ctlcluster 18 replica stop` (siempre primero: nunca dos primarios).
+2. srv-bd: `sudo systemctl start postgresql@18-main` y `SELECT pg_drop_replication_slot('replica_respaldo');`
+3. srv-respaldo: vaciar /respaldos/pg-replica, `pg_basebackup -R -X stream -C -S replica_respaldo`, `pg_ctlcluster 18 replica start`.
+Las escrituras hechas en la réplica promovida se descartan con este método; en producción se usaría `pg_rewind` para invertir los papeles sin perderlas.
+
+## Notas
+- En Ubuntu 26.04 `systemctl stop postgresql` no detuvo el clúster; se usa la unidad `postgresql@18-main`.
+- Tras un reinicio de srv-respaldo la réplica quedaba en `down` porque arrancaba antes de montar /respaldos (LUKS). Corregido con configs/postgresql/systemd/montaje.conf (`RequiresMountsFor=/respaldos`).
+- Las secuencias se replican por bloques: tras la promoción el siguiente id puede saltar (535); no hay pérdida de datos.
+
+## Prueba (CP-14) – resultado
+Falla 16:13:10 UTC → escrituras aceptadas 16:14:31 UTC: 81 s (umbral 5 min). Factura 502 confirmada antes de la falla presente; 503 registros tras la escritura de prueba. Evidencia EV-14.
