@@ -1,0 +1,25 @@
+EV-18 – registro de OpenVPN en fw-bun (journalctl -u openvpn-server@gestion), hora UTC
+
+1) Código no válido (antes de corregir la ruta del secreto) – la VPN rechaza la conexión aunque el certificado es válido:
+dic 15 23:43:47 fw-bun openvpn[1032]: udp4:10.0.2.2:54242 VERIFY OK: depth=1, CN=CA-VPN-CID
+dic 15 23:43:47 fw-bun openvpn[1032]: udp4:10.0.2.2:54242 VERIFY OK: depth=0, CN=administrador
+dic 15 23:43:47 fw-bun openvpn(pam_google_auth)[1080]: Invalid verification code for administrador
+dic 15 23:43:47 fw-bun openvpn[1080]: PLUGIN AUTH-PAM: BACKGROUND: user 'administrador' failed to authenticate: Authentication failure
+dic 15 23:43:47 fw-bun openvpn[1032]: udp4:10.0.2.2:54242 TLS Auth Error: Auth Username/Password verification failed for peer
+dic 15 23:43:47 fw-bun openvpn[1032]: udp4:10.0.2.2:54242 SENT CONTROL [administrador]: 'AUTH_FAILED' (status=1)
+dic 15 23:43:47 fw-bun openvpn[1032]: udp4:10.0.2.2:54242 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519
+
+2) Certificado + frase secreta + código TOTP correcto – conexión aceptada y dirección de la red de gestión:
+dic 16 00:01:09 fw-bun openvpn(pam_google_auth)[2242]: Accepted google_authenticator for administrador
+dic 16 00:01:09 fw-bun openvpn[2238]: udp4:10.0.2.2:51948 PLUGIN_CALL: POST /usr/lib/x86_64-linux-gnu/openvpn/plugins/openvpn-plugin-auth-pam.so/PLUGIN_AUTH_USER_PASS_VERIFY status=0
+dic 16 00:01:09 fw-bun openvpn[2238]: udp4:10.0.2.2:51948 TLS: Username/Password authentication succeeded for username 'administrador' [CN SET]
+dic 16 00:01:09 fw-bun openvpn[2238]: udp4:10.0.2.2:51948 [administrador] Peer Connection Initiated with [AF_INET]10.0.2.2:51948
+dic 16 00:01:09 fw-bun openvpn[2238]: administrador/udp4:10.0.2.2:51948 MULTI: primary virtual IP for administrador/udp4:10.0.2.2:51948: 192.168.99.2
+dic 16 00:01:09 fw-bun openvpn[2238]: administrador/udp4:10.0.2.2:51948 SENT CONTROL [administrador]: 'PUSH_REPLY,route 192.168.10.0 255.255.255.0,route 192.168.20.0 255.255.255.0,route 192.168.30.0 255.255.255.0,route-gateway 192.168.99.1,topology subnet,ping 10,ping-restart 60,ifconfig 192.168.99.2 255.255.255.0,peer-id 0,cipher AES-256-GCM,...'
+
+3) Desde Windows con la VPN conectada:
+PS C:\Users\arroy> ssh administrador@192.168.20.20      -> entra a srv-bd (sesión cerrada con exit: "Connection to 192.168.20.20 closed.")
+PS C:\Users\arroy> Test-NetConnection 192.168.20.20 -Port 5432
+ADVERTENCIA: TCP connect to (192.168.20.20 : 5432) failed
+ADVERTENCIA: Ping to 192.168.20.20 failed with status: TimedOut
+(por la VPN solo pasa SSH: ni el puerto de la base de datos ni ICMP)

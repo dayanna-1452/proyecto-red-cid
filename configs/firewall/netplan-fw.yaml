@@ -6,5 +6,5 @@ network:
   ethernets:
     enp0s3: {dhcp4: true}                    # WAN (NAT de VirtualBox)
     enp0s8: {addresses: [192.168.10.2/24]}   # usuarios   (fw-bun2: 192.168.10.3/24)
-    enp0s9: {addresses: [192.168.20.2/24]}   # servidores (fw-bun2: 192.168.20.3/24)
+    enp0s9: {addresses: [192.168.20.2/24]}   # servidores (fw-bun2: 192.168.20.3/24 + routes: [{to: 192.168.99.0/24, via: 192.168.20.2}], HU-11)
     enp0s10: {addresses: [192.168.30.2/24]}  # dmz        (fw-bun2: 192.168.30.3/24)

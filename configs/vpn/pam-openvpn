@@ -1,0 +1,4 @@
+# HU-11 / CC-19 – fw-bun: /etc/pam.d/openvpn
+# la VPN exige el codigo TOTP (segundo factor); secreto en /etc/openvpn/google-auth/<usuario> (root, 600; NO versionado)
+auth    required pam_google_authenticator.so secret=/etc/openvpn/google-auth/${USER} user=root
+account required pam_permit.so
