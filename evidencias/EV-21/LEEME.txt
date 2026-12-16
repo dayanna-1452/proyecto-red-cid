@@ -1,0 +1,6 @@
+EV-21 (HU-23, CP-21, CC-22) – Filtrado web por categorías (RPZ), 2026-12-16 (hora UTC; Colombia = UTC − 5)
+- EV-21_2026-12-16_categorias_bloqueadas.png (W1): desde pc-usuario, bet365.com y www.thepiratebay.org → NXDOMAIN en ns1 (192.168.10.2) y ns2 (192.168.10.3); google.com resuelve.
+- EV-21_2026-12-16_dns_externo_bloqueado.png (W2): consultas de pc-usuario a 1.1.1.1 y 8.8.8.8 bloqueadas en fw-bun y registradas con prefijo FW-DNS-EXTERNO (02:08:12 y 02:08:15).
+- EV-21_2026-12-16_registro_bloqueos.png (W3): registro de cada bloqueo en named: cliente 192.168.10.10, dominio, "rpz QNAME NXDOMAIN rewrite … via … rpz.cid.lab".
+- EV-21_2026-12-16_webfilter.txt: salida completa, incluida la transferencia de la zona rpz a fw-bun2 con TSIG.
+Resultado: cumple.
