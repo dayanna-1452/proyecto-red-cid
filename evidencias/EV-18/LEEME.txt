@@ -1,0 +1,10 @@
+EV-18 (HU-11, CP-18, CC-19) – 2026-12-15/16 (hora UTC; Colombia = UTC − 5)
+VPN de gestión OpenVPN en fw-bun (UDP 1194) → red 192.168.99.0/24; factores: certificado de cliente con llave cifrada por frase secreta + código TOTP (Google Authenticator) validado por PAM. Cliente: OpenVPN Connect 3.9 en Windows.
+- EV-18_2026-12-15_codigo_falso.png: con código no válido, "Authentication failed – User authentication failed".
+- EV-18_2026-12-15_vpn_conectada.png: con el código del celular, "Securely Connected!".
+- EV-18_2026-12-15_registro_vpn.png y EV-18_2026-12-15_registro_vpn.txt: fw-bun registra "Invalid verification code … AUTH_FAILED" y luego "Accepted google_authenticator for administrador", "Peer Connection Initiated", IP 192.168.99.2, rutas a las tres redes y AES-256-GCM.
+- EV-18_2026-12-15_ssh_por_vpn.png: desde Windows, por la VPN, SSH directo a srv-bd (192.168.20.20).
+- EV-18_2026-12-15_solo_gestion.png: por la VPN (SourceAddress 192.168.99.2) el puerto 5432 de srv-bd y el ping fallan: solo se permite SSH (TcpTestSucceeded False).
+- EV-18_2026-12-15_sin_vpn_rechazado.png: sin VPN, ssh -p 2222 al anfitrión → "Connection timed out" (se retiró el SSH por la WAN en fw-bun y fw-bun2).
+- EV-18_2026-12-15_desde_usuarios_rechazado.png: desde pc-usuario (red de usuarios), SSH a srv-bd (192.168.20.20) y a fw-bun (192.168.10.2) → "Connection timed out".
+Resultado: sin VPN la administración es rechazada (desde Internet y desde usuarios); la VPN exige el segundo factor y solo da acceso SSH de gestión - cumple.
