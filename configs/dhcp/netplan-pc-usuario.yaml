@@ -1,0 +1,7 @@
+# HU-22 / CC-21 – pc-usuario: /etc/netplan/01-lab.yaml (desde el 2026-12-16; copia de la versión fija en /root/01-lab.yaml.estatico)
+# Recibe por DHCP la IP reservada 192.168.10.10, la puerta de enlace virtual .1 y los DNS .2 y .3
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: true

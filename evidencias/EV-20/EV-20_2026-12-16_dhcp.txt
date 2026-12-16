@@ -1,0 +1,14 @@
+EV-20 (HU-22, CP-20, CC-21) – DHCP con reserva y respaldo, 2026-12-16 (hora UTC)
+
+1) pc-usuario recibe por DHCP la IP reservada, los DNS y la puerta de enlace virtual:
+administrador@pc-usuario:~$ ip -br a show enp0s3; resolvectl dns enp0s3; ip route | grep default
+enp0s3           UP             192.168.10.10/24 metric 100 fe80::a00:27ff:fe24:1d91/64
+Link 2 (enp0s3): 192.168.10.2 192.168.10.3
+default via 192.168.10.1 dev enp0s3 proto dhcp src 192.168.10.10 metric 100
+
+2) Con kea-dhcp4-server detenido en fw-bun, pc-usuario vuelve a pedir dirección (networkctl reconfigure) y responde fw-bun2:
+dic 16 01:57:05 fw-bun2 kea-dhcp4[2760]: INFO  [kea-dhcp4.leases...] DHCP4_LEASE_OFFER [hwtype=1 08:00:27:24:1d:91], ... tid=0xce6d8882: lease 192.168.10.10 will be offered
+dic 16 01:57:05 fw-bun2 kea-dhcp4[2760]: INFO  [kea-dhcp4.leases...] DHCP4_LEASE_ALLOC [hwtype=1 08:00:27:24:1d:91], ... tid=0xce6d8882: lease 192.168.10.10 has been allocated for 3600 seconds
+(01:55:27: ofertas previas de fw-bun2 al aplicar netplan, cuando ambos servidores estaban activos)
+
+Resultado: con un servidor detenido, el equipo recibe su reserva de su segmento en < 1 s (umbral 10 s) y el evento queda registrado - cumple.
