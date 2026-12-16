@@ -1,0 +1,27 @@
+EV-17 – prueba de UMBRAL (control mínimo 11: "alerta recibida ante la superación de un umbral") – 2026-12-16, hora UTC
+
+Umbral configurado en Monit (srv-respaldo, /etc/monit/conf.d/cid):
+  check filesystem respaldos with path /respaldos
+    if space usage > 85% then exec "/usr/local/bin/alerta.sh" else if succeeded then exec "/usr/local/bin/alerta.sh"
+
+1) Estado inicial:
+administrador@srv-respaldo:~$ df -h /respaldos
+Filesystem             Size  Used Avail Use% Mounted on
+/dev/mapper/respaldos  5.8G   65M  5.4G   2% /respaldos
+
+2) Se supera el umbral (archivo de relleno hasta el 90 % del volumen):
+administrador@srv-respaldo:~$ date -u; sudo fallocate -l $N /respaldos/relleno_umbral.bin; df -h /respaldos
+Wed Dec 16 00:58:28 UTC 2026
+Filesystem             Size  Used Avail Use% Mounted on
+/dev/mapper/respaldos  5.8G  5.2G  268M  96% /respaldos
+(df descuenta el 5 % reservado; Monit calcula 90,0 %)
+
+3) Alerta en el registro central (srv-bd, /var/log/central/srv-respaldo.log) y en el celular (ntfy):
+2026-12-16T00:58:42+00:00 srv-respaldo ALERTA-CID: respaldos: space usage 90.0% matches resource limit [space usage > 85.0%] (Resource limit matched)
+
+4) Se borra el relleno y llega la recuperación:
+administrador@srv-respaldo:~$ sudo rm /respaldos/relleno_umbral.bin; df -h /respaldos
+/dev/mapper/respaldos  5.8G   65M  5.4G   2% /respaldos
+2026-12-16T01:02:43+00:00 srv-respaldo ALERTA-CID: respaldos: space usage test succeeded [current space usage = 1.1%] (Resource limit succeeded)
+
+Resultado: umbral superado 00:58:28 → alerta 00:58:42 (14 s; umbral de tiempo 2 min) y alerta de recuperación al volver bajo el 85 % - cumple.

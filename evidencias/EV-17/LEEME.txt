@@ -6,3 +6,4 @@ Monit 5.35.2 en srv-respaldo revisa cada 30 s y alerta tras 2 fallos seguidos (y
 - EV-17_2026-12-15_recuperacion_celular.png: notificación "portal1: connection succeeded" al volver a iniciar nginx (5:17 p. m.).
 - EV-17_2026-12-15_registro_central.txt: hora de la falla y líneas ALERTA-CID en /var/log/central/srv-respaldo.log.
 Resultado: primera prueba 2 min 28 s (intervalo mal configurado, corregido); segunda prueba falla 22:21:15 → alerta 22:22:09 = 54 s (umbral 2 min) - cumple.
+- EV-17_2026-12-16_umbral.txt: prueba de UMBRAL – /respaldos llenado al 90 % (umbral 85 %) a las 00:58:28 UTC; alerta "space usage 90.0% matches resource limit" a las 00:58:42 (14 s) y recuperación a las 01:02:43 al borrar el relleno.
