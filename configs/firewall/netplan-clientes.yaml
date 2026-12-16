@@ -1,5 +1,5 @@
 # CC-03 / HU-01 – /etc/netplan/01-lab.yaml en los equipos internos (ejemplo: srv-bd)
-# pc-usuario 192.168.10.10 gw .10.1 · srv-bd 192.168.20.20 gw .20.1 · portal1 192.168.30.11 / portal2 192.168.30.12 gw .30.1
+# pc-usuario 192.168.10.10 gw .10.1 (DNS 192.168.10.2 y .3, search cid.lab desde HU-21) · srv-bd 192.168.20.20 gw .20.1 · portal1 192.168.30.11 / portal2 192.168.30.12 gw .30.1
 network:
   version: 2
   ethernets:

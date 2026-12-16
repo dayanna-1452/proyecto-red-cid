@@ -1,0 +1,14 @@
+; HU-21 / CC-20 – fw-bun: /etc/bind/db.192.168 (zona inversa 168.192.in-addr.arpa para 192.168.0.0/16)
+$TTL 3600
+@   IN SOA ns1.cid.lab. admin.cid.lab. ( 2026121701 3600 900 604800 300 )
+    IN NS ns1.cid.lab.
+    IN NS ns2.cid.lab.
+10.10 IN PTR pc-usuario.cid.lab.
+1.20  IN PTR gw.cid.lab.
+2.20  IN PTR fw-bun.cid.lab.
+3.20  IN PTR fw-bun2.cid.lab.
+20.20 IN PTR srv-bd.cid.lab.
+30.20 IN PTR srv-respaldo.cid.lab.
+10.30 IN PTR portal.cid.lab.
+11.30 IN PTR portal1.cid.lab.
+12.30 IN PTR portal2.cid.lab.

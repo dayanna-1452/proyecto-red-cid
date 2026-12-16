@@ -1,0 +1,16 @@
+// HU-21 / CC-20 – fw-bun2 (ns2, secundario): /etc/bind/named.conf.local
+// Copia las zonas de fw-bun firmando la transferencia con la llave TSIG (misma llave, NO versionada).
+include "/etc/bind/clave-transferencia.key";
+server 192.168.20.2 { keys { clave-transferencia; }; };
+zone "cid.lab" {
+  type secondary;
+  primaries { 192.168.20.2 key clave-transferencia; };
+  file "db.cid.lab";
+  allow-transfer { none; };
+};
+zone "168.192.in-addr.arpa" {
+  type secondary;
+  primaries { 192.168.20.2 key clave-transferencia; };
+  file "db.192.168";
+  allow-transfer { none; };
+};

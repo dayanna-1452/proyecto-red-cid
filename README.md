@@ -52,7 +52,7 @@ Administración: solo SSH desde el anfitrión (`ssh -p 2222 administrador@127.0.
 | HU-18 | CC-15 | CP-14 | EV-14 | Hecho (2026-12-15) |
 | HU-19 | CC-16 | CP-15 | EV-15 | Hecho (2026-12-15) |
 | HU-20 | CC-13 | CP-12 | EV-12 | Hecho (2026-12-14) |
-| HU-21 | — | — | — | Sprint 5, si hay capacidad (DEC-11) |
+| HU-21 | CC-20 | CP-19 | EV-19 | Hecho (2026-12-16) |
 | HU-22 | — | — | — | Sprint 5, si hay capacidad (DEC-11) |
 | HU-23 | — | — | — | Sprint 5, si hay capacidad (DEC-11) |
 | HU-24 | — | — | — | Sprint 5, si hay capacidad (DEC-11) |

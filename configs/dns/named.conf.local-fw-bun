@@ -1,0 +1,15 @@
+// HU-21 / CC-20 – fw-bun (ns1, primario): /etc/bind/named.conf.local
+// /etc/bind/clave-transferencia.key (tsig-keygen -a hmac-sha256) NO se versiona: secret "<SECRETO>"
+include "/etc/bind/clave-transferencia.key";
+zone "cid.lab" {
+  type primary;
+  file "/etc/bind/db.cid.lab";
+  allow-transfer { key clave-transferencia; };
+  also-notify { 192.168.20.3 key clave-transferencia; };
+};
+zone "168.192.in-addr.arpa" {
+  type primary;
+  file "/etc/bind/db.192.168";
+  allow-transfer { key clave-transferencia; };
+  also-notify { 192.168.20.3 key clave-transferencia; };
+};

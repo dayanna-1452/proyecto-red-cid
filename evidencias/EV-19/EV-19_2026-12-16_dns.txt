@@ -1,0 +1,47 @@
+EV-19 (HU-21, CP-19, CC-20) – DNS interno cid.lab, 2026-12-16 (hora UTC; Colombia = UTC − 5)
+
+A) Resolución directa, inversa y recursiva desde pc-usuario (DNS 192.168.10.2 y .3):
+administrador@pc-usuario:~$ dig portal.cid.lab +short; dig -x 192.168.20.20 +short; dig google.com +short
+192.168.30.10
+srv-bd.cid.lab.
+172.217.162.110
+
+B) Con named detenido en fw-bun (ns1), responde el secundario (ns2, fw-bun2):
+administrador@pc-usuario:~$ dig @192.168.10.2 portal.cid.lab +time=2 +tries=1; dig @192.168.10.3 portal.cid.lab +short; dig portal.cid.lab +short
+;; communications error to 192.168.10.2#53: connection refused
+;; no servers could be reached
+192.168.30.10
+192.168.30.10
+
+C) Transferencia de zona: sin llave rechazada, con la llave TSIG aceptada:
+(sin llave) dig @192.168.20.2 cid.lab AXFR  ->  ; Transfer failed.
+administrador@fw-bun2:~$ sudo dig @192.168.20.2 -y "hmac-sha256:clave-transferencia:<SECRETO>" cid.lab AXFR
+cid.lab.                3600    IN      SOA     ns1.cid.lab. admin.cid.lab. 2026121701 3600 900 604800 300
+cid.lab.                3600    IN      NS      ns1.cid.lab.
+cid.lab.                3600    IN      NS      ns2.cid.lab.
+fw-bun.cid.lab.         3600    IN      A       192.168.20.2
+fw-bun2.cid.lab.        3600    IN      A       192.168.20.3
+gw.cid.lab.             3600    IN      A       192.168.20.1
+ns1.cid.lab.            3600    IN      A       192.168.20.2
+ns2.cid.lab.            3600    IN      A       192.168.20.3
+pc-usuario.cid.lab.     3600    IN      A       192.168.10.10
+portal.cid.lab.         3600    IN      A       192.168.30.10
+portal1.cid.lab.        3600    IN      A       192.168.30.11
+portal2.cid.lab.        3600    IN      A       192.168.30.12
+srv-bd.cid.lab.         3600    IN      A       192.168.20.20
+srv-respaldo.cid.lab.   3600    IN      A       192.168.20.30
+cid.lab.                3600    IN      SOA     ns1.cid.lab. admin.cid.lab. 2026121701 3600 900 604800 300
+clave-transferencia.    0       ANY     TSIG    hmac-sha256. 1797385101 300 32 (firma) 44116 NOERROR 0
+;; SERVER: 192.168.20.2#53(192.168.20.2) (TCP)
+;; WHEN: Wed Dec 16 01:38:21 UTC 2026
+;; XFR size: 15 records (messages 1, bytes 518)
+
+D) Recursión desde fuera de las redes internas rechazada (consulta con origen en la WAN de fw-bun):
+administrador@fw-bun:~$ dig -b 10.0.2.15 @10.0.2.15 google.com
+;; ->>HEADER<<- opcode: QUERY, status: REFUSED, id: 31769
+;; WARNING: recursion requested but not available
+; EDE: 18 (Prohibited)
+; EDE: 20 (Not Authoritative): (recursion disabled)
+;; WHEN: Wed Dec 16 01:40:04 UTC 2026
+
+Resultado: zona directa e inversa, secundario operativo con el primario detenido, transferencias solo con TSIG y recursión restringida a las redes internas - cumple.

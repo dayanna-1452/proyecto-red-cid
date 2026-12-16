@@ -1,0 +1,16 @@
+; HU-21 / CC-20 – fw-bun: /etc/bind/db.cid.lab (zona directa)
+$TTL 3600
+@   IN SOA ns1.cid.lab. admin.cid.lab. ( 2026121701 3600 900 604800 300 )
+    IN NS ns1.cid.lab.
+    IN NS ns2.cid.lab.
+ns1          IN A 192.168.20.2
+ns2          IN A 192.168.20.3
+gw           IN A 192.168.20.1
+fw-bun       IN A 192.168.20.2
+fw-bun2      IN A 192.168.20.3
+pc-usuario   IN A 192.168.10.10
+srv-bd       IN A 192.168.20.20
+srv-respaldo IN A 192.168.20.30
+portal       IN A 192.168.30.10
+portal1      IN A 192.168.30.11
+portal2      IN A 192.168.30.12
