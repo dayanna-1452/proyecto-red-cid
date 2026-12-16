@@ -1,4 +1,4 @@
-// HU-21 / CC-20 – fw-bun y fw-bun2: /etc/bind/named.conf.options (aplicado el 2026-12-16)
+// HU-21 / CC-20 + HU-23 / CC-22 – fw-bun y fw-bun2: /etc/bind/named.conf.options (aplicado el 2026-12-16)
 // Recursión y consultas solo para las redes internas; sin transferencias por defecto.
 acl internas { 127.0.0.1; 192.168.10.0/24; 192.168.20.0/24; 192.168.30.0/24; };
 options {
@@ -12,4 +12,5 @@ options {
   forwarders { 1.1.1.1; 9.9.9.9; };
   dnssec-validation auto;
   version "no disponible";
+  response-policy { zone "rpz.cid.lab"; };   // HU-23 filtrado por categorías
 };

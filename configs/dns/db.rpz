@@ -1,0 +1,16 @@
+; HU-23 / CC-22 – fw-bun: /etc/bind/db.rpz (zona de política de respuesta "rpz.cid.lab", aplicado el 2026-12-16)
+; Filtrado por categorías: un dominio listado responde NXDOMAIN ("no existe"). fw-bun2 la copia por AXFR con TSIG.
+$TTL 300
+@ IN SOA ns1.cid.lab. admin.cid.lab. ( 2026121701 3600 900 604800 300 )
+  IN NS ns1.cid.lab.
+; ---- Categoría: apuestas ----
+bet365.com                    CNAME .
+*.bet365.com                  CNAME .
+betplay.com.co                CNAME .
+*.betplay.com.co              CNAME .
+; ---- Categoría: malware y phishing ----
+malware.wicar.org             CNAME .
+testsafebrowsing.appspot.com  CNAME .
+; ---- Categoría: descargas P2P ----
+thepiratebay.org              CNAME .
+*.thepiratebay.org            CNAME .

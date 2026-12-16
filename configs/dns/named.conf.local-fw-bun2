@@ -14,3 +14,14 @@ zone "168.192.in-addr.arpa" {
   file "db.192.168";
   allow-transfer { none; };
 };
+// HU-23 / CC-22: copia de la zona de filtrado desde fw-bun y registro de cada bloqueo
+zone "rpz.cid.lab" {
+  type secondary;
+  primaries { 192.168.20.2 key clave-transferencia; };
+  file "/var/cache/bind/db.rpz";
+  allow-query { localhost; };
+};
+logging {
+  channel bloqueos { syslog local0; severity info; };
+  category rpz { bloqueos; };
+};

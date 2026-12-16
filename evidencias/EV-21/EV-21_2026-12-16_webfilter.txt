@@ -1,0 +1,27 @@
+EV-21 (HU-23, CP-21, CC-22) – Filtrado web por categorías con RPZ, 2026-12-16 (hora UTC)
+
+0) fw-bun2 recibe la lista de fw-bun firmada con TSIG:
+dic 16 02:04:27 fw-bun2 named[3298]: zone rpz.cid.lab/IN: transferred serial 2026121701: TSIG 'clave-transferencia'
+dic 16 02:04:27 fw-bun2 named[3298]: ... transfer of 'rpz.cid.lab/IN' from 192.168.20.2#53: Transfer completed: 1 messages, 11 records, 420 bytes, 0.022 secs (19090 bytes/sec) (serial 2026121701)
+dic 16 02:04:27 fw-bun2 named[3298]: rpz: rpz.cid.lab: reload done: success
+
+W1) Sitios de categorías bloqueadas no resuelven en ninguno de los dos DNS; los permitidos sí (captura 1):
+administrador@pc-usuario:~$ for s in 192.168.10.2 192.168.10.3; do echo "== DNS $s"; dig @$s bet365.com | grep -E "status:"; dig @$s www.thepiratebay.org | grep -E "status:"; dig @$s +short google.com | head -1; done
+== DNS 192.168.10.2
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 17786
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 11436
+142.251.133.110
+== DNS 192.168.10.3
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 19031
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 47047
+142.251.133.110
+
+W2) Intento de saltar el filtro con DNS de Internet: dig @1.1.1.1 / @8.8.8.8 sin respuesta; el firewall lo bloquea y registra (captura 2):
+dic 16 02:08:12 fw-bun kernel: FW-DNS-EXTERNO IN=enp0s8 OUT=enp0s3 ... SRC=192.168.10.10 DST=1.1.1.1 ... PROTO=UDP SPT=46968 DPT=53 LEN=59
+dic 16 02:08:15 fw-bun kernel: FW-DNS-EXTERNO IN=enp0s8 OUT=enp0s3 ... SRC=192.168.10.10 DST=8.8.8.8 ... PROTO=UDP SPT=50649 DPT=53 LEN=59
+
+W3) Cada bloqueo queda registrado con cliente, dominio, acción y regla (captura 3):
+dic 16 02:06:58 fw-bun named[4684]: client @0x7e3d74d2cc00 192.168.10.10#58464 (bet365.com): rpz QNAME NXDOMAIN rewrite bet365.com/A/IN via bet365.com.rpz.cid.lab
+dic 16 02:07:00 fw-bun named[4684]: client @0x7e3d74d2cc00 192.168.10.10#59080 (www.thepiratebay.org): rpz QNAME NXDOMAIN rewrite www.thepiratebay.org/A/IN via www.thepiratebay.org.rpz.cid.lab
+
+Resultado: categorías bloqueadas en ambos DNS (también si uno cae), sin forma de saltarlo con un DNS externo, y con registro de cada bloqueo - cumple.

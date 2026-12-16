@@ -13,3 +13,15 @@ zone "168.192.in-addr.arpa" {
   allow-transfer { key clave-transferencia; };
   also-notify { 192.168.20.3 key clave-transferencia; };
 };
+// HU-23 / CC-22: zona de filtrado y registro de cada bloqueo (cliente, dominio y hora) al syslog
+zone "rpz.cid.lab" {
+  type primary;
+  file "/etc/bind/db.rpz";
+  allow-query { localhost; };
+  allow-transfer { key clave-transferencia; };
+  also-notify { 192.168.20.3 key clave-transferencia; };
+};
+logging {
+  channel bloqueos { syslog local0; severity info; };
+  category rpz { bloqueos; };
+};
