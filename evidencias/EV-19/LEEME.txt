@@ -1,0 +1,7 @@
+EV-19 (HU-21, CP-19, CC-20) – DNS interno cid.lab, 2026-12-16 (hora UTC; Colombia = UTC − 5)
+- EV-19_2026-12-16_resolucion.png: desde pc-usuario, portal.cid.lab → 192.168.30.10 (directa), 192.168.20.20 → srv-bd.cid.lab (inversa) y google.com (recursión interna).
+- EV-19_2026-12-16_secundario.png: con named detenido en fw-bun, ns1 (192.168.10.2) "connection refused"; ns2 (192.168.10.3) y el resolvedor responden 192.168.30.10.
+- EV-19_2026-12-16_transferencia.png: AXFR firmado con TSIG desde fw-bun2: 15 registros, firma hmac-sha256 NOERROR (sin llave: "Transfer failed", ver el .txt).
+- EV-19_2026-12-16_recursion_rechazada.png: consulta con origen en la WAN de fw-bun → status REFUSED, "recursion requested but not available", EDE 18 (Prohibited).
+- EV-19_2026-12-16_dns.txt: salida completa de las cuatro pruebas (la llave TSIG aparece como <SECRETO>).
+Resultado: cumple.
