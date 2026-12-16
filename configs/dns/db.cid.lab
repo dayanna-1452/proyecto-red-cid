@@ -1,6 +1,6 @@
 ; HU-21 / CC-20 – fw-bun: /etc/bind/db.cid.lab (zona directa)
 $TTL 3600
-@   IN SOA ns1.cid.lab. admin.cid.lab. ( 2026121701 3600 900 604800 300 )
+@   IN SOA ns1.cid.lab. admin.cid.lab. ( 2026121702 3600 900 604800 300 )
     IN NS ns1.cid.lab.
     IN NS ns2.cid.lab.
 ns1          IN A 192.168.20.2
@@ -14,3 +14,10 @@ srv-respaldo IN A 192.168.20.30
 portal       IN A 192.168.30.10
 portal1      IN A 192.168.30.11
 portal2      IN A 192.168.30.12
+; HU-24 / HU-10 (CC-24): correo
+srv-correo   IN A 192.168.30.20
+correo       IN A 192.168.30.20
+@            IN MX 10 correo.cid.lab.
+@            IN TXT "v=spf1 ip4:192.168.30.20 -all"
+_dmarc       IN TXT "v=DMARC1; p=reject; adkim=s; aspf=s; rua=mailto:dmarc@cid.lab"
+correo._domainkey IN TXT ( "v=DKIM1; h=sha256; k=rsa; " "p=<llave pública, ver /etc/opendkim/keys/correo.txt en srv-correo>" )

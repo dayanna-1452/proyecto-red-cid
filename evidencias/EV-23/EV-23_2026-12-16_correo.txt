@@ -1,0 +1,52 @@
+EV-23 (HU-24 + HU-10, CP-23 y CP-24, CC-24) – Servidor de correo srv-correo, 2026-12-16 (hora UTC; Colombia = UTC − 5)
+
+Servicios (B5):
+administrador@srv-correo:~$ sudo systemctl is-active postfix dovecot opendkim opendmarc; sudo ss -ltn | grep -E ':(25|143|587|993|8891|8893) '
+active / active / active / active
+LISTEN 127.0.0.1:8893 · 127.0.0.1:8891 · 0.0.0.0:993 · 0.0.0.0:587 · 0.0.0.0:25 · [::]:993      (el 143 no está abierto)
+
+Registros DNS en los dos servidores (captura 6):
+== 192.168.20.2 / == 192.168.20.3 (iguales)
+10 correo.cid.lab.
+"v=spf1 ip4:192.168.30.20 -all"
+"v=DMARC1; p=reject; adkim=s; aspf=s; rua=mailto:dmarc@cid.lab"
+"v=DKIM1; h=sha256; k=rsa; " "p=MIIBIjANBgkqhkiG9w0BAQEFAAOC...
+
+C1) Solo TLS 1.2 o superior (pc-usuario, captura 1):
+== 993 TLS1.1  → error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version ... SSL alert number 70
+== 993 TLS1.2+ → Protocol version: TLSv1.3
+== 587 TLS1.1  → error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version ... SSL alert number 70
+== 587 TLS1.2+ → Protocol version: TLSv1.3
+
+C2) Conexión en claro rechazada (captura 2):
+pc-usuario: swaks --port 587 sin TLS → <** 530 5.7.0 Must issue a STARTTLS command first
+pc-usuario: nc 192.168.30.20 25 → timed out · nc 192.168.30.20 143 → timed out
+fw-bun: dic 16 16:51:20 FW-DENEGADO ... SRC=192.168.10.10 DST=192.168.30.20 ... DPT=25
+fw-bun: dic 16 16:51:21-23 FW-DENEGADO ... SRC=192.168.10.10 DST=192.168.30.20 ... DPT=143
+(desde fw-bun, sin pasar por el reenvío: puerto 143 → "Connection refused": el servidor no ofrece IMAP en claro)
+
+C3) Envío autenticado y cifrado; contraseña falsa rechazada (captura 3; contraseña leída con read -s y mostrada como PROTECTED):
+<-  220 2.0.0 Ready to start TLS
+<~  235 2.7.0 Authentication successful
+<~  250 2.0.0 Ok: queued as 15CA65FC62
+con --auth-password clave-falsa: <~* 535 5.7.8 Error: authentication failed: (reason unavailable)
+
+C4) Lectura por IMAPS con usuario y contraseña (captura 4):
+curl -sk -u usuario2 "imaps://192.168.30.20/INBOX;UID=1"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=cid.lab; s=correo;
+To: usuario2@cid.lab
+From: usuario1@cid.lab
+Subject: Prueba HU-24 y HU-10
+con usuario2:clave-falsa → codigo=67 (inicio de sesión rechazado)
+
+C5) HU-10: el mensaje firmado, recibido por el 25 como lo vería otro servidor (captura 5):
+policyd-spf: prepend Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=192.168.30.20; helo=srv-correo; envelope-from=usuario1@cid.lab; receiver=cid.lab
+Authentication-Results: correo.cid.lab; dmarc=pass (p=reject dis=none) header.from=cid.lab
+Authentication-Results: correo.cid.lab;
+        dkim=pass (2048-bit key; unprotected) header.d=cid.lab header.i=@cid.lab header.a=rsa-sha256 header.s=correo header.b=Waf7Z9mB;
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=192.168.30.20; helo=srv-correo; envelope-from=usuario1@cid.lab; receiver=cid.lab
+(primer intento: status=bounced (mail forwarding loop) por la cabecera Delivered-To de la primera entrega; se quitó y se reenvió)
+
+Resultado: HU-24 (CP-23) cumple: solo 587 con STARTTLS e IMAPS 993, TLS ≥ 1.2, autenticación obligatoria, en claro rechazado.
+HU-10 (CP-24) cumple: spf=pass, dkim=pass y dmarc=pass en las cabeceras.
+Nota: en la primera ejecución de C3 la contraseña de usuario1 quedó visible en pantalla (era la misma de PostgreSQL); se cambió y se repitió la prueba con read -s.

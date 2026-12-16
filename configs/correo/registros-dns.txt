@@ -1,0 +1,10 @@
+; HU-24 / HU-10 (CC-24) – agregado al final de /etc/bind/db.cid.lab en fw-bun (serial 2026121701 → 2026121702)
+srv-correo   IN A 192.168.30.20
+correo       IN A 192.168.30.20
+@            IN MX 10 correo.cid.lab.
+@            IN TXT "v=spf1 ip4:192.168.30.20 -all"
+_dmarc       IN TXT "v=DMARC1; p=reject; adkim=s; aspf=s; rua=mailto:dmarc@cid.lab"
+correo._domainkey IN TXT ( "v=DKIM1; h=sha256; k=rsa; " "p=<llave pública RSA 2048, copiada de /etc/opendkim/keys/correo.txt>" )
+
+; agregado a /etc/bind/db.192.168 (serial 2026121702)
+20.30 IN PTR correo.cid.lab.
