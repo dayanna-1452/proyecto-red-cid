@@ -1,0 +1,10 @@
+EV-23 (HU-24 + HU-10, CP-23 y CP-24, CC-24) – Servidor de correo srv-correo, 2026-12-16 (hora UTC; Colombia = UTC − 5)
+- EV-23_2026-12-16_registros_dns.png: MX, SPF, DMARC y DKIM iguales en ns1 (192.168.20.2) y ns2 (192.168.20.3).
+- EV-23_2026-12-16_c1_solo_tls12.png (C1): TLS 1.1 rechazado (alert protocol version) y TLS 1.3 aceptado en 993 y 587.
+- EV-23_2026-12-16_c2_en_claro_rechazado.png (C2): 587 sin TLS → 530 Must issue a STARTTLS command first; 25 y 143 timed out.
+- EV-23_2026-12-16_c2_firewall.png (C2): fw-bun registra FW-DENEGADO de pc-usuario a 192.168.30.20 puertos 25 y 143.
+- EV-23_2026-12-16_c3_envio_autenticado.png (C3): STARTTLS + 235 Authentication successful + 250 queued (clave leída con read -s, no visible); clave falsa → 535.
+- EV-23_2026-12-16_c4_imaps.png (C4): usuario2 lee por IMAPS el mensaje con DKIM-Signature d=cid.lab s=correo; clave falsa → código 67.
+- EV-23_2026-12-16_c5_spf_dkim_dmarc.png (C5): Received-SPF: Pass, dkim=pass (2048-bit key) y dmarc=pass (p=reject).
+- EV-23_2026-12-16_correo.txt: salida completa e incidencias.
+Resultado: cumple (CP-23 y CP-24).
