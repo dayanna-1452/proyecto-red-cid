@@ -11,4 +11,4 @@
 ## Limitaciones
 - SMART: los discos virtuales de VirtualBox no lo exponen (`device lacks SMART capability`). En hardware real se habilitaría `smartd` con aviso; en el laboratorio la detección de corrupción la dan las sumas de verificación de ZFS y el scrub.
 - zed (avisos de ZFS) no tiene correo configurado; las alertas se integran en el monitoreo de HU-13.
-- Las copias en ZFS son una segunda copia en la misma VM: protege contra falla de un disco y borrado (snapshots), no contra la pérdida de toda la máquina.
+- Las copias en ZFS son una segunda copia en la misma VM: protege contra falla de un disco y borrado (snapshots), no contra la pérdida de toda la máquina. **Mitigado el 2026-12-16 (CC-23):** réplica cifrada diaria a srv-bd (LEEME-replica.md).

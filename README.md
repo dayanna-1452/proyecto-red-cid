@@ -46,7 +46,7 @@ Administración: solo SSH desde el anfitrión (`ssh -p 2222 administrador@127.0.
 | HU-06 | CC-07 (cancelado) | — | — | Fuera del plan (DEC-08) |
 | HU-13 | CC-18 | CP-17 | EV-17 | Hecho (2026-12-15) |
 | HU-11 | CC-19 | CP-18 | EV-18 | Hecho (2026-12-15) |
-| HU-12 | CC-17 | CP-16 | EV-16 | Hecho (2026-12-15) |
+| HU-12 | CC-17, CC-23 | CP-16, CP-22 | EV-16, EV-22 | Hecho (2026-12-15; réplica a srv-bd 2026-12-16) |
 | HU-10, HU-16 | — | — | — | Sprint 5, si hay capacidad (DEC-11) |
 | HU-17 | CC-14 | CP-13 | EV-13 | Hecho (2026-12-14) |
 | HU-18 | CC-15 | CP-14 | EV-14 | Hecho (2026-12-15) |

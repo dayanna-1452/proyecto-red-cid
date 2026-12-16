@@ -1,0 +1,7 @@
+EV-22 (CC-23, CP-22, amplía HU-12) – Réplica ZFS cifrada a srv-bd, 2026-12-16 (hora UTC; Colombia = UTC − 5)
+- EV-22_2026-12-16_copia_cifrada.png (R1): srv-bd tiene los snapshots @prueba-hu12 y @2026-12-16_0215; encryption aes-256-gcm, keystatus unavailable (no puede leerlos).
+- EV-22_2026-12-16_cron_e_identico.png (R1/R2): en srv-respaldo, guid de @prueba-replica 10624568760894107593 (igual al de srv-bd) y registro del cron de las 02:30:08 (réplica completa + incremental).
+- EV-22_2026-12-16_replica_sin_borrado.png (R3): con la llave de réplica, "zfs destroy" en srv-bd → permission denied.
+- EV-22_2026-12-16_hold_inmutable.png (R3): hold "inmutable" en srv-bd; zfs destroy como root → "it's being held".
+- EV-22_2026-12-16_replica_zfs.txt: salida completa de las pruebas.
+Resultado: cumple.

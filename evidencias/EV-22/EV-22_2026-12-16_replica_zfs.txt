@@ -1,0 +1,38 @@
+EV-22 (CC-23, CP-22, amplía HU-12) – Réplica ZFS cifrada de srv-respaldo a srv-bd, 2026-12-16 (hora UTC)
+
+Preparación: srv-bd con disco de 10 GB, pool "destino" (by-id), dataset destino/copias; usuario replica con
+"zfs allow -u replica create,receive,mount,userprop destino/copias"; llave SSH restringida a from="192.168.20.30".
+administrador@srv-respaldo:~$ sudo ssh -i /root/.ssh/replica_zfs -o StrictHostKeyChecking=accept-new replica@192.168.20.20 /usr/sbin/zfs list
+NAME             USED  AVAIL  REFER  MOUNTPOINT
+destino          576K  9.20G    96K  none
+destino/copias    96K  9.20G    96K  none
+(Primer intento "Permission denied (publickey,password)": authorized_keys quedó sin la llave porque "read -r K" no la capturó; se envió la llave pública por ssh a /tmp y se rearmó la línea.)
+
+R1) Primera réplica (la hizo el cron de las 02:30) y copia ilegible en srv-bd:
+administrador@srv-respaldo:~$ sudo zfs list -t snapshot -o name tanque/respaldos; sudo /usr/local/bin/zfs_replica.sh
+tanque/respaldos@prueba-hu12
+tanque/respaldos@2026-12-16_0215
+2026-12-16 02:30:15 Replica a srv-bd: sin cambios (ya estaba tanque/respaldos@2026-12-16_0215)
+/var/log/zfs_replica.log:
+2026-12-16 02:30:08 Replica a srv-bd: completa tanque/respaldos@prueba-hu12 + incremental @prueba-hu12 -> tanque/respaldos@2026-12-16_0215
+administrador@srv-bd:~$ sudo zfs list -t snapshot -o name,used -r destino; sudo zfs get -H -o property,value encryption,keystatus destino/copias/respaldos
+destino/copias/respaldos@prueba-hu12        88K
+destino/copias/respaldos@2026-12-16_0215     0B
+encryption      aes-256-gcm
+keystatus       unavailable
+
+R2) Réplica incremental y copia idéntica:
+srv-respaldo: zfs_copia.sh prueba-replica && zfs_replica.sh  -> incremental @2026-12-16_0215 -> tanque/respaldos@prueba-replica
+tanque/respaldos@prueba-replica 10624568760894107593
+srv-bd:
+destino/copias/respaldos@prueba-replica 10624568760894107593
+
+R3) La copia no se puede borrar:
+administrador@srv-respaldo:~$ sudo ssh -i /root/.ssh/replica_zfs replica@192.168.20.20 /usr/sbin/zfs destroy destino/copias/respaldos@prueba-replica
+cannot destroy snapshots: permission denied
+administrador@srv-bd:~$ sudo zfs hold inmutable destino/copias/respaldos@prueba-replica && sudo zfs holds destino/copias/respaldos@prueba-replica; sudo zfs destroy destino/copias/respaldos@prueba-replica
+NAME                                     TAG        TIMESTAMP
+destino/copias/respaldos@prueba-replica  inmutable  mié dic 16 02:35 2026
+cannot destroy snapshot destino/copias/respaldos@prueba-replica: it's being held. Run 'zfs holds -r destino/copias/respaldos@prueba-replica' to see holders.
+
+Resultado: réplica automática diaria, cifrada e ilegible en el destino, idéntica al origen (mismo guid) y protegida contra borrado - cumple.
