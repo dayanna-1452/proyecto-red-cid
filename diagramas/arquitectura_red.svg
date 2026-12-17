@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1010" viewBox="0 0 1700 1010" font-family="Inter, DejaVu Sans, sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="30" y="110" width="1640" height="845" rx="10" fill="#F3F6FB" stroke="#1F3864" stroke-width="2"/>
+<text x="45" y="136" font-size="17" font-weight="700" fill="#1F3864">ANFITRIÓN WINDOWS + VIRTUALBOX (8 GB de RAM · Ubuntu Server 26.04)</text>
+<rect x="735" y="20" width="230" height="50" rx="10" fill="#E7E6E6" stroke="#1F3864" stroke-width="2"/>
+<text x="850" y="49.5" font-size="13" font-weight="700" fill="#1F1F1F" text-anchor="middle">Internet</text>
+<rect x="1330" y="15" width="330" height="70" rx="10" fill="#E7E6E6" stroke="#1F3864" stroke-width="2"/>
+<text x="1495" y="45.1" font-size="13" font-weight="700" fill="#1F1F1F" text-anchor="middle">Copia fuera de sitio · OneDrive</text>
+<text x="1495" y="64.0" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">snapshot ZFS raw cifrado (CC-29)</text>
+<rect x="60" y="165" width="340" height="120" rx="10" fill="#E2EFDA" stroke="#1F3864" stroke-width="2"/>
+<text x="230" y="201.3" font-size="13" font-weight="700" fill="#1F1F1F" text-anchor="middle">Administración (Windows)</text>
+<text x="230" y="220.1" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">OpenVPN Connect: certificado + frase + TOTP</text>
+<text x="230" y="239.0" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">VPN de gestión 192.168.99.0/24</text>
+<text x="230" y="257.8" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">SSH kescobar con llave (sin contraseña)</text>
+<rect x="540" y="165" width="320" height="135" rx="10" fill="#1F3864" stroke="#1F3864" stroke-width="2"/>
+<text x="700" y="208.8" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">fw-bun · .2 (MASTER)</text>
+<text x="700" y="227.6" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="middle">nftables · keepalived VRRP · VIP .1</text>
+<text x="700" y="246.5" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="middle">BIND ns1 + RPZ · Kea DHCP · chrony</text>
+<text x="700" y="265.3" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="middle">OpenVPN · WireGuard wg0 10.99.0.1</text>
+<rect x="900" y="165" width="320" height="135" rx="10" fill="#1F3864" stroke="#1F3864" stroke-width="2"/>
+<text x="1060" y="208.8" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">fw-bun2 · .3 (BACKUP)</text>
+<text x="1060" y="227.6" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="middle">nftables · keepalived VRRP</text>
+<text x="1060" y="246.5" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="middle">BIND ns2 + RPZ · Kea (.151–.200)</text>
+<text x="1060" y="265.3" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="middle">toma las VIP .1 si fw-bun cae</text>
+<rect x="1260" y="155" width="380" height="105" rx="10" fill="#EDEDED" stroke="#7F7F7F" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1450" y="194.3" font-size="12" font-weight="700" fill="#1F1F1F" text-anchor="middle">SEDE CALI (simulada por srv-respaldo)</text>
+<text x="1450" y="211.7" font-size="12" font-weight="400" fill="#1F1F1F" text-anchor="middle">wg0 10.99.0.2 · solo PostgreSQL con TLS</text>
+<text x="1450" y="229.1" font-size="12" font-weight="400" fill="#1F1F1F" text-anchor="middle">túnel WireGuard (CC-30, CP-37)</text>
+<rect x="1260" y="275" width="380" height="45" rx="10" fill="#F5F5F5" stroke="#A6A6A6" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1450" y="301.7" font-size="12" font-weight="700" fill="#1F1F1F" text-anchor="middle">SEDE GUAPI · trabajo futuro (DEC-15)</text>
+<rect x="60" y="390" width="290" height="300" rx="10" fill="#DDEBF7" stroke="#1F3864" stroke-width="2"/>
+<text x="205" y="478.6" font-size="13" font-weight="700" fill="#1F1F1F" text-anchor="middle">Red usuarios</text>
+<text x="205" y="497.4" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">192.168.10.0/24 (≈ VLAN 10)</text>
+<text x="205" y="516.3" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle"></text>
+<text x="205" y="535.1" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">pc-usuario .10</text>
+<text x="205" y="554.0" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">(reserva DHCP por MAC)</text>
+<text x="205" y="572.8" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle"></text>
+<text x="205" y="591.7" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">DHCP .100–.150 (fw-bun)</text>
+<text x="205" y="610.5" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">DHCP .151–.200 (fw-bun2)</text>
+<rect x="375" y="390" width="580" height="300" rx="10" fill="#DDEBF7" stroke="#1F3864" stroke-width="2"/>
+<text x="390" y="416" font-size="13" font-weight="700" fill="#1F3864">Red servidores · 192.168.20.0/24 (≈ VLAN 20)</text>
+<rect x="390" y="430" width="270" height="245" rx="10" fill="#FFFFFF" stroke="#1F3864" stroke-width="2"/>
+<text x="525" y="509.9" font-size="13" font-weight="700" fill="#1F1F1F" text-anchor="middle">srv-bd .20</text>
+<text x="525" y="528.8" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">PostgreSQL 18 primario</text>
+<text x="525" y="547.6" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">TLS obligatorio · LUKS2</text>
+<text x="525" y="566.5" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">rsyslog central (solo agregar)</text>
+<text x="525" y="585.3" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">ZFS destino: réplica</text>
+<text x="525" y="604.2" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">inmutable de respaldos</text>
+<rect x="675" y="430" width="265" height="245" rx="10" fill="#FFFFFF" stroke="#1F3864" stroke-width="2"/>
+<text x="807" y="509.9" font-size="13" font-weight="700" fill="#1F1F1F" text-anchor="middle">srv-respaldo .30</text>
+<text x="807" y="528.8" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">réplica streaming (5433)</text>
+<text x="807" y="547.6" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">pg_dump diario + SHA-256</text>
+<text x="807" y="566.5" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">ZFS RAIDZ1 + repuesto · LUKS</text>
+<text x="807" y="585.3" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">Monit + ntfy · Samba SMB3</text>
+<text x="807" y="604.2" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">wg0 = sede Cali</text>
+<rect x="980" y="390" width="430" height="300" rx="10" fill="#FCE4D6" stroke="#1F3864" stroke-width="2"/>
+<text x="995" y="416" font-size="13" font-weight="700" fill="#1F3864">Red DMZ · 192.168.30.0/24 (≈ VLAN 30)</text>
+<rect x="995" y="430" width="400" height="120" rx="10" fill="#FFFFFF" stroke="#1F3864" stroke-width="2"/>
+<text x="1195" y="475.7" font-size="13" font-weight="700" fill="#1F1F1F" text-anchor="middle">VIP .10 · Nginx balanceado</text>
+<text x="1195" y="494.6" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">portal1 .11 ⇄ portal2 .12 (keepalived)</text>
+<text x="1195" y="513.4" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">TLS 1.2+ · AIDE · límites DoS</text>
+<rect x="995" y="565" width="400" height="110" rx="10" fill="#FFFFFF" stroke="#1F3864" stroke-width="2"/>
+<text x="1195" y="605.7" font-size="13" font-weight="700" fill="#1F1F1F" text-anchor="middle">srv-correo .20</text>
+<text x="1195" y="624.5" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">Postfix 587 STARTTLS · Dovecot IMAPS 993</text>
+<text x="1195" y="643.4" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">SPF · DKIM · DMARC · fail2ban</text>
+<rect x="1435" y="390" width="205" height="300" rx="10" fill="#E2EFDA" stroke="#1F3864" stroke-width="2"/>
+<text x="1537" y="469.2" font-size="13" font-weight="700" fill="#1F1F1F" text-anchor="middle">Red invitados</text>
+<text x="1537" y="488.0" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">VLAN 802.1Q id 50</text>
+<text x="1537" y="506.9" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">192.168.50.0/24</text>
+<text x="1537" y="525.7" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle"></text>
+<text x="1537" y="544.6" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">solo en fw-bun</text>
+<text x="1537" y="563.4" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">solo Internet</text>
+<text x="1537" y="582.2" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">DNS 1.1.1.1 / 9.9.9.9</text>
+<text x="1537" y="601.1" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">sin etiqueta:</text>
+<text x="1537" y="620.0" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">FW-SIN-VLAN</text>
+<rect x="60" y="715" width="1580" height="125" rx="10" fill="#FFF2CC" stroke="#1F3864" stroke-width="2"/>
+<text x="850" y="753.8" font-size="13" font-weight="600" fill="#1F1F1F" text-anchor="middle">Política por defecto: DENEGAR y registrar (FW-DENEGADO) · solo se abren los flujos de la hoja Red_y_Flujos</text>
+<text x="850" y="772.6" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">usuarios → portal 80/443 (FW-DOS &gt; 25 conexiones/s) · usuarios → correo 587/993 · usuarios → SMB3 445</text>
+<text x="850" y="791.5" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">portales → BD 5432 (TLS) · Cali por wg0 → BD 5432 (DNAT, TLS) · DMZ → registro central 514 · VPN de gestión → SSH 22</text>
+<text x="850" y="810.3" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">invitados (vlan50) → solo Internet · DNS solo interno con filtrado RPZ (FW-DNS-EXTERNO) · administración nunca desde usuarios</text>
+<rect x="60" y="855" width="1580" height="80" rx="10" fill="#EDEDED" stroke="#1F3864" stroke-width="2"/>
+<text x="850" y="890.1" font-size="13" font-weight="600" fill="#1F1F1F" text-anchor="middle">Monitoreo e integridad: Monit + ntfy (servicios, disco &gt; 85 %, retardo de réplica &gt; 60 s) · AIDE (web y binarios)</text>
+<text x="850" y="909.0" font-size="13" font-weight="400" fill="#1F1F1F" text-anchor="middle">rsyslog central de solo agregar · chrony desde fw-bun · fail2ban · Lynis · copia 3-2-1 (pg_dump, RAIDZ, réplica ZFS en srv-bd, OneDrive)</text>
+<polyline points="850,70 760,165" fill="none" stroke="#1F3864" stroke-width="2"/>
+<text x="860" y="100" font-size="12" font-weight="700" fill="#1F3864" text-anchor="middle">WAN · NAT</text>
+<polyline points="400,225 540,225" fill="none" stroke="#1F3864" stroke-width="2"/>
+<text x="470" y="215" font-size="12" font-weight="700" fill="#1F3864" text-anchor="middle">VPN 1194</text>
+<polyline points="860,232 900,232" fill="none" stroke="#1F3864" stroke-width="2"/>
+<text x="880" y="222" font-size="12" font-weight="700" fill="#1F3864" text-anchor="middle">VRRP</text>
+<polyline points="800,165 800,138 1450,138 1450,155" fill="none" stroke="#7F7F7F" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1125" y="130" font-size="12" font-weight="700" fill="#7F7F7F" text-anchor="middle">WireGuard UDP 51820 · túnel 10.99.0.0/30</text>
+<polyline points="700,300 700,345 205,345 205,390" fill="none" stroke="#1F3864" stroke-width="2"/>
+<polyline points="1060,300 1060,345 1537,345 1537,390" fill="none" stroke="#1F3864" stroke-width="2"/>
+<polyline points="700,345 1060,345" fill="none" stroke="#1F3864" stroke-width="2"/>
+<polyline points="665,345 665,390" fill="none" stroke="#1F3864" stroke-width="2"/>
+<polyline points="1195,345 1195,390" fill="none" stroke="#1F3864" stroke-width="2"/>
+<text x="850" y="985" font-size="13" font-style="italic" fill="#1F1F1F" text-anchor="middle">Laboratorio implementado al 2026-12-17 (VirtualBox) · fuente editable: diagramas/arquitectura_red.drawio</text>
+</svg>

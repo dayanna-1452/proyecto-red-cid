@@ -18,19 +18,19 @@ Administración: solo SSH desde el anfitrión (`ssh -p 2222 administrador@127.0.
 |---|---|
 | `configs/` | Configuraciones aplicadas: `firewall/` (nftables, netplan), `chrony/`, `postgresql/`, `keepalived/`, `nginx/`. Secretos reemplazados por `<SECRETO>` |
 | `scripts/` | Pruebas reproducibles (CP-02, CP-04, CP-08) y respaldo/restauración (Sprint 4) |
-| `diagramas/` | `arquitectura_red.drawio` (abrir en app.diagrams.net) y PNG |
+| `diagramas/` | `arquitectura_red.drawio` (abrir en app.diagrams.net), PNG y SVG – arquitectura al 2026-12-17 |
 | `matrices/` | `Matrices_Proyecto_CID.xlsx` (backlog, riesgos, AV, pruebas, cambios, métricas, burndown) |
-| `actas/` | Actas AC-01 a AC-11 |
+| `actas/` | Actas AC-01 a AC-13 |
 | `tablero/` | Exportación (CSV) y captura del tablero por corte |
 | `evidencias/EV-xx` | Capturas de cada prueba, nombradas `EV-xx_AAAA-MM-DD_descripcion.png` |
-| `docs/` | Informe Word y PDF |
+| `docs/` | Informe final (Word y PDF), informe del segundo parcial, `Plan_Continuidad.md` (RTO/RPO) y `Guion_Sustentacion.md` |
 
 ## Convenciones
 - IDs: EP-xx épica, HU-xx historia, TK-xx tarea, R-xx riesgo, AV-xx amenaza/vulnerabilidad, CP-xx prueba, EV-xx evidencia, CC-xx cambio, AC-xx acta, DEC-xx decisión, IMP-xx impedimento.
 - Mensaje de commit: `CC-04 HU-01: nftables con denegación por defecto`.
 - Antes de cada commit ejecutar `scripts/buscar_secretos.sh`.
 
-## Trazabilidad y estado (2026-12-11)
+## Trazabilidad y estado (2026-12-17)
 | HU | Cambio | Prueba | Evidencia | Estado |
 |---|---|---|---|---|
 | HU-15 | CC-01 | CP-03 | EV-03 | Hecho (2026-12-03) |
