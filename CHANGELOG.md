@@ -82,3 +82,4 @@ Formato: `CC-xx | fecha | historia | descripción | impacto | reversión | estad
 - Lynis en srv-bd: Hardening index 57 → 61 (258 y 259 pruebas) tras el endurecimiento (EV-30).
 - Brechas de la sección 3 (CC-27, CP-32 cumple, 2026-12-17): srv-correo sincronizada con fw-bun y enviando al central; srv-bd 26 → 22 servicios; accesos del portal en el central (nginx_portal); panel de Monit visible solo por túnel desde la VPN (desde pc-usuario: timeout). Evidencia EV-31.
 - SMB3 cifrado (CC-28, CP-33 cumple, 2026-12-17): SMB3_11 con AES-128-GCM; SMB2 rechazado (NT_STATUS_NOT_SUPPORTED); aun pidiendo no cifrar, el servidor impone el cifrado. Evidencia EV-32.
+- Web balanceada (CC-28, CP-34 cumple, 2026-12-17): la IP virtual reparte por turnos entre portal1 y portal2 (OK portal1 / OK portal2 alternados); con Nginx detenido en portal2, todas las peticiones 200 OK portal1. Evidencia EV-33.

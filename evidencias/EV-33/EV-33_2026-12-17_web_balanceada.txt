@@ -1,0 +1,18 @@
+EV-33 (CP-34, CC-28) – Portal web balanceado entre portal1 y portal2, 2026-12-17 (hora UTC)
+
+Diseño: el nodo que tiene la IP virtual 192.168.30.10 (keepalived) recibe en 443 y reparte con Nginx (upstream portal_backend, round-robin)
+hacia el servidor interno 8443 de portal1 y portal2; max_fails=2 / fail_timeout=10s retira un nodo caído.
+Los límites de DoS (limit_req/limit_conn) quedan en el servidor público 443, con la IP real del cliente.
+
+Incidencia: al principio solo respondía portal1 porque en portal2 no se habían aplicado los pasos (sin servidor 8443); se aplicaron y se repitió la prueba.
+
+W1) pc-usuario: for i in 1 2 3 4 5 6; do curl -sk https://192.168.30.10/health; done
+OK portal1
+OK portal2
+OK portal1
+OK portal2
+OK portal1
+OK portal2
+
+W2) Con Nginx detenido en portal2: 6 peticiones → 200 OK portal1 en todas (confirmado por la usuaria); luego systemctl start nginx en portal2.
+Resultado: cumple (balanceo entre los dos nodos y continuidad al caer uno).
