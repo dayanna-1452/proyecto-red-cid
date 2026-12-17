@@ -21,5 +21,11 @@ sudo fail2ban-client set postfix-sasl unbanip 192.168.10.10 → 1
 fail2ban en srv-bd (jaula sshd por defecto): durante la prueba bloqueó la IP de la VPN 192.168.99.2 tras varios intentos con contraseña
 ("Connection timed out"); se desbloqueó con unbanip y se agregó ignoreip 192.168.99.0/24.
 
-Lynis (srv-bd): ver líneas "Hardening index" antes/después (completar).
+Lynis 3.1.6 (srv-bd, lynis audit system --quick):
+/tmp/lynis-antes.txt:  Hardening index : 57 [###########         ]
+/tmp/lynis-antes.txt:  Tests performed : 258
+/tmp/lynis-despues.txt:  Hardening index : 61 [############        ]
+/tmp/lynis-despues.txt:  Tests performed : 259
+Mejora de 57 a 61 por SSH solo con llave, sin root, MaxAuthTries 3, fail2ban y demás controles. Las sugerencias restantes de Lynis
+(p. ej. particiones separadas, auditd, banner legal, módulos USB/firewire, endurecimiento adicional del kernel) quedan como trabajo futuro.
 Resultado: cumple.
