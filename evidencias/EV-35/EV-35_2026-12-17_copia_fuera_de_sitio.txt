@@ -1,0 +1,25 @@
+EV-35 (CP-36, CC-29) – Copia fuera de sitio cifrada en OneDrive y restauración, 2026-12-17 (hora UTC; Colombia = UTC − 5)
+
+1) srv-respaldo: exportación cifrada (raw) del último snapshot
+Snapshot: tanque/respaldos@2026-12-17_0215
+27411eb4f02c6f704fe64717ef8912c1ef8c90788e34f57e24096bbc7d10884f  offsite_respaldos.zfs
+-rw-r--r-- 1 kescobar root 72K Dec 17 07:02 /tmp/offsite_respaldos.zfs
+encryption      aes-256-gcm
+keyformat       raw
+
+2) Windows: copia a OneDrive (C:\Users\arroy\OneDrive\CID-offsite)
+offsite_respaldos.zfs          100%   71KB
+offsite_respaldos.zfs.sha256   100%   88
+73212 offsite_respaldos.zfs · 88 offsite_respaldos.zfs.sha256
+
+3) Integridad y confidencialidad en el destino
+Get-FileHash → 27411eb4f02c6f704fe64717ef8912c1ef8c90788e34f57e24096bbc7d10884f (igual al origen)
+Select-String "factura","INSERT","COPY" → Count 0 (contenido ilegible sin la llave)
+
+4) Restauración desde la copia externa (srv-respaldo)
+zfs receive -u tanque/prueba-offsite < /tmp/restaurar.zfs → keystatus unavailable
+zfs load-key -L file:///etc/zfs/llaves/tanque.key + montaje en /mnt/prueba-offsite ("already mounted": ZFS lo montó al fijar el punto de montaje)
+sha256 de cada archivo vs snapshot original: 8 archivos → COPIA EXTERNA IDENTICA AL ORIGINAL
+Luego: zfs destroy -r tanque/prueba-offsite.
+
+Resultado: cumple (3-2-1 con una copia cifrada fuera del laboratorio, verificada y restaurable).
