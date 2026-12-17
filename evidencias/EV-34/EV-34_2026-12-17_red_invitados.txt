@@ -1,0 +1,24 @@
+EV-34 (CP-35, CC-28) – Red de invitados aislada (192.168.50.0/24), 2026-12-17 (hora UTC)
+
+fw-bun: enp0s16 UP 192.168.50.1/24
+nft: iifname "enp0s8" udp dport 67 accept / iifname "enp0s16" udp dport 67 accept
+Kea: DHCPSRV_CFGMGR_USE_ALLOCATOR ... subnet 192.168.50.0/24
+
+Prueba de capa 2 con IP manual (pc-usuario conectado a la red interna "invitados"):
+192.168.50.50/24 → ping 192.168.50.1: 3 packets transmitted, 3 received, 0% packet loss
+
+DHCP de invitados (pc-usuario, tras ip addr flush + networkctl reconfigure):
+enp0s3 UP 192.168.50.101/24 metric 100
+
+G1) Internet sí (DNS públicos entregados por DHCP):
+kescobar@pc-usuario:~$ resolvectl dns enp0s3; curl -s -o /dev/null -w "%{http_code}\n" https://www.google.com
+Link 2 (enp0s3): 1.1.1.1 9.9.9.9
+200
+
+G2) Red de la empresa no (fw-bun registra y descarta):
+dic 17 06:45:55 fw-bun kernel: FW-DENEGADO IN=enp0s16 OUT=enp0s9 ... SRC=192.168.50.50 DST=192.168.20.20 ... PROTO=ICMP TYPE=8 ...
+dic 17 06:45:56 fw-bun kernel: FW-DENEGADO IN=enp0s16 OUT=enp0s9 ... SRC=192.168.50.50 DST=192.168.20.20 ... PROTO=ICMP TYPE=8 ...
+dic 17 06:45:58 fw-bun kernel: FW-DENEGADO IN=enp0s16 OUT=enp0s8 ... SRC=192.168.50.50 DST=192.168.10.3 ... PROTO=ICMP TYPE=8 ...
+dic 17 06:45:59 fw-bun kernel: FW-DENEGADO IN=enp0s16 OUT=enp0s8 ... SRC=192.168.50.50 DST=192.168.10.3 ... PROTO=ICMP TYPE=8 ...
+
+Resultado: cumple (los invitados reciben IP por DHCP y navegan por Internet, pero no alcanzan servidores, DMZ ni usuarios; cada intento queda registrado).
