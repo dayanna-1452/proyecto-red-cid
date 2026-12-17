@@ -43,7 +43,7 @@ Administración: solo SSH desde el anfitrión (`ssh -p 2222 administrador@127.0.
 | HU-03 | CC-06 | CP-06 | EV-06 | Hecho (2026-12-14) |
 | HU-08 | CC-10 | CP-10 | EV-10 | Hecho (2026-12-14) |
 | HU-02 | CC-11 | CP-11 | EV-11 | Hecho (2026-12-14) |
-| HU-06 | CC-07 (cancelado) | — | — | Fuera del plan (DEC-08) |
+| HU-06 | CC-07 (cancelado), CC-30 | CP-37 | EV-36 | Parcial: túnel con Cali hecho (2026-12-17); Guapi como trabajo futuro (DEC-15) |
 | HU-13 | CC-18 | CP-17 | EV-17 | Hecho (2026-12-15) |
 | HU-11 | CC-19 | CP-18 | EV-18 | Hecho (2026-12-15) |
 | HU-12 | CC-17, CC-23 | CP-16, CP-22 | EV-16, EV-22 | Hecho (2026-12-15; réplica a srv-bd 2026-12-16) |

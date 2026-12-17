@@ -1,0 +1,42 @@
+EV-36 (CP-37, CC-30, HU-06) – Túnel WireGuard Buenaventura (fw-bun) ↔ Cali (srv-respaldo), 2026-12-17 (hora UTC; Colombia = UTC − 5)
+
+0) Instalación
+fw-bun: dpkg interrumpido por una actualización anterior → dpkg --configure -a; wireguard-tools 1.0.20250521-1ubuntu1.
+Llaves públicas: Buenaventura Wc2aZ8h0dVzrBpkvZdmhDayqj4b7FbtdDEGX7lcGs2o= · Cali IDwOhB95zANcwUwNgxHJ0klbgxL9YORLUsOY6TS8z3k=
+(llaves privadas en /etc/wireguard/privada.key de cada máquina; no se muestran ni se versionan)
+
+1) fw-bun – reglas agregadas (grep CC-30)
+22: iifname $SRV ip saddr 192.168.20.30 udp dport 51820 accept
+40: iifname "wg0" oifname $SRV ip saddr 10.99.0.2 ip daddr 192.168.20.20 tcp dport 5432 accept
+45: chain prerouting {
+47: iifname "wg0" ip daddr 10.99.0.1 tcp dport 5432 dnat to 192.168.20.20
+nft -c / nft -f sin errores; systemctl enable --now wg-quick@wg0 → interface wg0, listening port 51820, peer IDwOhB95…
+
+2) srv-respaldo (Cali) – wg show
+peer: Wc2aZ8h0…  endpoint: 192.168.20.2:51820  allowed ips: 10.99.0.1/32
+latest handshake: 2 minutes, 3 seconds ago · transfer: 368 B received, 1008 B sent · persistent keepalive: every 25 seconds
+
+W1) Conectividad por el túnel (srv-respaldo)
+ping -c 3 10.99.0.1 → 3 packets transmitted, 3 received, 0% packet loss (rtt avg 4.487 ms)
+
+W2) Cali → base de datos de Buenaventura por el túnel
+Contraseña escrita a mano → "password authentication failed" (el túnel y pg_hba sí respondieron); se usó la contraseña guardada en .pgpass:
+psql "host=10.99.0.1 dbname=facturacion user=respaldo sslmode=require" → 10.99.0.2|t|502
+(origen visto por PostgreSQL = IP del túnel; ssl = t; 502 facturas)
+
+W3) Copia por el túnel y tráfico en la red (srv-respaldo enp0s3, filtro host 192.168.20.2 and (udp port 51820 or tcp port 5432))
+pg_dump -h 10.99.0.1 -U respaldo -Fc facturacion → 68bbd1cef5a8cf57065f0d6da941c55c2796e5a19019a216a895f774d33bed57, 8.6K
+17:58:58.691778 IP 192.168.20.30.42887 > 192.168.20.2.51820: UDP, length 32
+17:59:02.041394 IP 192.168.20.30.42887 > 192.168.20.2.51820: UDP, length 96
+17:59:02.045845 IP 192.168.20.2.51820 > 192.168.20.30.42887: UDP, length 96
+… (10 paquetes, todos UDP 51820; 29 recibidos por el filtro)
+17:59:02.065059 IP 192.168.20.30.42887 > 192.168.20.2.51820: UDP, length 1452
+Ningún paquete con puerto 5432: PostgreSQL solo viaja dentro del túnel cifrado.
+(Un primer intento sin filtro se llenó con anuncios VRRP de fw-bun e ICMP de Monit hacia los portales apagados; se repitió con el filtro.)
+
+W4) fw-bun – wg show
+peer: IDwOhB95…  endpoint: 192.168.20.30:42887  allowed ips: 10.99.0.2/32
+latest handshake: 58 seconds ago · transfer: 96.83 KiB received, 1.57 MiB sent
+
+Resultado: cumple. Cali y Buenaventura quedan unidas por un túnel cifrado con llaves propias; por el túnel Cali solo alcanza PostgreSQL de srv-bd (con TLS dentro del túnel), y en la red solo se observa UDP 51820.
+Limpieza: /tmp/bun.pub, /tmp/cali.pub y /tmp/copia_por_tunel.dump borrados.
