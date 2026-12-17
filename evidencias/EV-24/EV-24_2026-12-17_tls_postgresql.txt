@@ -1,0 +1,25 @@
+EV-24 (Remate 1, CP-25, CC-25) – TLS obligatorio en PostgreSQL y cambio de contraseñas, 2026-12-17 (hora UTC; Colombia = UTC − 5)
+
+Antes: la contraseña expuesta se usaba en /home/administrador/.pgpass (rol respaldo) y en primary_conninfo de la réplica (rol replicador).
+Cambios: pg_hba.conf host -> hostssl para 192.168.x + "hostnossl all all 0.0.0.0/0 reject"; \password respaldo y \password replicador en srv-bd; .pgpass y postgresql.auto.conf actualizados en srv-respaldo.
+
+Durante el cambio, srv-bd registró:
+FATAL:  password authentication failed for user "replicador"   (clave distinta en los dos lados; corregida)
+FATAL:  no pg_hba.conf entry for replication connection from host "192.168.20.30", user "replicador", no encryption   (reintento sin TLS rechazado)
+
+Réplica: SELECT status FROM pg_stat_wal_receiver -> streaming
+
+P1) srv-bd: conexiones de red cifradas
+  usename   |  client_addr  | ssl | version
+ replicador | 192.168.20.30 | t   | TLSv1.3
+
+P2) srv-respaldo: copia diaria con la clave nueva
+Respaldo: /respaldos/facturacion/facturacion_2026-12-17_0239.dump
+293db4a4844438e4e7dc463d6252892361d52cbe486c25286234fef0fdccff68  /respaldos/facturacion/facturacion_2026-12-17_0239.dump
+
+P3) srv-respaldo: sin TLS rechazado, con TLS aceptado
+psql "host=192.168.20.20 dbname=facturacion user=respaldo sslmode=disable" -> FATAL:  pg_hba.conf rejects connection for host "192.168.20.30", user "respaldo", database "facturacion", no encryption
+psql "... sslmode=require" -Atc "SELECT ssl, version FROM pg_stat_ssl WHERE pid = pg_backend_pid()" -> t|TLSv1.3
+
+Comprobación: grep -c de la contraseña anterior en .pgpass y postgresql.auto.conf -> 0 y 0.
+Resultado: cumple.
