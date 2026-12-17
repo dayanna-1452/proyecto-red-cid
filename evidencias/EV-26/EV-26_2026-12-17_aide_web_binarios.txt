@@ -1,0 +1,17 @@
+EV-26 (Remate 5, CP-27, CC-25) – FIM sobre contenido web y binarios (portal1 y portal2), 2026-12-17 (hora UTC)
+
+Cambio: /etc/aide/aide-cid.conf + "/var/www CID", "/usr/bin CID", "/usr/sbin CID"; base de referencia regenerada (--init) en portal1 y portal2.
+
+Prueba en portal1 (página modificada + programa nuevo):
+administrador@portal1:~$ echo '<!-- prueba FIM remate 5 -->' | sudo tee -a /var/www/html/index.html > /dev/null; sudo cp /usr/bin/true /usr/bin/prueba-fim; sudo aide --config=/etc/aide/aide-cid.conf --check | grep -E "index.html|prueba-fim|Added entries|Changed entries"
+  Added entries:                1
+  Changed entries:              2
+Added entries:
+f++++++++++++++++++: /usr/bin/prueba-fim
+Changed entries:
+f > ... mc  H      : /var/www/html/index.html
+(la segunda entrada cambiada es el directorio /usr/bin)
+
+Luego: reporte enviado al registro central con logger -t AIDE-CID; página restaurada, prueba-fim eliminado y base regenerada.
+Resultado: cumple (detecta cambios en contenido web y binarios).
+(Nota de la prueba: la primera versión del comando usaba comillas dobles y bash interpretó "!" como historial: "event not found"; se repitió con comillas simples.)
