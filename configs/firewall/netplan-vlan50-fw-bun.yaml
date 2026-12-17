@@ -1,0 +1,12 @@
+# CC-31 – fw-bun: /etc/netplan/70-netplan-set.yaml (escrito con netplan set el 2026-12-17; sin netplan apply para no quitar las IP virtuales de keepalived)
+# La IP de invitados pasa de enp0s16 (sin etiqueta) a la subinterfaz VLAN 802.1Q id 50.
+network:
+  ethernets:
+    enp0s16:
+      dhcp4: false
+  vlans:
+    vlan50:
+      addresses:
+      - "192.168.50.1/24"
+      id: 50
+      link: "enp0s16"

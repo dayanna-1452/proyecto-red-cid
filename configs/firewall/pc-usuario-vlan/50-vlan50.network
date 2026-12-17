@@ -1,0 +1,5 @@
+[Match]
+Name=vlan50
+
+[Network]
+DHCP=ipv4

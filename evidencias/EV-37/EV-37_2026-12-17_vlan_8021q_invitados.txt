@@ -1,0 +1,33 @@
+EV-37 (CP-38, CC-31) – Red de invitados como VLAN 802.1Q id 50 real, 2026-12-17 (hora UTC; Colombia = UTC − 5)
+
+1) fw-bun – configuración
+vlan protocol 802.1Q id 50
+vlan50@enp0s16   UP   192.168.50.1/24
+enp0s16          UP   (sin IPv4)
+/etc/netplan/70-netplan-set.yaml: enp0s16 dhcp4: false · vlans.vlan50 { id: 50, link: enp0s16, addresses: 192.168.50.1/24 } (netplan generate sin errores)
+nftables: 7: define INV = vlan50 · 13: iifname "enp0s16" counter log prefix "FW-SIN-VLAN " drop (nft -c / nft -f sin errores)
+Kea: "interfaces-config": { "interfaces": [ "enp0s8", "vlan50" ] } → active
+
+V1) pc-usuario en la red interna "invitados" SIN etiqueta (sudo vlaninv sin)
+-- IPv4 en enp0s3: (vacío) · ping 192.168.50.1 → connect: Network is unreachable   [V1_sin_etiqueta_pc-usuario.jpg]
+fw-bun, tcpdump -eni enp0s16:
+18:52:12.399622 08:00:27:24:1d:91 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 339: 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:24:1d:91
+… (5 pedidos DHCP sin etiqueta, ninguna respuesta)
+nft: iifname "enp0s16" counter packets 9 bytes 2925 log prefix "FW-SIN-VLAN " drop
+dic 17 18:52:42 fw-bun kernel: FW-SIN-VLAN IN=enp0s16 … MAC=ff:ff:ff:ff:ff:ff:08:00:27:24:1d:91:08:00 SRC=0.0.0.0 DST=255.255.255.255 … PROTO=UDP SPT=68 DPT=67
+
+V2) CON etiqueta 802.1Q id 50 (subinterfaz vlan50 en pc-usuario)
+ip -d link show vlan50 → vlan protocol 802.1Q id 50   [V2a]
+vlan50@enp0s3 UP 192.168.50.100/24 (DHCP de invitados por la VLAN)   [V2b]
+ping 192.168.50.1 → 2 received, 0% packet loss
+curl google.com → 301 Moved / The document has moved (Internet sí)   [V2c]
+fw-bun, tcpdump -eni enp0s16 'vlan 50 and icmp':   [V2d]
+19:07:55.446094 08:00:27:24:1d:91 > 08:00:27:7f:31:8f, ethertype 802.1Q (0x8100), length 102: vlan 50, p 0, ethertype IPv4 (0x0800), 192.168.50.100 > 192.168.50.1: ICMP echo request
+19:07:55.446165 08:00:27:7f:31:8f > 08:00:27:24:1d:91, ethertype 802.1Q (0x8100), length 102: vlan 50, p 0, ethertype IPv4 (0x0800), 192.168.50.1 > 192.168.50.100: ICMP echo reply
+
+V3) Aislamiento: invitado con etiqueta → base de datos   [V3_FW-DENEGADO_vlan50.jpg]
+dic 17 19:08:53 fw-bun kernel: FW-DENEGADO IN=vlan50 OUT=enp0s9 … SRC=192.168.50.100 DST=192.168.20.20 … PROTO=ICMP TYPE=8
+dic 17 19:08:54 fw-bun kernel: FW-DENEGADO IN=vlan50 OUT=enp0s9 … SRC=192.168.50.100 DST=192.168.20.20 … PROTO=ICMP TYPE=8 … SEQ=2
+
+Resultado: cumple. Sin la etiqueta 50 no hay IP ni conexión (y queda registrado FW-SIN-VLAN); con la etiqueta 50 el invitado recibe IP, navega por Internet y sigue sin alcanzar la red de la empresa (FW-DENEGADO IN=vlan50).
+Simulación: VirtualBox no ofrece un switch con puertos troncales; las etiquetas 802.1Q viajan por la red interna "invitados" entre fw-bun y el equipo invitado, que hace de puerto troncal del switch de la figura.

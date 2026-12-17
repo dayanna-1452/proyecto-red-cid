@@ -1,0 +1,25 @@
+#!/bin/sh
+# CC-31 – pc-usuario: prueba de la VLAN 802.1Q id 50 (red de invitados). Uso: vlaninv sin|con|off
+# Instalado en /usr/local/sbin/vlaninv; /etc/systemd/network/50-vlan50.network da DHCP a vlan50.
+case "$1" in
+sin)
+  echo "== V1: SIN etiqueta 802.1Q (enp0s3 normal) =="
+  ip link del vlan50 2>/dev/null
+  ip addr flush dev enp0s3; networkctl reconfigure enp0s3; sleep 15
+  echo "-- IPv4 en enp0s3 (debe estar vacio):"; ip -br -4 a show enp0s3
+  ping -c 3 -W 1 192.168.50.1 ;;
+con)
+  echo "== V2: CON etiqueta 802.1Q id 50 (vlan50) =="
+  ip addr flush dev enp0s3
+  ip link add link enp0s3 name vlan50 type vlan id 50 2>/dev/null
+  ip link set vlan50 up; networkctl reload; networkctl reconfigure vlan50 2>/dev/null; sleep 10
+  ip -d link show vlan50 | grep -o "vlan protocol 802.1Q id 50"
+  ip -br -4 a show vlan50
+  ping -c 3 192.168.50.1
+  echo "-- Internet:"; curl -sI https://www.google.com | head -1
+  echo "== V3: red de la empresa (debe fallar) =="
+  ping -c 2 -W 1 192.168.20.20 ;;
+off)
+  ip link del vlan50 2>/dev/null; networkctl reconfigure enp0s3; sleep 10; ip -br -4 a show enp0s3 ;;
+*) echo "uso: vlaninv sin|con|off" ;;
+esac
