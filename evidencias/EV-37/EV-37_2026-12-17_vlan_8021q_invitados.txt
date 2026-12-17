@@ -29,5 +29,9 @@ V3) Aislamiento: invitado con etiqueta → base de datos   [V3_FW-DENEGADO_vlan5
 dic 17 19:08:53 fw-bun kernel: FW-DENEGADO IN=vlan50 OUT=enp0s9 … SRC=192.168.50.100 DST=192.168.20.20 … PROTO=ICMP TYPE=8
 dic 17 19:08:54 fw-bun kernel: FW-DENEGADO IN=vlan50 OUT=enp0s9 … SRC=192.168.50.100 DST=192.168.20.20 … PROTO=ICMP TYPE=8 … SEQ=2
 
+pc-usuario: ping -c 2 192.168.20.20 → 2 transmitted, 0 received, 100% packet loss   [V3b]
+
+Vuelta a la normalidad: adaptador 1 de pc-usuario otra vez en "usuarios"; sudo vlaninv off → enp0s3 UP 192.168.10.10/24 (reserva DHCP).
+
 Resultado: cumple. Sin la etiqueta 50 no hay IP ni conexión (y queda registrado FW-SIN-VLAN); con la etiqueta 50 el invitado recibe IP, navega por Internet y sigue sin alcanzar la red de la empresa (FW-DENEGADO IN=vlan50).
 Simulación: VirtualBox no ofrece un switch con puertos troncales; las etiquetas 802.1Q viajan por la red interna "invitados" entre fw-bun y el equipo invitado, que hace de puerto troncal del switch de la figura.
