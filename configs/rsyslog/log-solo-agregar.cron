@@ -1,0 +1,4 @@
+# Remate 6 / CC-25 – srv-bd: /etc/cron.d/log-solo-agregar (2026-12-17). Aplicado antes a mano: chattr +a /var/log/central /var/log/central/*.log
+# Los registros centrales solo admiten agregar líneas: no se pueden borrar, vaciar ni sobrescribir (ni con sudo, mientras tengan el atributo).
+# Nota: para rotarlos hay que quitar el atributo de forma deliberada (chattr -a), y esa acción queda registrada en el journal de srv-bd.
+*/5 * * * * root chattr +a /var/log/central/*.log 2>/dev/null   # Remate 6 / CC-25

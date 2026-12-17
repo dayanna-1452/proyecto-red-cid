@@ -1,0 +1,19 @@
+EV-25 (Remate 6, CP-26, CC-25) – Registro central protegido contra alteración en srv-bd, 2026-12-17 (hora UTC)
+
+administrador@srv-bd:~$ sudo sh -c 'chattr +a /var/log/central /var/log/central/*.log; lsattr -d /var/log/central; lsattr /var/log/central'
+-----a--------e------- /var/log/central
+-----a--------e------- /var/log/central/srv-respaldo.log
+-----a--------e------- /var/log/central/fw-bun2.log
+-----a--------e------- /var/log/central/fw-bun.log
+-----a--------e------- /var/log/central/portal2.log
+-----a--------e------- /var/log/central/portal1.log
+
+Intentos de alteración (con sudo):
+rm: cannot remove '/var/log/central/fw-bun.log': Operation not permitted
+/var/log/central/fw-bun.log: Operation not permitted (os error 1)      (tee: sobrescribir; "borrado" solo se mostró en pantalla)
+truncate: no se puede abrir '/var/log/central/fw-bun.log' para escritura: Permission denied
+
+Sigue recibiendo eventos (logger en fw-bun):
+2026-12-17T02:45:18+00:00 fw-bun PRUEBA-REMATE6: el registro central sigue aceptando eventos nuevos
+
+Resultado: cumple (no se puede borrar, sobrescribir ni vaciar; se siguen agregando eventos).
