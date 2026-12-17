@@ -1,0 +1,25 @@
+EV-28 (Remate 7, CP-29, CC-25) – Disco de repuesto en caliente en el RAIDZ tanque (srv-respaldo), 2026-12-17 (hora UTC)
+
+Disco nuevo de 20 GB (srv-respaldo_7.vdi, sdf) agregado como repuesto:
+sudo zpool add tanque spare /dev/disk/by-id/ata-VBOX_HARDDISK_VB564da16e-0991a07f
+
+Prueba: un disco del RAIDZ fuera de servicio y reemplazado por el repuesto
+sudo zpool offline tanque <disco> && sudo zpool replace tanque <disco> <repuesto>
+ state: DEGRADED
+  scan: resilvered 2.06M in 00:00:03 with 0 errors on Thu Dec 17 03:19:36 2026
+            spare-0                                        DEGRADED
+              ata-VBOX_HARDDISK_VBcf03906e-31efc579        OFFLINE
+              ata-VBOX_HARDDISK_VB564da16e-0991a07f-part1  ONLINE
+        spares
+          ata-VBOX_HARDDISK_VB564da16e-0991a07f            INUSE     currently in use
+errors: No known data errors
+ls /zfs/respaldos -> facturacion   (datos disponibles durante la falla)
+
+Vuelta a la normalidad: zpool online <disco> && zpool detach tanque <repuesto>
+ state: ONLINE
+  scan: resilvered 456K in 00:00:01 with 0 errors on Thu Dec 17 03:21:06 2026
+  raidz1-0 con los 3 discos ONLINE; spares: ata-VBOX_HARDDISK_VB564da16e-0991a07f AVAIL
+(Un segundo "detach" sobre el repuesto ya libre respondió "device is reserved as a hot spare": esperado.)
+
+En producción, zfs-zed activa el repuesto automáticamente cuando un disco queda FAULTED; en el laboratorio se simula con offline + replace.
+Resultado: cumple.

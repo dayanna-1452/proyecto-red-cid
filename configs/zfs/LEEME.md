@@ -12,3 +12,8 @@
 - SMART: los discos virtuales de VirtualBox no lo exponen (`device lacks SMART capability`). En hardware real se habilitaría `smartd` con aviso; en el laboratorio la detección de corrupción la dan las sumas de verificación de ZFS y el scrub.
 - zed (avisos de ZFS) no tiene correo configurado; las alertas se integran en el monitoreo de HU-13.
 - Las copias en ZFS son una segunda copia en la misma VM: protege contra falla de un disco y borrado (snapshots), no contra la pérdida de toda la máquina. **Mitigado el 2026-12-16 (CC-23):** réplica cifrada diaria a srv-bd (LEEME-replica.md).
+
+## Repuesto en caliente (Remate 7 / CC-25, 2026-12-17)
+- 4.º disco de 20 GB (`srv-respaldo_7.vdi`): `zpool add tanque spare /dev/disk/by-id/ata-VBOX_HARDDISK_VB564da16e-0991a07f` → `spares … AVAIL`.
+- Prueba (CP-29): `zpool offline` de un disco + `zpool replace` con el repuesto → resilver de 3 s sin errores, datos disponibles; `zpool online` + `zpool detach` del repuesto → pool ONLINE y repuesto AVAIL. Evidencia EV-28.
+- En producción `zfs-zed` hace el reemplazo automático cuando un disco queda FAULTED.
