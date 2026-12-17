@@ -38,3 +38,9 @@ Las escrituras hechas en la réplica promovida se descartan con este método; en
 
 ## Prueba (CP-14) – resultado
 Falla 16:13:10 UTC → escrituras aceptadas 16:14:31 UTC: 81 s (umbral 5 min). Factura 502 confirmada antes de la falla presente; 503 registros tras la escritura de prueba. Evidencia EV-14.
+
+# Monitoreo del retardo (Remate 4 / CC-25, 2026-12-17)
+- srv-bd: `CREATE ROLE monit LOGIN; GRANT pg_monitor TO monit;` (sin contraseña; solo lectura de estadísticas; se replica a srv-respaldo).
+- srv-respaldo, réplica 18/replica: `pg_ident.conf` → `monit   root   monit`; `pg_hba.conf` (primera línea local) → `local   postgres   monit   peer map=monit`.
+- `scripts/chk_lag.sh` + servicio Monit `replica-retardo`: alerta si la réplica deja de recibir o si va más de 60 s atrás.
+- Prueba (CP-28): `pg_wal_replay_pause()` + escritura en srv-bd → alerta "retardo=189s" (22:10 hora Colombia); `pg_wal_replay_resume()` → recuperación "retardo=0s" (22:12). Evidencia EV-27.

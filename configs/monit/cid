@@ -37,3 +37,8 @@ check program zfs-tanque with path "/usr/local/bin/chk_zfs.sh"
 check filesystem respaldos with path /respaldos
   if space usage > 85% then exec "/usr/local/bin/alerta.sh"
     else if succeeded then exec "/usr/local/bin/alerta.sh"
+
+# Remate 4 / CC-25 (2026-12-17): retardo de la réplica mayor a 60 s
+check program replica-retardo with path "/usr/local/bin/chk_lag.sh"
+  if status != 0 for 2 cycles then exec "/usr/local/bin/alerta.sh"
+    else if succeeded then exec "/usr/local/bin/alerta.sh"

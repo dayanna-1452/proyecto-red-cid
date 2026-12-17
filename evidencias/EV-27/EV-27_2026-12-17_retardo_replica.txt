@@ -1,0 +1,18 @@
+EV-27 (Remate 4, CP-28, CC-25) – Alerta por retardo de la réplica PostgreSQL, 2026-12-17 (hora UTC; Colombia = UTC − 5)
+
+Script /usr/local/bin/chk_lag.sh (srv-respaldo) y servicio Monit "replica-retardo" (umbral 60 s, 2 ciclos de 30 s).
+Prueba manual inicial: retardo=0s, codigo=0.
+
+Incidencia: la primera alerta (02:55 UTC) decía "retardo=sin-respuesta". monit status mostró:
+  last output   retardo=sin-respuesta (runuser: cannot set groups: Operation not permitted)
+Monit corre con privilegios recortados y no puede cambiar a postgres. Solución de mínimo privilegio: rol "monit" con pg_monitor,
+acceso solo por socket local con peer map root -> monit en la réplica; el script ya no usa runuser.
+
+Prueba con la réplica congelada (pg_wal_replay_pause() + INSERT en srv-bd):
+  sudo env -i PATH=/usr/bin:/bin /usr/local/bin/chk_lag.sh  -> retardo=1260s, codigo=1 (primera pausa)
+  Alerta al celular 16/12/26 22:10 (hora Colombia): "replica-retardo: estado fallido (1) -- retardo=189s (Estado fallido)"
+Recuperación (pg_wal_replay_resume()):
+  Alerta al celular 16/12/26 22:12: "replica-retardo: status succeeded (0) -- retardo=0s (Status succeeded)"
+
+Capturas del celular recortadas para no mostrar el topic de ntfy.
+Resultado: cumple (alerta ante retardo > 60 s y aviso de recuperación).
