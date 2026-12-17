@@ -1,0 +1,7 @@
+EV-24 (Remate 1, CP-25, CC-25) – TLS obligatorio en PostgreSQL y cambio de contraseñas, 2026-12-17 (hora UTC; Colombia = UTC − 5)
+- EV-24_2026-12-17_p1_replica_tls.png (P1): en srv-bd, la conexión de replicador desde 192.168.20.30 va cifrada (ssl = t, TLSv1.3).
+- EV-24_2026-12-17_p2_p3_respaldo_tls.png (P2, P3 y comprobación): copia diaria con la clave nueva (facturacion_2026-12-17_0239.dump + SHA-256);
+  sslmode=disable → "pg_hba.conf rejects connection … no encryption"; sslmode=require → t|TLSv1.3; la contraseña anterior ya no está en .pgpass ni en postgresql.auto.conf (0 y 0).
+  La contraseña anterior (retirada) se tapó en la imagen.
+- EV-24_2026-12-17_tls_postgresql.txt: salida completa.
+Resultado: cumple.
