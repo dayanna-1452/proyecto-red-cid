@@ -1,0 +1,20 @@
+EV-29 (Remate 8 / HU-16, CP-30, CC-26) – Protección contra DoS, 2026-12-17 (hora UTC; Colombia = UTC − 5)
+
+Configuración: portal1 nginx -t "syntax is ok / test is successful"; sysctl: tcp_syncookies = 1, tcp_max_syn_backlog = 2048, tcp_synack_retries = 2 (igual en portal2, fw-bun y fw-bun2); regla FW-DOS en fw-bun y fw-bun2.
+
+D1) Uso normal (60 peticiones seguidas desde pc-usuario): 60 × 200 → un usuario normal no se ve afectado.
+
+D2a) Ráfaga en paralelo contra Nginx (300 peticiones, 40 a la vez):
+seq 1 300 | xargs -P 40 -I{} curl -sk -m 3 -o /dev/null -w "%{http_code}\n" https://192.168.30.10/ | sort | uniq -c
+    225 200
+     75 429      ← límite de peticiones por IP de Nginx
+
+D2b) Inundación SYN contra el portal (hping3, 100 SYN/s):
+sudo hping3 -S -p 443 -i u10000 -c 300 192.168.30.10
+300 packets transmitted, 141 packets received, 53% packet loss   ← el firewall descartó el exceso
+fw-bun: journalctl -k | grep -c FW-DOS → 316 (dos ejecuciones)
+dic 17 03:41:14 fw-bun kernel: FW-DOS IN=enp0s8 OUT=enp0s10 ... SRC=192.168.10.10 DST=192.168.30.10 ... PROTO=TCP SPT=3014 DPT=443 WINDOW=512 RES=0x00 SYN URGP=0
+dic 17 03:41:14 fw-bun kernel: FW-DOS IN=enp0s8 OUT=enp0s10 ... SRC=192.168.10.10 DST=192.168.30.10 ... PROTO=TCP SPT=3016 DPT=443 WINDOW=512 RES=0x00 SYN URGP=0
+
+D3) Pasada la avalancha: curl https://192.168.30.10/ → 200.
+Resultado: cumple (Nginx responde 429 al exceso de peticiones; el firewall descarta y registra el exceso de conexiones nuevas; el servicio sigue disponible).
