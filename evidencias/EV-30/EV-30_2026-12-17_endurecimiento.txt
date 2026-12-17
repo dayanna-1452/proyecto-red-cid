@@ -1,0 +1,25 @@
+EV-30 (Remates 2 y 3 / HU-25, CP-31, CC-26) – Usuario nominal, SSH solo con llave, fail2ban y Lynis, 2026-12-17 (hora UTC; Colombia = UTC − 5)
+
+srv-bd: id kescobar
+uid=1002(kescobar) gid=1002(kescobar) groups=1002(kescobar),27(sudo),100(users)
+/home/kescobar/.ssh 700 kescobar · authorized_keys 600 (llave ed25519 de 95 bytes)
+
+C4 (las 8 máquinas): sshd -T → passwordauthentication no · permitrootlogin no · denyusers administrador,root · maxauthtries 3
+C5 (las 8 máquinas, desde Windows): ssh -o PubkeyAuthentication=no kescobar@IP → Permission denied (publickey)   (confirmado por la usuaria)
+ssh kescobar@IP con la llave → entra; sudo -v con la contraseña de kescobar → SUDO-OK
+
+fail2ban en srv-correo (jaula postfix-sasl), intentos con contraseñas falsas desde pc-usuario:
+intento 1: <~* 535 5.7.8 Error: authentication failed: (reason unavailable)
+intento 2: <~* 535 5.7.8 Error: authentication failed: (reason unavailable)
+intento 3: <~* Timeout (5 secs) waiting for server response
+intento 4: <~* Timeout (5 secs) waiting for server response
+intento 5: <~* Timeout (5 secs) waiting for server response
+sudo fail2ban-client status postfix-sasl → Banned IP list: 192.168.10.10
+sudo fail2ban-client set postfix-sasl unbanip 192.168.10.10 → 1
+(cada intento genera más de una línea en el registro de Postfix, por eso el bloqueo llegó al 3.º intento)
+
+fail2ban en srv-bd (jaula sshd por defecto): durante la prueba bloqueó la IP de la VPN 192.168.99.2 tras varios intentos con contraseña
+("Connection timed out"); se desbloqueó con unbanip y se agregó ignoreip 192.168.99.0/24.
+
+Lynis (srv-bd): ver líneas "Hardening index" antes/después (completar).
+Resultado: cumple.

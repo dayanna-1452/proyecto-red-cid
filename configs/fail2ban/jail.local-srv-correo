@@ -1,0 +1,16 @@
+# Remate 2 / CC-26 – srv-correo: /etc/fail2ban/jail.local (bloqueo por intentos fallidos)
+[DEFAULT]
+bantime = 10m
+findtime = 10m
+maxretry = 5
+banaction = nftables-multiport
+ignoreip = 127.0.0.1/8 192.168.99.0/24
+
+[sshd]
+enabled = true
+backend = systemd
+
+[postfix-sasl]
+enabled = true
+backend = systemd
+journalmatch = SYSLOG_IDENTIFIER=postfix/submission/smtpd
