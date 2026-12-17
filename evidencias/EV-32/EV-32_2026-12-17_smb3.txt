@@ -1,0 +1,19 @@
+EV-32 (CP-33, CC-28) – SMB3 cifrado en srv-respaldo, 2026-12-17 (hora UTC)
+
+S1) Cliente con SMB3 cifrado (pc-usuario):
+smbclient //192.168.20.30/compartido -U kescobar --client-protection=encrypt -c 'put /etc/hostname prueba-smb3.txt; ls'
+putting file /etc/hostname as \prueba-smb3.txt (0,2 kB/s) (average 0,2 kB/s)
+  prueba-smb3.txt                     A       11  Thu Dec 17 05:59:58 2026
+srv-respaldo: sudo smbstatus -b
+8371    kescobar     kescobar     192.168.10.10 (ipv4:192.168.10.10:47996)  SMB3_11           AES-128-GCM          AES-128-GMAC
+
+S2) Cliente forzado a SMB2:
+smbclient //192.168.20.30/compartido -U kescobar -m SMB2 --option='client max protocol=SMB2' -c 'ls'
+Protocol negotiation to server 192.168.20.30 (for a protocol between SMB2_02 and SMB2) failed: NT_STATUS_NOT_SUPPORTED
+
+S3) Cliente pidiendo NO cifrar (--client-protection=off, client smb encrypt=off):
+la sesión se establece, pero el servidor impone el cifrado:
+8446    kescobar     kescobar     192.168.10.10 (ipv4:192.168.10.10:37650)  SMB3_11           AES-128-GCM          partial(AES-128-GMAC)
+(Primer intento con --client-protection=plain: "Failed to parse --client-protection", valor no válido.)
+
+Resultado: cumple (solo SMB3; toda sesión va cifrada con AES-128-GCM; versiones anteriores rechazadas).
