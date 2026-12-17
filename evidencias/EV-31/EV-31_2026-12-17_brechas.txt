@@ -1,0 +1,30 @@
+EV-31 (CP-32, CC-27) – Brechas de la sección 3: registro central y NTP en srv-correo, servicios innecesarios, registros de Nginx y panel de Monit solo por la red de gestión, 2026-12-17 (hora UTC)
+
+Brecha 1 – srv-correo:
+kescobar@srv-correo:~$ chronyc sources
+^* _gateway                      3   6    17     4   +160us[ +779us] +/-  100ms        (_gateway = 192.168.30.1, fw-bun)
+kescobar@srv-bd:~$ sudo tail -2 /var/log/central/srv-correo.log
+2026-12-17T05:13:10+00:00 srv-correo chronyd[3281]: Selected source 192.168.30.1
+2026-12-17T05:13:10+00:00 srv-correo chronyd[3281]: System clock TAI offset set to 37 seconds
+kescobar@srv-bd:~$ sudo grep "PRUEBA-BRECHA1" /var/log/central/srv-correo.log
+2026-12-17T05:11:42+00:00 srv-correo PRUEBA-BRECHA1: srv-correo envia al registro central
+(Primer intento de chrony sin fuentes: el comentario al final de la línea "server" la invalidaba.)
+
+Brecha 2 – servicios innecesarios (srv-bd; igual en las otras 7 máquinas):
+ANTES: 26 servicios en ejecución  (ModemManager, multipathd, snapd, udisks2)
+desactivado: snapd.socket / snapd.service / ModemManager.service / multipathd.socket / multipathd.service / udisks2.service
+DESPUES: 22 servicios en ejecución  → disabled / disabled / disabled / disabled
+
+Brecha 3 – Nginx al registro central:
+2026-12-17T05:32:58+00:00 portal2 portal2 nginx_portal: 192.168.20.30 - - [17/Dec/2026:05:32:58 +0000] "GET / HTTP/1.1" 200 34 "-" "Monit/5.35.2"
+2026-12-17T05:33:29+00:00 portal2 portal2 nginx_portal: 192.168.20.30 - - [17/Dec/2026:05:33:29 +0000] "GET / HTTP/1.1" 200 34 "-" "Monit/5.35.2"
+
+Brecha 4 – panel de Monit solo desde la red de gestión:
+Túnel desde Windows (VPN con doble factor + llave de kescobar): ssh -N -L 2812:127.0.0.1:2812 kescobar@192.168.20.30 → http://localhost:2812
+Panel (captura EV-31_2026-12-17_panel_monit_tunel.png): srv-respaldo OK; replica, zfs-tanque y replica-retardo (retardo=0s) OK; respaldos 1,1 % OK;
+portal-vip, portal1, portal2 (HTTPS 443), srv-bd (514 y PGSQL 5432) y firewall-vip (ping) OK.
+Desde la red de usuarios:
+kescobar@pc-usuario:~$ curl -m 3 http://192.168.20.30:2812; echo "codigo=$?"
+curl: (28) Connection timed out after 3003 milliseconds
+codigo=28
+Resultado: cumple.
