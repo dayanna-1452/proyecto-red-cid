@@ -27,3 +27,12 @@
   systemctl disable --now suricata
   ```
   y restaurar `/root/suricata.yaml.original`.
+
+## Alertas en el registro central (CC-34, 2026-12-17)
+- Se agregó una segunda salida `eve-log` con `filetype: syslog` e `identity: suricata-alerta` (ver `eve-syslog-fragmento.yaml`).
+- fw-bun ya reenvía todo su syslog a srv-bd (`90-central.conf`), así que las alertas quedan en `/var/log/central/fw-bun.log`, protegidas con `chattr +a`. Ahí se ven junto a FW-DENEGADO, AIDE-ALERTA, fail2ban y ALERTA-CID, ordenadas por hora gracias a NTP. Es la correlación básica que haría un SIEM.
+- El primer intento activó el bloque `- syslog:` de la sección `logging:`, que corresponde a los mensajes internos del motor, no a las alertas. Se restauró la copia y se agregó la salida `eve-log` correcta.
+- **Consulta en srv-bd:**
+  ```
+  grep -a suricata-alerta /var/log/central/fw-bun.log | grep -o '"timestamp":"[^"]*"\|"src_ip":"[^"]*"\|"signature":"[^"]*"'
+  ```

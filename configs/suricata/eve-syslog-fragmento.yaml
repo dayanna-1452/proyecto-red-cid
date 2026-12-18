@@ -1,0 +1,12 @@
+# CC-34 (2026-12-17) – fw-bun: bloque agregado al inicio de "outputs:" en /etc/suricata/suricata.yaml
+# (copia previa en /root/suricata.yaml.antes-syslog). Las alertas salen también por syslog con la etiqueta
+# suricata-alerta; 90-central.conf (*.*) las reenvía a srv-bd (/var/log/central/fw-bun.log).
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: syslog
+      identity: suricata-alerta
+      facility: local5
+      level: Alert
+      types:
+        - alert

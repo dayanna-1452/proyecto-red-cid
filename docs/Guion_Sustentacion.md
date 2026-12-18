@@ -56,6 +56,7 @@
 | Hora sincronizada | srv-bd | `chronyc tracking \| grep "System time"` | desfase en ms |
 | Réplica con hash | srv-respaldo | `ls -l /respaldos/*.sha256 \| tail -1 && sha256sum -c $(ls /respaldos/*.sha256 \| tail -1)` | OK |
 | IDS (Suricata) | fw-bun | `sudo tail -n 5 /var/log/suricata/fast.log` tras `sudo nmap -sS -Pn -T4 --max-retries 0 -p 1-300 192.168.20.20` desde pc-usuario | las alertas |
+| Correlación en el registro central ("¿y el SIEM?") | srv-bd | `sudo grep -a -h -E "192.168.10.10\|AIDE-ALERTA" /var/log/central/fw-bun.log /var/log/central/portal1.log \| grep -a -E "CID\|FW-DENEGADO\|AIDE-ALERTA" \| tail -10` | alertas del IDS, bloqueos y AIDE ordenados por hora |
 
 ## 4. Disponibilidad (5 min)
 | Control | Pasos | Qué se ve |

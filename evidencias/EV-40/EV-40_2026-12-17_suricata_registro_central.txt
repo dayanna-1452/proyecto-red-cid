@@ -1,0 +1,13 @@
+EV-40 (CP-41, CC-34) – Alertas de Suricata en el registro central, 2026-12-17 (UTC; Colombia = UTC − 5)
+
+fw-bun: salida eve-log con filetype: syslog, identity: suricata-alerta, facility local5, types: alert (líneas 600-607 de suricata.yaml);
+suricata -T → "Configuration provided was successfully loaded"; systemctl restart suricata → active.   [EV-40_C1]
+
+pc-usuario (02:47 UTC): nmap -sS 1-300 a 192.168.20.20 → 300 filtered; nc 5432 → timed out; curl example.com/cmd.exe → 404.   [EV-40_C2]
+
+srv-bd /var/log/central/fw-bun.log (grep suricata-alerta):   [EV-40_C3]
+"timestamp":"2026-12-18T02:47:28.832862+0000"  "src_ip":"192.168.10.10"  "signature":"CID intento de acceso a la base de datos desde usuarios"
+"timestamp":"2026-12-18T02:47:30.332476+0000"  "src_ip":"192.168.10.10"  "signature":"CID peticion web sospechosa (cmd.exe)"
+(las alertas de escaneo de la misma prueba quedan antes en el archivo; tail -9 muestra solo las últimas)
+
+Resultado: cumple. Las alertas del IDS llegan al registro central protegido con la hora y el origen, junto con los demás eventos (firewall, AIDE, fail2ban, Monit).
