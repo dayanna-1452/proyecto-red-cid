@@ -1,2 +1,3 @@
-# HU-03 / CC-06 (aplicado el 2026-12-14) – /etc/cron.d/aide-cid: revisión programada cada 15 min hacia el registro central
-*/15 * * * * root /usr/bin/aide --config=/etc/aide/aide-cid.conf --check 2>&1 | /usr/bin/logger -t AIDE-CID
+# HU-03 / CC-06 (2026-12-14) y CC-33 (2026-12-17) – /etc/cron.d/aide-cid en portal1 y portal2:
+# revisión cada 15 min; el reporte va al registro central (AIDE-CID) y, si hay cambios, alerta al celular (AIDE-ALERTA + ntfy).
+*/15 * * * * root /usr/local/bin/aide-alerta.sh

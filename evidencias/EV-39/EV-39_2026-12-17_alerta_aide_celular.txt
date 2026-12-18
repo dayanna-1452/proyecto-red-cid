@@ -1,0 +1,17 @@
+EV-39 (CP-40, CC-33, HU-03) – Alerta de integridad de archivos (AIDE) al celular, 2026-12-17 (hora de Colombia en el celular; UTC en los registros)
+
+Cambio: /usr/local/bin/aide-alerta.sh en portal1 y portal2 (cron cada 15 min). El reporte de AIDE sigue yendo al registro
+central (AIDE-CID) y, si hay diferencias, se envía AIDE-ALERTA al central y una notificación push por ntfy (mismo tema que Monit,
+guardado en /etc/aide/ntfy_topic con permisos 600, no versionado). portal1 y portal2: tema-ok, sintaxis-ok, base-ok.   [EV-39_C1]
+
+Hallazgo real en la revisión inicial (21:20, 02:20:43 UTC): AIDE en portal1, código 5 → /etc/nginx/conf.d/limite-cid.conf y
+upstream-cid.conf (archivos de CC-26 y CC-28 cambiados después de la base anterior). Eran cambios autorizados: se regeneró la base.
+
+Prueba (21:22, 02:22:39 UTC): se crean /var/www/html/prueba-alerta.html y /usr/bin/prueba-alerta en portal1.
+- Celular: "Alerta CID - integridad · AIDE en portal1: cambios no autorizados (codigo 5): /usr/bin /usr/bin/prueba-alerta /var/www/html /var/www/html/prueba-alerta.html"   [EV-39_C2, recortada sin el tema]
+- srv-bd /var/log/central/portal1.log: 2026-12-18T02:22:39+00:00 portal1 AIDE-ALERTA: AIDE en portal1: cambios no autorizados (codigo 5): /usr/bin /usr/bin/prueba-alerta /var/www/html /var/www/html/prueba-alerta.html   [EV-39_C3]
+Limpieza: al borrar los archivos cambió la fecha de /usr/bin y /var/www/html y llegó otra alerta (21:26, código 4) → base regenerada.
+Código de AIDE: 1 = archivos nuevos, 2 = borrados, 4 = cambiados (se suman).
+
+Resultado: cumple. Un cambio no autorizado en la web o en los binarios genera alerta en el celular en menos de 2 minutos con la
+revisión manual, y en ≤ 15 min con la programada, además del registro protegido en el servidor central.
