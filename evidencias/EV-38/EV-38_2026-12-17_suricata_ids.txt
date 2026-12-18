@@ -24,3 +24,8 @@ Conteo en /var/log/suricata/eve.json (grep "signature" | sort | uniq -c):
       1 "signature":"CID peticion web sospechosa (cmd.exe)"
 
 Resultado: cumple. Las 4 reglas generaron alerta con el origen correcto (192.168.10.10), incluso para tráfico que nftables bloqueó (S1 a S3). El escaneo se agrupa por el umbral (una alerta cada 5 s, no una por puerto) y las retransmisiones TCP aparecen como alertas repetidas de la misma conexión.
+
+Capturas (repetición de las pruebas a las 01:56 UTC del 18-dic = 20:56 del 17-dic en Colombia):
+- EV-38_C1_pruebas_desde_pc-usuario.png: nmap (300 filtered), nc 5432 timed out, ssh timed out, curl example.com/cmd.exe → 404.
+- EV-38_C2_alertas_suricata_fw-bun.png: fast.log con 9000002 (SSH, 01:56:53 y 01:57:10-12), 9000001 (escaneo a los puertos 285, 71 y 152), 9000003 (BD, 01:57:08-09) y 9000004 (cmd.exe hacia 104.20.23.154:80, 01:57:14), todas desde 192.168.10.10; conteo en eve.json: escaneo 9, BD 6, …
+

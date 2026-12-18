@@ -40,3 +40,9 @@ latest handshake: 58 seconds ago · transfer: 96.83 KiB received, 1.57 MiB sent
 
 Resultado: cumple. Cali y Buenaventura quedan unidas por un túnel cifrado con llaves propias; por el túnel Cali solo alcanza PostgreSQL de srv-bd (con TLS dentro del túnel), y en la red solo se observa UDP 51820.
 Limpieza: /tmp/bun.pub, /tmp/cali.pub y /tmp/copia_por_tunel.dump borrados.
+
+Capturas (repetición a las 02:00–02:04 UTC del 18-dic = 21:00–21:04 del 17-dic en Colombia):
+- EV-36_C1_wg_show_cali_srv-respaldo.png: wg-quick@wg0 active; peer Wc2aZ8h0… endpoint 192.168.20.2:51820, handshake hace 50 s, keepalive 25 s.
+- EV-36_C2_ping_y_bd_por_tunel_y_pg_dump.png: ping 10.99.0.1 0 % de pérdida; psql → 10.99.0.2|t|502; pg_dump por el túnel 8.6K (sha256 e1338d18…2a81), borrado después.
+- EV-36_C3_tcpdump_solo_udp_51820.png: durante el pg_dump, 10 paquetes y todos UDP 192.168.20.30.34621 <-> 192.168.20.2.51820; ninguno al 5432.
+- EV-36_C4_wg_show_buenaventura_fw-bun.png: peer IDwOhB95… endpoint 192.168.20.30:34621, handshake reciente, 99.09 KiB recibidos / 1.57 MiB enviados.
