@@ -1,0 +1,166 @@
+COMANDOS DE LA SUSTENTACIÓN – Proyecto CID (Karent Escobar)
+Cada línea que no empieza con # es un comando completo: cópiala entera y pégala en la máquina indicada.
+Las líneas que empiezan con # son indicaciones (no se pegan, o si se pegan no hacen nada).
+
+
+==============================================================================
+Preparación
+==============================================================================
+--- Windows ---
+ssh kescobar@192.168.99.1      # fw-bun
+ssh kescobar@192.168.20.20     # srv-bd
+ssh kescobar@192.168.20.30     # srv-respaldo
+ssh kescobar@192.168.10.10     # pc-usuario
+--- fw-bun ---
+ip -br a | grep "\.1/"            # deben salir las VIP .1 (fw-bun es MASTER)
+systemctl is-active suricata wg-quick@wg0 kea-dhcp4-server named
+--- srv-respaldo ---
+sudo wg show | grep handshake; sudo monit summary | head -12
+--- pc-usuario ---
+ip -br a          # debe tener 192.168.10.10
+
+==============================================================================
+C1 · Segmentación con denegación por defecto (CP-04)
+==============================================================================
+--- pc-usuario ---
+nc -zv -w 2 192.168.20.20 5432
+--- fw-bun ---
+sudo journalctl -k --since "-2 min" | grep FW-DENEGADO | tail -2
+
+==============================================================================
+C2 · Cifrado en tránsito: portal con TLS (CP-09)
+==============================================================================
+--- pc-usuario ---
+curl -sI http://192.168.30.10 | head -1
+curl -skI https://192.168.30.10 | head -1
+openssl s_client -connect 192.168.30.10:443 </dev/null 2>/dev/null | openssl x509 -noout -issuer
+
+==============================================================================
+C3 · Cifrado en reposo (CP-12)
+==============================================================================
+--- srv-bd ---
+lsblk -f | grep -i crypto
+--- srv-respaldo ---
+sudo zfs get -H encryption,keystatus tanque/respaldos
+
+==============================================================================
+C4 · VPN con doble factor y administración solo por gestión (CP-18, CP-32)
+==============================================================================
+--- Windows ---
+# Muestra OpenVPN Connect pidiendo el código de 6 dígitos
+ssh -o PubkeyAuthentication=no kescobar@192.168.20.20
+--- pc-usuario ---
+ssh -o ConnectTimeout=3 kescobar@192.168.20.20
+curl -s -m 3 http://192.168.20.30:2812 ; echo "codigo=$?"
+
+==============================================================================
+C5 · Correo cifrado y antisuplantación (CP-23, CP-24)
+==============================================================================
+--- pc-usuario ---
+openssl s_client -connect 192.168.30.20:993 -brief </dev/null 2>&1 | head -3
+dig +short TXT _dmarc.cid.lab
+
+==============================================================================
+C6 · Túnel cifrado entre sedes: Buenaventura ↔ Cali (CP-37)
+==============================================================================
+--- srv-respaldo ---
+sudo wg show | grep -E "endpoint|handshake"
+PGPASSWORD="$(sudo awk -F: '$4=="respaldo"{print $5; exit}' /home/administrador/.pgpass)" psql "host=10.99.0.1 dbname=facturacion user=respaldo sslmode=require" -Atc "SELECT inet_client_addr(), (SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid())"
+
+==============================================================================
+C7 · Mínimo privilegio y endurecimiento (CP-31)
+==============================================================================
+--- srv-bd ---
+sudo sshd -T | grep -E "passwordauthentication|permitrootlogin"
+sudo fail2ban-client status sshd | tail -3
+
+==============================================================================
+I1 · Registro central protegido contra alteración (CP-05, CP-26)
+==============================================================================
+--- srv-bd ---
+lsattr /var/log/central/fw-bun.log
+sudo rm /var/log/central/fw-bun.log
+
+==============================================================================
+I2 · Integridad de archivos con alerta (CP-06, CP-27, CP-40)
+==============================================================================
+--- portal1 ---
+echo demo | sudo tee /var/www/html/demo.html > /dev/null && sudo /usr/local/bin/aide-alerta.sh; echo fin
+
+==============================================================================
+I3 · Hora sincronizada (CP-02)
+==============================================================================
+--- srv-bd ---
+chronyc tracking | grep -E "Reference|System time"
+
+==============================================================================
+I4 · Replicación verificada con sumas de verificación (CP-13)
+==============================================================================
+--- srv-bd ---
+sudo -u postgres psql -Atc "SHOW data_checksums; SELECT client_addr, state, replay_lag FROM pg_stat_replication"
+--- srv-respaldo ---
+sudo -u postgres psql -p 5433 -Atc "SELECT pg_is_in_recovery(), count(*) FROM facturas" facturacion
+
+==============================================================================
+I5 · Respaldos con hash (CP-10)
+==============================================================================
+--- srv-respaldo ---
+F=$(sudo ls -t /respaldos/facturacion/ | grep "dump$" | head -1); sudo sha256sum -c /respaldos/facturacion/$F.sha256
+
+==============================================================================
+I6 · Detección de intrusos y correlación de eventos (CP-39, CP-41)
+==============================================================================
+--- pc-usuario ---
+sudo nmap -sS -Pn -T4 --max-retries 0 -p 1-300 192.168.20.20
+--- fw-bun ---
+sudo tail -n 4 /var/log/suricata/fast.log
+--- srv-bd ---
+sudo grep -a suricata-alerta /var/log/central/fw-bun.log | grep -a -o '"src_ip":"[^"]*"\|"signature":"[^"]*"' | tail -4
+
+==============================================================================
+D1 · Portal en alta disponibilidad (CP-08, CP-34)
+==============================================================================
+--- pc-usuario ---
+for i in 1 2 3 4; do curl -sk https://192.168.30.10/health; done
+while true; do curl -sk -m 1 -o /dev/null -w "%{http_code} " https://192.168.30.10; sleep 0.5; done
+--- VirtualBox ---
+# Apaga portal1 (Máquina → Apagar). Mira el bucle y termina con Ctrl + C.
+
+==============================================================================
+D2 · Perímetro en alta disponibilidad (CP-15)
+==============================================================================
+--- Consola pc-usuario ---
+ping 192.168.30.10        # en la ventana de VirtualBox, no por SSH
+--- VirtualBox ---
+# Apaga fw-bun. Mira el ping unos segundos y vuelve a encender fw-bun.
+
+==============================================================================
+D3 · Failover de la base de datos (CP-14)
+==============================================================================
+--- GitHub ---
+# scripts/promover_replica.sh  y  evidencias/EV-14
+
+==============================================================================
+D4 · Monitoreo con alertas (CP-17)
+==============================================================================
+--- portal2 ---
+sudo systemctl stop nginx      # espera la notificación (~1 min)
+sudo systemctl start nginx
+
+==============================================================================
+D5 · Almacenamiento redundante (CP-16, CP-29)
+==============================================================================
+--- srv-respaldo ---
+zpool status tanque | grep -E "state|raidz|spares|AVAIL"
+
+==============================================================================
+D6 · Restauración con RTO y RPO (CP-11, CP-36) · plan de continuidad
+==============================================================================
+--- srv-respaldo ---
+F=$(sudo ls -t /respaldos/facturacion/ | grep "dump$" | head -1); sudo -u postgres /usr/local/bin/verify_restore.sh /respaldos/facturacion/$F
+
+==============================================================================
+D7 · Protección contra DoS (CP-30)
+==============================================================================
+--- pc-usuario ---
+for i in $(seq 1 80); do curl -sk -o /dev/null -w "%{http_code}\n" https://192.168.30.10 & done | sort | uniq -c
