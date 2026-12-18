@@ -1,0 +1,26 @@
+EV-38 (CP-39, CC-32) – Suricata como IDS en fw-bun (enp0s8, red de usuarios), 2026-12-17 (hora UTC; Colombia = UTC − 5)
+
+Pruebas desde pc-usuario (192.168.10.10):
+S1) sudo nmap -sS -Pn -T4 --max-retries 0 -p 1-300 192.168.20.20 → 300 filtered tcp ports (no-response)   (el firewall bloquea)
+S2) nc -zv -w 2 192.168.20.20 5432 → timed out
+S3) ssh -o ConnectTimeout=3 kescobar@192.168.20.20 → Connection timed out
+S4) curl http://192.168.30.10/cmd.exe → 000 (portales apagados por memoria); repetido contra http://example.com/cmd.exe → 404
+
+fw-bun – /var/log/suricata/fast.log:
+12/18/2026-01:39:38.612591  [**] [1:9000002:1] CID intento de SSH desde la red de usuarios [**] [Priority: 1] {TCP} 192.168.10.10:42150 -> 192.168.20.20:22   (prueba previa)
+12/18/2026-01:43:17.265480  [**] [1:9000002:1] CID intento de SSH desde la red de usuarios [**] {TCP} 192.168.10.10:61354 -> 192.168.20.20:22   (el nmap tocó el puerto 22)
+12/18/2026-01:43:17.786595  [**] [1:9000001:1] CID escaneo de puertos (SYN) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.10.10:61354 -> 192.168.20.20:187
+12/18/2026-01:43:22.817288  [**] [1:9000001:1] CID escaneo de puertos (SYN) [**] {TCP} 192.168.10.10:61354 -> 192.168.20.20:254
+12/18/2026-01:43:27.838466  [**] [1:9000001:1] CID escaneo de puertos (SYN) [**] {TCP} 192.168.10.10:61354 -> 192.168.20.20:237
+12/18/2026-01:43:41.401318  [**] [1:9000003:1] CID intento de acceso a la base de datos desde usuarios [**] [Priority: 1] {TCP} 192.168.10.10:36720 -> 192.168.20.20:5432
+12/18/2026-01:43:42.448498  [**] [1:9000003:1] CID intento de acceso a la base de datos desde usuarios [**] {TCP} 192.168.10.10:36720 -> 192.168.20.20:5432
+12/18/2026-01:43:49.064469  [**] [1:9000002:1] CID intento de SSH desde la red de usuarios [**] {TCP} 192.168.10.10:60056 -> 192.168.20.20:22
+12/18/2026-01:44:40.613716  [**] [1:9000004:1] CID peticion web sospechosa (cmd.exe) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 192.168.10.10:38394 -> 172.66.147.243:80
+
+Conteo en /var/log/suricata/eve.json (grep "signature" | sort | uniq -c):
+      6 "signature":"CID escaneo de puertos (SYN)"
+      4 "signature":"CID intento de acceso a la base de datos desde usuarios"
+      8 "signature":"CID intento de SSH desde la red de usuarios"
+      1 "signature":"CID peticion web sospechosa (cmd.exe)"
+
+Resultado: cumple. Las 4 reglas generaron alerta con el origen correcto (192.168.10.10), incluso para tráfico que nftables bloqueó (S1 a S3). El escaneo se agrupa por el umbral (una alerta cada 5 s, no una por puerto) y las retransmisiones TCP aparecen como alertas repetidas de la misma conexión.

@@ -55,7 +55,7 @@
 | Detección de cambios (AIDE) | portal1 | `sudo touch /usr/bin/prueba-demo && sudo aide --config=/etc/aide/aide-cid.conf --check \| grep prueba-demo`; luego borrar el archivo | el archivo agregado |
 | Hora sincronizada | srv-bd | `chronyc tracking \| grep "System time"` | desfase en ms |
 | Réplica con hash | srv-respaldo | `ls -l /respaldos/*.sha256 \| tail -1 && sha256sum -c $(ls /respaldos/*.sha256 \| tail -1)` | OK |
-| IDS (Suricata) | fw-bun, si se implementó | `sudo tail -n 5 /var/log/suricata/fast.log` tras `sudo nmap -sS -Pn -T4 --max-retries 0 -p 1-300 192.168.20.20` desde pc-usuario | las alertas |
+| IDS (Suricata) | fw-bun | `sudo tail -n 5 /var/log/suricata/fast.log` tras `sudo nmap -sS -Pn -T4 --max-retries 0 -p 1-300 192.168.20.20` desde pc-usuario | las alertas |
 
 ## 4. Disponibilidad (5 min)
 | Control | Pasos | Qué se ve |
@@ -86,7 +86,7 @@
   - RADIUS o CA de SSH;
   - segundo MX y antispam;
   - SMART;
-  - IPS en línea.
+  - IPS en línea (Suricata queda como IDS).
 - **Lección principal:** cada control vale solo si tiene una prueba repetible y una evidencia.
 
 ## Si algo falla en vivo
