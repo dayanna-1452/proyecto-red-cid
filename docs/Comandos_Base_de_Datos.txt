@@ -1,0 +1,78 @@
+BASE DE DATOS: FACTURAS – Proyecto CID
+Copia la línea del comando completa y pégala en la pestaña de la máquina indicada.
+
+
+======================================================================
+PARTE 1 · Entrar a la base de datos principal (srv-bd)
+Paso 1 [Windows] Comprueba que OpenVPN Connect está conectado y abre PowerShell. Conéctate a srv-bd.
+ssh kescobar@192.168.20.20
+
+Paso 2 [srv-bd] Abre PostgreSQL dentro de la base de datos facturacion.
+sudo -u postgres psql facturacion
+
+Paso 3 [srv-bd] Muestra las bases de datos que existen.
+\l
+
+Paso 4 [srv-bd] Muestra las tablas de la base de datos.
+\dt
+
+Paso 5 [srv-bd] Muestra la estructura de la tabla (sus columnas).
+\d facturas
+
+Paso 6 [srv-bd] Cuenta cuántas facturas hay.
+SELECT count(*) FROM facturas;
+
+Paso 7 [srv-bd] Muestra las primeras 10 facturas.
+SELECT * FROM facturas ORDER BY id LIMIT 10;
+
+Paso 8 [srv-bd] Muestra las 5 facturas más recientes.
+SELECT * FROM facturas ORDER BY id DESC LIMIT 5;
+
+Paso 9 [srv-bd] Busca la factura que sobrevivió a la caída del servidor.
+SELECT * FROM facturas WHERE cliente LIKE '%HU-18%';
+
+Paso 10 [srv-bd] Muestra el valor total facturado.
+SELECT sum(valor) FROM facturas;
+
+Paso 11 [srv-bd] Muestra que PostgreSQL tiene el cifrado TLS activo.
+SHOW ssl;
+
+Paso 12 [srv-bd] Muestra que los datos tienen sumas de verificación.
+SHOW data_checksums;
+
+Paso 13 [srv-bd] Muestra que la réplica está recibiendo los datos.
+SELECT client_addr, state FROM pg_stat_replication;
+
+Paso 14 [srv-bd] Sal de PostgreSQL.
+\q
+
+Paso 15 [srv-bd] Sal de srv-bd.
+exit
+
+
+======================================================================
+PARTE 2 · Mostrar la copia en la réplica (srv-respaldo)
+Paso 16 [Windows] Conéctate a srv-respaldo.
+ssh kescobar@192.168.20.30
+
+Paso 17 [srv-respaldo] Abre la réplica. Usa el puerto 5433.
+sudo -u postgres psql -p 5433 facturacion
+
+Paso 18 [srv-respaldo] Confirma que es una réplica.
+SELECT pg_is_in_recovery();
+
+Paso 19 [srv-respaldo] Cuenta las facturas de la réplica.
+SELECT count(*) FROM facturas;
+
+Paso 20 [srv-respaldo] Intenta modificar la réplica. Debe fallar.
+INSERT INTO facturas (cliente, valor) VALUES ('prueba', 1);
+
+Paso 21 [srv-respaldo] Sal de PostgreSQL.
+\q
+
+Paso 22 [srv-respaldo] Sal de srv-respaldo.
+exit
+
+
+======================================================================
+SI ALGO NO SALE COMO SE ESPERA
