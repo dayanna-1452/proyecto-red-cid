@@ -1,0 +1,325 @@
+PASO A PASO DE LA SUSTENTACIÓN – Proyecto CID
+Copia la línea del comando completa y pégala en la pestaña de la máquina indicada.
+
+
+======================================================================
+PREPARACIÓN · 30 minutos antes
+Paso 1 [VirtualBox] Enciende las máquinas en este orden, esperando a que cada una muestre el login antes de encender la siguiente: fw-bun → srv-bd → srv-respaldo → portal1 → portal2 → pc-usuario.
+
+Paso 2 [Windows] Abre OpenVPN Connect y conéctate: usuario administrador, el código de 6 dígitos de tu celular y la frase de la llave.
+
+Paso 3 [Windows] Abre PowerShell. Esta será la pestaña 1 (fw-bun).
+ssh kescobar@192.168.99.1
+
+Paso 4 [fw-bun] Activa sudo (escribe tu contraseña de kescobar).
+sudo -v
+
+Paso 5 [Windows] Abre otra pestaña con el +: pestaña 2 (srv-bd).
+ssh kescobar@192.168.20.20
+
+Paso 6 [srv-bd] Activa sudo.
+sudo -v
+
+Paso 7 [Windows] Otra pestaña: pestaña 3 (srv-respaldo).
+ssh kescobar@192.168.20.30
+
+Paso 8 [srv-respaldo] Activa sudo.
+sudo -v
+
+Paso 9 [Windows] Otra pestaña: pestaña 4 (pc-usuario).
+ssh kescobar@192.168.10.10
+
+Paso 10 [pc-usuario] Activa sudo.
+sudo -v
+
+Paso 11 [Windows] Otra pestaña: pestaña 5 (portal1).
+ssh kescobar@192.168.30.11
+
+Paso 12 [portal1] Activa sudo.
+sudo -v
+
+Paso 13 [Windows] Otra pestaña: pestaña 6 (portal2).
+ssh kescobar@192.168.30.12
+
+Paso 14 [portal2] Activa sudo.
+sudo -v
+
+Paso 15 [fw-bun] Comprueba que fw-bun es el firewall principal.
+ip -br a | grep "\.1/"
+
+Paso 16 [fw-bun] Comprueba los servicios del firewall.
+systemctl is-active suricata wg-quick@wg0 kea-dhcp4-server named
+
+Paso 17 [srv-respaldo] Comprueba el túnel con Cali.
+sudo wg show | grep handshake
+
+Paso 18 [srv-respaldo] Comprueba el monitoreo.
+sudo monit summary | head -12
+
+Paso 19 [pc-usuario] Comprueba la IP del equipo de usuario.
+ip -br a
+
+Paso 20 [Windows] Abre el Excel de matrices, el repositorio en GitHub y el informe final. Ten el celular con ntfy abierto, sin mostrar la barra de direcciones.
+
+
+======================================================================
+BLOQUE 1 · Gestión ágil (3 min)
+Paso 21 [Excel] Muestra la hoja Backlog (estado, puntos y caso de prueba de cada historia).
+
+Paso 22 [Excel] Muestra la hoja Metricas: cumplimiento por sprint 29 % → 88 % → 100 % → 100 % → 89 %.
+
+Paso 23 [Excel] Muestra la trazabilidad de una historia en Casos_Prueba: HU-01 → CC-04 → CP-04 → EV-04.
+
+Paso 24 [Excel] Muestra Riesgos (R-07 y R-08 materializados) y Decisiones (DEC-07, DEC-15, DEC-17).
+
+Paso 25 [GitHub] Muestra la carpeta actas/ (AC-01 a AC-13), la carpeta evidencias/ y el historial de commits.
+
+
+======================================================================
+BLOQUE 2 · Confidencialidad (4 min)
+
+----------------------------------------------------------------------
+C1 · Segmentación con denegación por defecto (CP-04)
+Paso 26 [pc-usuario] Intenta conectarte a la base de datos desde la red de usuarios.
+nc -zv -w 2 192.168.20.20 5432
+
+Paso 27 [fw-bun] Muestra que el firewall lo bloqueó y lo registró.
+sudo journalctl -k --since "-2 min" | grep FW-DENEGADO | tail -2
+
+
+----------------------------------------------------------------------
+C2 · Cifrado en tránsito: portal con TLS (CP-09)
+Paso 28 [pc-usuario] Entra por HTTP.
+curl -sI http://192.168.30.10 | head -1
+
+Paso 29 [pc-usuario] Entra por HTTPS.
+curl -skI https://192.168.30.10 | head -1
+
+Paso 30 [pc-usuario] Muestra quién emitió el certificado.
+openssl s_client -connect 192.168.30.10:443 </dev/null 2>/dev/null | openssl x509 -noout -issuer
+
+
+----------------------------------------------------------------------
+C3 · Cifrado en reposo (CP-12)
+Paso 31 [srv-bd] Muestra el volumen cifrado de la base de datos.
+lsblk -f | grep -i crypto
+
+Paso 32 [srv-respaldo] Muestra el cifrado de los respaldos.
+sudo zfs get -H encryption,keystatus tanque/respaldos
+
+
+----------------------------------------------------------------------
+C4 · VPN con doble factor y administración solo por gestión (CP-18, CP-32)
+Paso 33 [Windows] Muestra la ventana de OpenVPN Connect pidiendo el código de 6 dígitos (puedes desconectar y reconectar).
+
+Paso 34 [Windows] En una pestaña nueva de PowerShell, intenta entrar sin llave (solo con contraseña).
+ssh -o PubkeyAuthentication=no kescobar@192.168.20.20
+
+Paso 35 [pc-usuario] Intenta administrar desde la red de usuarios.
+ssh -o ConnectTimeout=3 kescobar@192.168.20.20
+
+Paso 36 [pc-usuario] Intenta abrir el panel de Monit desde la red de usuarios.
+curl -s -m 3 http://192.168.20.30:2812 ; echo "codigo=$?"
+
+
+----------------------------------------------------------------------
+C5 · Correo cifrado y antisuplantación (CP-23, CP-24)
+Paso 37 [VirtualBox] Apaga portal2 (Máquina → Apagar) para liberar memoria y enciende srv-correo. Espera el login.
+
+Paso 38 [pc-usuario] Muestra que la lectura de correo va cifrada.
+openssl s_client -connect 192.168.30.20:993 -brief </dev/null 2>&1 | head -3
+
+Paso 39 [pc-usuario] Muestra la política antisuplantación.
+dig +short TXT _dmarc.cid.lab
+
+Paso 40 [GitHub] Muestra EV-23: "530 Must issue a STARTTLS" y dkim=pass, dmarc=pass.
+
+Paso 41 [VirtualBox] Apaga srv-correo y vuelve a encender portal2. Espera el login.
+
+Paso 42 [Windows] En la pestaña 6, vuelve a entrar a portal2.
+ssh kescobar@192.168.30.12
+
+Paso 43 [portal2] Activa sudo.
+sudo -v
+
+
+----------------------------------------------------------------------
+C6 · Túnel cifrado entre sedes: Buenaventura ↔ Cali (CP-37)
+Paso 44 [srv-respaldo] Muestra el túnel activo.
+sudo wg show | grep -E "endpoint|handshake"
+
+Paso 45 [srv-respaldo] Consulta la base de datos de Buenaventura por el túnel.
+PGPASSWORD="$(sudo awk -F: '$4=="respaldo"{print $5; exit}' /home/administrador/.pgpass)" psql "host=10.99.0.1 dbname=facturacion user=respaldo sslmode=require" -Atc "SELECT inet_client_addr(), (SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid())"
+
+Paso 46 [GitHub] Muestra EV-36: el tcpdump con solo UDP 51820 durante la copia.
+
+
+----------------------------------------------------------------------
+C7 · Mínimo privilegio y endurecimiento (CP-31)
+Paso 47 [srv-bd] Muestra la configuración de SSH.
+sudo sshd -T | grep -E "passwordauthentication|permitrootlogin"
+
+Paso 48 [srv-bd] Muestra fail2ban.
+sudo fail2ban-client status sshd | tail -3
+
+
+======================================================================
+BLOQUE 3 · Integridad (4 min)
+
+----------------------------------------------------------------------
+I1 · Registro central protegido (CP-05, CP-26)
+Paso 49 [srv-bd] Muestra el atributo de solo agregar.
+lsattr /var/log/central/fw-bun.log
+
+Paso 50 [srv-bd] Intenta borrar el registro.
+sudo rm /var/log/central/fw-bun.log
+
+
+----------------------------------------------------------------------
+I2 · Integridad de archivos con alerta (CP-06, CP-27, CP-40)
+Paso 51 [portal1] Crea un archivo en la web y lanza la revisión (tarda 1–2 minutos).
+echo demo | sudo tee /var/www/html/demo.html > /dev/null && sudo /usr/local/bin/aide-alerta.sh; echo fin
+
+
+----------------------------------------------------------------------
+I3 · Hora sincronizada (CP-02)
+Paso 52 [srv-bd] Muestra la sincronización.
+chronyc tracking | grep -E "Reference|System time"
+
+
+----------------------------------------------------------------------
+I4 · Replicación con sumas de verificación (CP-13)
+Paso 53 [srv-bd] Muestra la replicación desde el servidor principal.
+sudo -u postgres psql -Atc "SHOW data_checksums; SELECT client_addr, state, replay_lag FROM pg_stat_replication"
+
+Paso 54 [srv-respaldo] Muestra la réplica.
+sudo -u postgres psql -p 5433 -Atc "SELECT pg_is_in_recovery(), count(*) FROM facturas" facturacion
+
+
+----------------------------------------------------------------------
+I5 · Respaldos con hash (CP-10)
+Paso 55 [srv-respaldo] Verifica el hash del último respaldo.
+F=$(sudo ls -t /respaldos/facturacion/ | grep "dump$" | head -1); sudo sha256sum -c /respaldos/facturacion/$F.sha256
+
+
+----------------------------------------------------------------------
+I6 · Detección de intrusos y correlación (CP-39, CP-41)
+Paso 56 [pc-usuario] Haz un escaneo de puertos (tarda unos 15 segundos).
+sudo nmap -sS -Pn -T4 --max-retries 0 -p 1-300 192.168.20.20
+
+Paso 57 [fw-bun] Muestra las alertas de Suricata.
+sudo tail -n 4 /var/log/suricata/fast.log
+
+Paso 58 [srv-bd] Muestra las mismas alertas en el registro central.
+sudo grep -a suricata-alerta /var/log/central/fw-bun.log | grep -a -o '"src_ip":"[^"]*"\|"signature":"[^"]*"' | tail -4
+
+
+======================================================================
+BLOQUE 4 · Servicios de la sección 3.1 (2 min)
+Paso 59 [pc-usuario] DNS interno.
+dig +short portal.cid.lab
+
+Paso 60 [pc-usuario] Filtrado web por categoría.
+dig bet365.com | grep status
+
+Paso 61 [pc-usuario] No se puede usar un DNS externo para saltarse el filtro.
+dig @8.8.8.8 +time=2 +tries=1 google.com
+
+Paso 62 [pc-usuario] DHCP con reserva.
+ip -br a
+
+Paso 63 [pc-usuario] Archivos compartidos cifrados (pide la contraseña de Samba).
+smbclient //192.168.20.30/compartido -U kescobar -c ls
+
+Paso 64 [pc-usuario] Web balanceada entre los dos nodos.
+for i in 1 2 3 4; do curl -sk https://192.168.30.10/health; done
+
+Paso 65 [GitHub] Red de invitados con VLAN 802.1Q: muestra las fotos de EV-37 (sin etiqueta no hay IP; con etiqueta 50 solo Internet).
+
+
+======================================================================
+BLOQUE 5 · Disponibilidad (5 min)
+
+----------------------------------------------------------------------
+D1 · Portal en alta disponibilidad (CP-08, CP-34)
+Paso 66 [pc-usuario] Deja corriendo una petición cada medio segundo.
+while true; do curl -sk -m 1 -o /dev/null -w "%{http_code} " https://192.168.30.10; sleep 0.5; done
+
+Paso 67 [VirtualBox] Apaga portal1 (Máquina → Apagar) y mira la pestaña de pc-usuario.
+
+Paso 68 [pc-usuario] Detén el bucle con Ctrl + C. Deja portal1 apagado (libera memoria para el bloque D7).
+
+
+----------------------------------------------------------------------
+D2 · Failover de la base de datos (CP-14)
+Paso 69 [GitHub] Muestra scripts/promover_replica.sh y evidencias/EV-14 con los tiempos medidos.
+
+
+----------------------------------------------------------------------
+D3 · Monitoreo con alertas (CP-17)
+Paso 70 [portal2] Detén el servidor web y espera la notificación (cerca de 1 minuto).
+sudo systemctl stop nginx
+
+Paso 71 [portal2] Vuelve a encenderlo.
+sudo systemctl start nginx
+
+
+----------------------------------------------------------------------
+D4 · Almacenamiento redundante (CP-16, CP-29)
+Paso 72 [srv-respaldo] Muestra el estado del pool.
+zpool status tanque | grep -E "state|raidz|spares|AVAIL"
+
+
+----------------------------------------------------------------------
+D5 · Restauración con RTO y RPO (CP-11, CP-36)
+Paso 73 [srv-respaldo] Restaura el último respaldo y mide RTO y RPO.
+F=$(sudo ls -t /respaldos/facturacion/ | grep "dump$" | head -1); sudo -u postgres /usr/local/bin/verify_restore.sh /respaldos/facturacion/$F
+
+
+----------------------------------------------------------------------
+D6 · Protección contra DoS (CP-30)
+Paso 74 [pc-usuario] Lanza 80 peticiones a la vez.
+for i in $(seq 1 80); do curl -sk -o /dev/null -w "%{http_code}\n" https://192.168.30.10 & done | sort | uniq -c
+
+Paso 75 [GitHub] Para el SYN flood (316 bloqueos FW-DOS), muestra EV-29.
+
+
+----------------------------------------------------------------------
+D7 · Perímetro en alta disponibilidad (CP-15)
+Paso 76 [VirtualBox] Enciende fw-bun2 y espera el login.
+
+Paso 77 [VirtualBox] Abre la ventana de consola de pc-usuario (doble clic en la máquina) e inicia sesión como kescobar. El ping se mira aquí, no por SSH.
+
+Paso 78 [Consola pc-usuario] Deja un ping continuo hacia el portal.
+ping 192.168.30.10
+
+Paso 79 [VirtualBox] Apaga fw-bun (Máquina → Apagar) y mira la consola unos segundos.
+
+Paso 80 [Consola pc-usuario] Detén el ping con Ctrl + C.
+
+Paso 81 [VirtualBox] Vuelve a encender fw-bun; cuando muestre el login, apaga fw-bun2.
+
+Paso 82 [Windows] Reconecta la VPN en OpenVPN Connect (código nuevo) si vas a seguir usando las pestañas.
+
+
+======================================================================
+BLOQUE 6 · Cierre (1 min)
+Paso 83 [Excel] Muestra la hoja Cobertura_Proyecto y el informe en la sección 6.7.
+
+
+======================================================================
+DESPUÉS DE LA SUSTENTACIÓN · dejar todo como estaba
+Paso 84 [VirtualBox] Enciende portal1 y espera el login.
+
+Paso 85 [Windows] En la pestaña 5, vuelve a entrar a portal1.
+ssh kescobar@192.168.30.11
+
+Paso 86 [portal1] Activa sudo.
+sudo -v
+
+Paso 87 [portal1] Borra el archivo de prueba.
+sudo rm -f /var/www/html/demo.html
+
+Paso 88 [portal1] Regenera la base de AIDE para que no siga avisando.
+sudo aide --config=/etc/aide/aide-cid.conf --init > /dev/null; sudo mv /var/lib/aide/cid.db.new /var/lib/aide/cid.db && echo base-ok
+
