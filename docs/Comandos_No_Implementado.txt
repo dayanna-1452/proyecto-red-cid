@@ -1,0 +1,192 @@
+LO NO IMPLEMENTADO Y QUÉ LO REEMPLAZA – Proyecto CID
+Copia la línea del comando completa y pégala en la pestaña de la máquina indicada.
+
+
+======================================================================
+PREPARACIÓN
+Paso 1 [Windows] Pestaña 1 = fw-bun.
+ssh kescobar@192.168.99.1
+
+Paso 2 [fw-bun] Activa sudo.
+sudo -v
+
+Paso 3 [Windows] Pestaña 2 = srv-bd.
+ssh kescobar@192.168.20.20
+
+Paso 4 [srv-bd] Activa sudo.
+sudo -v
+
+Paso 5 [Windows] Pestaña 3 = srv-respaldo.
+ssh kescobar@192.168.20.30
+
+Paso 6 [srv-respaldo] Activa sudo.
+sudo -v
+
+Paso 7 [Windows] Pestaña 4 = pc-usuario.
+ssh kescobar@192.168.10.10
+
+Paso 8 [pc-usuario] Activa sudo.
+sudo -v
+
+
+======================================================================
+1 · Sede Guapi y su túnel
+Paso 9 [fw-bun] Muestra el túnel desde la sede principal.
+sudo wg show
+
+Paso 10 [srv-respaldo] Desde Cali, consulta la base de datos de Buenaventura por el túnel.
+PGPASSWORD="$(sudo awk -F: '$4=="respaldo"{print $5; exit}' /home/administrador/.pgpass)" psql "host=10.99.0.1 dbname=facturacion user=respaldo sslmode=require" -Atc "SELECT inet_client_addr(), (SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid())"
+
+Paso 11 [GitHub] Abre configs/wireguard/ (plantillas y LEEME.md).
+
+
+======================================================================
+2 · SIEM (Wazuh)
+Paso 12 [srv-bd] Muestra que todos los equipos envían sus eventos a un solo lugar.
+ls /var/log/central/
+
+Paso 13 [srv-bd] Muestra que nadie puede borrar esos registros.
+lsattr /var/log/central/fw-bun.log
+
+Paso 14 [srv-bd] Muestra las alertas del detector de intrusos dentro del registro central.
+sudo grep -a suricata-alerta /var/log/central/fw-bun.log | grep -a -o '"src_ip":"[^"]*"\|"signature":"[^"]*"' | tail -4
+
+Paso 15 [srv-bd] Muestra las alertas de integridad (AIDE) en el registro central.
+sudo grep -a AIDE-ALERTA /var/log/central/portal1.log | tail -1
+
+Paso 16 [srv-bd] Muestra que la hora está sincronizada para poder correlacionar.
+chronyc tracking | grep -E "Reference|System time"
+
+
+======================================================================
+3 · Switch 802.1Q con VLAN 10, 20, 30, 40 y 50
+Paso 17 [fw-bun] Muestra las interfaces del firewall: una por zona.
+ip -br a
+
+Paso 18 [fw-bun] Muestra que la VLAN 50 usa etiquetas 802.1Q reales.
+ip -d link show vlan50 | grep -o "vlan protocol 802.1Q id 50"
+
+Paso 19 [fw-bun] Muestra que el firewall niega por defecto entre zonas.
+sudo nft list ruleset | grep -E "policy drop|FW-DENEGADO"
+
+Paso 20 [GitHub] Abre evidencias/EV-37.
+
+
+======================================================================
+4 · VLAN 40 de gestión con estación de administración
+Paso 21 [fw-bun] Muestra la red de gestión de la VPN.
+ip -br a | grep tun
+
+Paso 22 [pc-usuario] Intenta administrar srv-bd desde la red de usuarios.
+ssh -o ConnectTimeout=3 kescobar@192.168.20.20
+
+Paso 23 [pc-usuario] Intenta abrir el panel de Monit desde la red de usuarios.
+curl -s -m 3 http://192.168.20.30:2812 ; echo "codigo=$?"
+
+
+======================================================================
+5 · pfsync (estado de las conexiones entre firewalls)
+Paso 24 [fw-bun] Muestra que keepalived está funcionando.
+systemctl is-active keepalived
+
+Paso 25 [fw-bun] Muestra que fw-bun es el principal (MASTER).
+sudo journalctl -u keepalived --no-pager | grep -E "Entering (MASTER|BACKUP)" | tail -2
+
+Paso 26 [fw-bun] Muestra las IP virtuales .1 que se moverían.
+ip -br a | grep "\.1/"
+
+
+======================================================================
+6 · DHCP en modo failover
+Paso 27 [fw-bun] Muestra el rango que reparte fw-bun.
+sudo grep -o '"pool": "[^"]*"' /etc/kea/kea-dhcp4.conf
+
+Paso 28 [GitHub] Abre configs/dhcp/kea-dhcp4-fw-bun2.json.
+
+Paso 29 [pc-usuario] Muestra que pc-usuario recibe siempre su dirección reservada.
+ip -br a
+
+
+======================================================================
+7 · Control de acceso centralizado (RADIUS)
+Paso 30 [srv-bd] Muestra que SSH no acepta contraseñas ni a root.
+sudo sshd -T | grep -E "passwordauthentication|permitrootlogin"
+
+Paso 31 [srv-bd] Muestra quién tiene permisos de administrador.
+getent group sudo
+
+Paso 32 [srv-bd] Muestra los usuarios de la base de datos y sus permisos.
+sudo -u postgres psql -c "\du"
+
+Paso 33 [srv-bd] Muestra la protección contra intentos repetidos.
+sudo fail2ban-client status sshd | tail -3
+
+
+======================================================================
+8 · Segundo MX y antispam
+Paso 34 [pc-usuario] Muestra el servidor de correo del dominio.
+dig +short MX cid.lab
+
+Paso 35 [pc-usuario] Muestra la regla SPF: quién puede enviar correo como cid.lab.
+dig +short TXT cid.lab
+
+Paso 36 [pc-usuario] Muestra la llave pública DKIM.
+dig +short TXT correo._domainkey.cid.lab | head -c 80; echo
+
+Paso 37 [pc-usuario] Muestra la política DMARC.
+dig +short TXT _dmarc.cid.lab
+
+
+======================================================================
+9 · WebFilter con inspección HTTPS
+Paso 38 [pc-usuario] Intenta resolver un sitio de apuestas.
+dig bet365.com | grep status
+
+Paso 39 [pc-usuario] Intenta abrirlo por HTTPS.
+curl -sk -m 3 -o /dev/null https://bet365.com; echo "codigo=$?"
+
+Paso 40 [pc-usuario] Intenta saltarte el filtro con el DNS de Google.
+dig @8.8.8.8 +time=2 +tries=1 google.com
+
+
+======================================================================
+10 · IPS en línea
+Paso 41 [fw-bun] Muestra que Suricata funciona en modo detección (pasivo).
+ps -C suricata -o args=
+
+Paso 42 [pc-usuario] Simula un ataque: un escaneo de puertos (unos 15 segundos).
+sudo nmap -sS -Pn -T4 --max-retries 0 -p 1-300 192.168.20.20
+
+Paso 43 [fw-bun] Muestra que Suricata detectó el ataque.
+sudo tail -n 4 /var/log/suricata/fast.log
+
+Paso 44 [fw-bun] Muestra las reglas de bloqueo que hacen el trabajo del IPS.
+sudo nft list ruleset | grep -E "FW-DOS|FW-DENEGADO"
+
+
+======================================================================
+11 · SMART de los discos
+Paso 45 [srv-respaldo] Muestra que los discos son virtuales.
+lsblk -d -o NAME,SIZE,MODEL
+
+Paso 46 [srv-respaldo] Muestra la protección del almacenamiento.
+zpool status tanque | grep -E "state|raidz|spares|AVAIL"
+
+Paso 47 [srv-respaldo] Muestra la última revisión de los datos.
+zpool status tanque | grep scan
+
+
+======================================================================
+12 · Exportación fuera de sitio automática
+Paso 48 [srv-respaldo] Muestra los snapshots de los respaldos.
+zfs list -t snapshot -o name tanque/respaldos | tail -3
+
+Paso 49 [Windows] En una pestaña de PowerShell sin SSH (en tu computador), muestra la copia en OneDrive.
+Get-ChildItem "$env:OneDrive\CID-offsite"
+
+Paso 50 [Windows] Calcula la huella de la copia.
+(Get-FileHash "$env:OneDrive\CID-offsite\offsite_respaldos.zfs").Hash
+
+Paso 51 [Windows] Comprueba que la copia está cifrada: busca texto de facturas dentro.
+(Select-String -Path "$env:OneDrive\CID-offsite\offsite_respaldos.zfs" -Pattern "factura","INSERT","COPY").Count
+
